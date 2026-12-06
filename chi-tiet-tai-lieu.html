@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đề thi thử tốt nghiệp THPT 2027 môn Toán · Kho Tài Liệu</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/pages/documents.css">
+</head>
+<!-- Chủ đề sự kiện: theme-giang-sinh | theme-trung-thu | theme-tet (bỏ class = mặc định) -->
+<body class="theme-giang-sinh">
+  <!-- Trang trí sự kiện (nằm sau nội dung). Đổi chủ đề: sửa class của <body> -->
+  <div class="event-decor" aria-hidden="true">
+    <div class="decor decor-giang-sinh">
+      <span class="snow"></span>
+      <span class="snow snow-2"></span>
+      <span class="hang ornament o1"><i></i></span>
+      <span class="hang ornament o2"><i></i></span>
+      <span class="hang ornament o3"><i></i></span>
+      <span class="hang ornament o4"><i></i></span>
+      <span class="hang xmas-star"></span>
+    </div>
+    <div class="decor decor-trung-thu">
+      <span class="moon"></span>
+      <span class="stars"></span>
+      <span class="hang lantern l1"><i></i></span>
+      <span class="hang lantern l2"><i></i></span>
+      <span class="hang lantern l3"><i></i></span>
+      <span class="hang star-lantern"></span>
+    </div>
+    <div class="decor decor-tet">
+      <span class="petals"></span>
+      <span class="petals petals-2"></span>
+      <span class="hang lixi x1"></span>
+      <span class="hang lixi x2"></span>
+      <span class="hang lantern t1"><i></i></span>
+      <span class="hang lantern t2"><i></i></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><i class="i i-library-big"></i></span><span class="brand-text">Kho <b>Tài Liệu</b></span></a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html"><i class="i i-house"></i>Trang chủ</a>
+        <a href="tai-lieu.html" aria-current="page"><i class="i i-book-open"></i>Tài liệu</a>
+        <a href="bai-giang.html"><i class="i i-circle-play"></i>Bài giảng</a>
+        <a href="phong-thi-nghiem.html"><i class="i i-flask-conical"></i>Thí nghiệm</a>
+        <a href="bang-xep-hang.html"><i class="i i-trophy"></i>Xếp hạng</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn hide-sm" href="tro-ly-ai.html" data-tooltip="Trợ lý AI"><i class="i i-sparkles"></i></a>
+        <a class="icon-btn" href="tin-nhan.html" data-tooltip="Tin nhắn"><i class="i i-message-circle"></i><span class="count">3</span></a>
+        <details class="dropdown">
+          <summary class="icon-btn" aria-label="Thông báo"><i class="i i-bell"></i><span class="count">3</span></summary>
+          <div class="dropdown-menu notif-menu">
+            <p class="dropdown-label">Thông báo mới</p>
+            <a class="notif-item unread" href="xem-bai-giang.html">
+              <span class="notif-icon"><i class="i i-circle-play"></i></span>
+              <span><p>Cô Trần Thu Hà vừa đăng bài giảng <b>Sóng cơ – Giao thoa sóng</b></p><small>5 phút trước</small></span>
+            </a>
+            <a class="notif-item unread" href="chi-tiet-tai-lieu.html">
+              <span class="notif-icon"><i class="i i-pencil"></i></span>
+              <span><p>Bạn được cấp quyền <b>chỉnh sửa</b> tài liệu "Đề cương ôn tập HK1 – Vật lí"</p><small>1 giờ trước</small></span>
+            </a>
+            <a class="notif-item" href="bang-xep-hang.html">
+              <span class="notif-icon"><i class="i i-trophy"></i></span>
+              <span><p>Chúc mừng! Bạn đã lên hạng <b>#27</b> bảng xếp hạng tuần</p><small>Hôm qua</small></span>
+            </a>
+          </div>
+        </details>
+        <details class="dropdown user-menu">
+          <summary>
+            <span class="avatar avatar-sm av-3">MK</span>
+            <span class="user-meta"><b>Minh Khang</b><small>Học sinh · 12A1</small></span>
+            <i class="i i-chevron-down"></i>
+          </summary>
+          <div class="dropdown-menu">
+            <div class="menu-profile">
+              <span class="avatar av-3">MK</span>
+              <div><b>Trần Minh Khang</b><small>khang.tm@hocsinh.edu.vn</small></div>
+            </div>
+            <hr>
+            <a href="ca-nhan.html"><i class="i i-user-round"></i>Trang cá nhân</a>
+            <a href="ca-nhan.html#lich-su-xem"><i class="i i-history"></i>Lịch sử xem bài giảng</a>
+            <a href="tin-nhan.html"><i class="i i-message-circle"></i>Tin nhắn</a>
+            <hr>
+            <p class="dropdown-label">Xem giao diện vai trò khác</p>
+            <a href="dang-tai.html"><i class="i i-cloud-upload"></i>Giáo viên · Đăng tài liệu</a>
+            <a href="quan-tri.html"><i class="i i-shield-check"></i>Quản trị viên · Duyệt bài</a>
+            <hr>
+            <a href="dang-nhap.html"><i class="i i-log-out"></i>Đăng xuất</a>
+          </div>
+        </details>
+        <label for="nav-toggle" class="icon-btn nav-burger" aria-label="Mở menu"><i class="i i-menu"></i></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="event-banner">
+    <div class="container event-banner-inner">
+      <p class="eb-text eb-giang-sinh"><i class="i i-gift"></i><span><b>Giáng sinh an lành!</b> Bộ đề ôn tập học kì I được mở miễn phí đến hết 25/12.</span></p>
+      <p class="eb-text eb-trung-thu"><i class="i i-moon"></i><span><b>Trung thu đoàn viên!</b> Rước đèn cùng thí nghiệm "thắp sáng bóng đèn" trong phòng thí nghiệm ảo.</span></p>
+      <p class="eb-text eb-tet"><i class="i i-sparkles"></i><span><b>Chúc mừng năm mới 2027!</b> Lì xì 50 lượt hỏi Trợ lý AI cho mọi học sinh.</span></p>
+      <button class="eb-music" popovertarget="music-player"><i class="i i-music"></i>Nhạc nền</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a><i class="i i-chevron-right"></i>
+        <a href="tai-lieu.html">Tài liệu</a><i class="i i-chevron-right"></i>
+        <a href="tai-lieu.html">Toán</a><i class="i i-chevron-right"></i>
+        <span>Đề thi thử lần 1</span>
+      </nav>
+
+      <div class="doc-header">
+        <div>
+          <div class="doc-badges">
+            <span class="subject sub-toan">Toán</span>
+            <span class="badge">Lớp 12</span>
+            <span class="badge">Đề thi thử</span>
+            <span class="badge badge-success"><i class="i i-badge-check"></i>Đã duyệt</span>
+          </div>
+          <h1>Đề thi thử tốt nghiệp THPT 2027 môn Toán – Lần 1 (có đáp án)</h1>
+          <div class="doc-meta">
+            <span><span class="avatar avatar-xs av-1">NN</span>Thầy Nguyễn Hoàng Nam</span>
+            <span><i class="i i-calendar"></i>Đăng ngày 12/11/2026</span>
+            <span><i class="i i-eye"></i>12.418 lượt xem</span>
+            <span><i class="i i-download"></i>3.124 lượt tải</span>
+            <span><i class="i i-star"></i>4,9 (326 đánh giá)</span>
+          </div>
+        </div>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="#tai-xuong"><i class="i i-download"></i>Tải xuống</a>
+          <button class="btn" type="button"><i class="i i-bookmark"></i>Lưu</button>
+          <button class="btn" type="button" popovertarget="share-modal"><i class="i i-share-2"></i>Chia sẻ &amp; phân quyền</button>
+          <a class="btn btn-soft" href="tro-ly-ai.html"><i class="i i-sparkles"></i>Hỏi AI về đề này</a>
+        </div>
+      </div>
+
+      <div class="detail-layout">
+        <!-- ========== Trình xem tài liệu ========== -->
+        <section class="card viewer" aria-label="Xem trước tài liệu">
+          <div class="viewer-toolbar">
+            <div class="vt-group">
+              <button class="icon-btn" type="button" aria-label="Trang trước"><i class="i i-chevron-left"></i></button>
+              <input class="input page-input" value="1" aria-label="Trang hiện tại"> / 8
+              <button class="icon-btn" type="button" aria-label="Trang sau"><i class="i i-chevron-right"></i></button>
+            </div>
+            <div class="vt-group">
+              <button class="icon-btn" type="button" aria-label="Thu nhỏ"><i class="i i-zoom-out"></i></button>
+              <span class="zoom-value">100%</span>
+              <button class="icon-btn" type="button" aria-label="Phóng to"><i class="i i-zoom-in"></i></button>
+            </div>
+            <div class="vt-group">
+              <button class="icon-btn" type="button" data-tooltip="In"><i class="i i-printer"></i></button>
+              <button class="icon-btn" type="button" data-tooltip="Toàn màn hình"><i class="i i-maximize"></i></button>
+            </div>
+          </div>
+
+          <div class="viewer-stage">
+            <!-- Trang 1 -->
+            <article class="paper paper-watermark">
+              <div class="paper-head">
+                <div><b>SỞ GIÁO DỤC VÀ ĐÀO TẠO</b>KỲ THI THỬ TỐT NGHIỆP THPT</div>
+                <div><b>ĐỀ THI THỬ LẦN 1 – NĂM 2027</b>Môn: TOÁN<br>Thời gian làm bài: 90 phút</div>
+              </div>
+              <p class="paper-title">Đề thi gồm 3 phần</p>
+              <p class="paper-sub">Thí sinh không được sử dụng tài liệu</p>
+
+              <h4>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</h4>
+              <div class="q">
+                <b>Câu 1.</b> Tập xác định của hàm số y = log<sub>2</sub>(x − 3) là
+                <div class="opts"><span>A. (3; +∞)</span><span>B. [3; +∞)</span><span>C. ℝ \ {3}</span><span>D. (−∞; 3)</span></div>
+              </div>
+              <div class="q">
+                <b>Câu 2.</b> Nghiệm của phương trình 2<sup>x + 1</sup> = 8 là
+                <div class="opts"><span>A. x = 1</span><span>B. x = 2</span><span>C. x = 3</span><span>D. x = 4</span></div>
+              </div>
+              <div class="q">
+                <b>Câu 3.</b> Cho cấp số cộng (u<sub>n</sub>) có u<sub>1</sub> = 2 và công sai d = 3. Giá trị của u<sub>5</sub> bằng
+                <div class="opts"><span>A. 11</span><span>B. 14</span><span>C. 17</span><span>D. 162</span></div>
+              </div>
+              <div class="q">
+                <b>Câu 4.</b> Thể tích khối lập phương có cạnh bằng 2a là
+                <div class="opts"><span>A. 2a<sup>3</sup></span><span>B. 4a<sup>3</sup></span><span>C. 6a<sup>3</sup></span><span>D. 8a<sup>3</sup></span></div>
+              </div>
+              <div class="q">
+                <b>Câu 5.</b> Đạo hàm của hàm số y = e<sup>x</sup> + x<sup>2</sup> là
+                <div class="opts"><span>A. e<sup>x</sup> + 2x</span><span>B. e<sup>x</sup> + x</span><span>C. xe<sup>x−1</sup> + 2x</span><span>D. e<sup>x</sup> + 2</span></div>
+              </div>
+              <div class="q">
+                <b>Câu 6.</b> Số phức z = 3 − 4i có môđun bằng
+                <div class="opts"><span>A. 5</span><span>B. 7</span><span>C. 25</span><span>D. 1</span></div>
+              </div>
+              <p class="paper-foot">Trang 1/8 · Mã đề 101</p>
+            </article>
+
+            <!-- Trang 2 -->
+            <article class="paper paper-watermark">
+              <div class="q">
+                <b>Câu 7.</b> Tích phân ∫<sub>0</sub><sup>1</sup> 2x dx bằng
+                <div class="opts"><span>A. 1</span><span>B. 2</span><span>C. 1/2</span><span>D. 0</span></div>
+              </div>
+              <div class="q">
+                <b>Câu 8.</b> Trong không gian Oxyz, mặt cầu (S): (x − 1)<sup>2</sup> + y<sup>2</sup> + (z + 2)<sup>2</sup> = 9 có bán kính bằng
+                <div class="opts"><span>A. 3</span><span>B. 9</span><span>C. 81</span><span>D. √3</span></div>
+              </div>
+
+              <h4>PHẦN II. Câu trắc nghiệm đúng sai</h4>
+              <div class="q">
+                <b>Câu 1.</b> Cho hàm số f(x) = x<sup>3</sup> − 3x + 2. Xét tính đúng sai của các mệnh đề sau:
+                <div class="tf">
+                  <span>a) f'(x) = 3x<sup>2</sup> − 3.</span>
+                  <span>b) Hàm số đồng biến trên khoảng (−1; 1).</span>
+                  <span>c) Giá trị cực tiểu của hàm số bằng 0.</span>
+                  <span>d) Đồ thị hàm số cắt trục hoành tại 3 điểm phân biệt.</span>
+                </div>
+              </div>
+
+              <h4>PHẦN III. Câu trắc nghiệm trả lời ngắn</h4>
+              <div class="q">
+                <b>Câu 1.</b> Một chiếc hộp có 5 viên bi đỏ và 3 viên bi xanh. Lấy ngẫu nhiên 2 viên. Tính xác suất để lấy được 2 viên cùng màu (làm tròn đến hàng phần trăm).
+              </div>
+              <p class="paper-foot">Trang 2/8 · Mã đề 101</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ========== Cột phải ========== -->
+        <aside class="side-stack">
+          <!-- Người đang xem cùng (realtime) -->
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title"><i class="i i-users"></i>Đang xem cùng bạn</h2>
+              <span class="live-badge"><span class="live-dot"></span>12 người</span>
+            </div>
+            <div class="viewer-list">
+              <div class="viewer-row"><span class="avatar avatar-sm av-4">NA<span class="presence"></span></span><div><b>Nguyễn Ngọc Anh</b><small>12A3</small></div><span class="where">Trang 2</span></div>
+              <div class="viewer-row"><span class="avatar avatar-sm av-5">LT<span class="presence"></span></span><div><b>Lê Trịnh</b><small>12A1</small></div><span class="where">Trang 1</span></div>
+              <div class="viewer-row"><span class="avatar avatar-sm av-2">GB<span class="presence"></span></span><div><b>Trần Gia Bảo</b><small>11A2</small></div><span class="where">Trang 5</span></div>
+              <div class="viewer-row"><span class="avatar avatar-sm av-1">NN<span class="presence"></span></span><div><b>Thầy Hoàng Nam</b><small>Tác giả</small></div><span class="where">Trang 8</span></div>
+            </div>
+            <p class="side-foot">+8 người khác · cập nhật theo thời gian thực</p>
+          </div>
+
+          <!-- Tải xuống -->
+          <div class="card" id="tai-xuong">
+            <div class="card-head"><h2 class="card-title"><i class="i i-download"></i>Tải xuống</h2></div>
+            <div class="file-row">
+              <span class="file-icon">PDF</span>
+              <div><b>de-thi-thu-toan-lan-1.pdf</b><small>8 trang · 1,2 MB</small></div>
+              <a class="btn btn-primary btn-sm" href="#tai-xuong" download><i class="i i-download"></i>Tải</a>
+            </div>
+            <div class="file-row">
+              <span class="file-icon docx">DOCX</span>
+              <div><b>dap-an-chi-tiet.docx</b><small>Lời giải chi tiết · 860 KB</small></div>
+              <a class="btn btn-sm" href="#tai-xuong" download><i class="i i-download"></i>Tải</a>
+            </div>
+          </div>
+
+          <!-- Quyền của bạn -->
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><i class="i i-shield-check"></i>Quyền của bạn</h2><span class="badge badge-info"><i class="i i-eye"></i>Người xem</span></div>
+            <div class="perm-box">
+              <p>Bạn có thể xem và tải tài liệu này. Muốn góp ý sửa đề, hãy gửi yêu cầu quyền chỉnh sửa tới tác giả.</p>
+              <button class="btn btn-soft btn-block" type="button" popovertarget="share-modal"><i class="i i-pencil"></i>Yêu cầu quyền chỉnh sửa</button>
+            </div>
+          </div>
+
+          <!-- Bài giảng liên quan -->
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><i class="i i-circle-play"></i>Bài giảng liên quan</h2></div>
+            <a class="mini-video" href="xem-bai-giang.html">
+              <span class="video-thumb sub-toan"><span class="play"><i class="i i-play"></i></span></span>
+              <span><b>Hàm số mũ &amp; logarit – Dạng bài thường gặp</b><small>52:08 · Thầy Hoàng Nam</small></span>
+            </a>
+            <a class="mini-video" href="xem-bai-giang.html">
+              <span class="video-thumb sub-toan"><span class="play"><i class="i i-play"></i></span></span>
+              <span><b>Chữa đề thi thử lần 1 – Phần I &amp; II</b><small>1:05:12 · Thầy Hoàng Nam</small></span>
+            </a>
+          </div>
+
+          <!-- Thông tin -->
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><i class="i i-info"></i>Thông tin</h2></div>
+            <dl class="info-list">
+              <div><dt>Môn</dt><dd>Toán</dd></div>
+              <div><dt>Lớp</dt><dd>12</dd></div>
+              <div><dt>Loại</dt><dd>Đề thi thử</dd></div>
+              <div><dt>Số trang</dt><dd>8</dd></div>
+              <div><dt>Người duyệt</dt><dd>Thầy Phạm Quốc Bảo</dd></div>
+              <div><dt>Duyệt lúc</dt><dd>13/11/2026</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ========== Tài liệu tương tự ========== -->
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title"><i class="i i-layers"></i>Tài liệu tương tự</h2>
+          <a class="link-more" href="tai-lieu.html">Xem thêm <i class="i i-arrow-right"></i></a>
+        </div>
+        <div class="doc-grid">
+          <article class="doc-card">
+            <a class="doc-thumb sub-toan" href="chi-tiet-tai-lieu.html"><span class="doc-type">DOCX</span><span class="paper-mini"><i class="i i-calculator"></i></span></a>
+            <div class="doc-body">
+              <div class="doc-meta-top"><span class="subject sub-toan">Toán</span>Lớp 12 · 10 trang</div>
+              <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Đề kiểm tra giữa kì I Toán 12 (4 đề kèm đáp án)</a></h3>
+              <div class="doc-stats"><span><i class="i i-eye"></i>2,8k</span><span><i class="i i-download"></i>900</span></div>
+            </div>
+          </article>
+          <article class="doc-card">
+            <a class="doc-thumb sub-toan" href="chi-tiet-tai-lieu.html"><span class="doc-type">PDF</span><span class="live-badge"><span class="live-dot"></span>4 đang xem</span><span class="paper-mini"><i class="i i-calculator"></i></span></a>
+            <div class="doc-body">
+              <div class="doc-meta-top"><span class="subject sub-toan">Toán</span>Lớp 12 · 24 trang</div>
+              <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Chuyên đề Tích phân &amp; ứng dụng (có lời giải)</a></h3>
+              <div class="doc-stats"><span><i class="i i-eye"></i>7,1k</span><span><i class="i i-download"></i>2,6k</span></div>
+            </div>
+          </article>
+          <article class="doc-card">
+            <a class="doc-thumb sub-toan" href="chi-tiet-tai-lieu.html"><span class="doc-type">PDF</span><span class="paper-mini"><i class="i i-calculator"></i></span></a>
+            <div class="doc-body">
+              <div class="doc-meta-top"><span class="subject sub-toan">Toán</span>Lớp 12 · 6 trang</div>
+              <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Tóm tắt công thức Hình học không gian Oxyz</a></h3>
+              <div class="doc-stats"><span><i class="i i-eye"></i>5,3k</span><span><i class="i i-download"></i>2,0k</span></div>
+            </div>
+          </article>
+          <article class="doc-card">
+            <a class="doc-thumb sub-toan" href="chi-tiet-tai-lieu.html"><span class="doc-type">PDF</span><span class="paper-mini"><i class="i i-calculator"></i></span></a>
+            <div class="doc-body">
+              <div class="doc-meta-top"><span class="subject sub-toan">Toán</span>Lớp 12 · 12 trang</div>
+              <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">40 câu xác suất – thống kê thường gặp</a></h3>
+              <div class="doc-stats"><span><i class="i i-eye"></i>4,6k</span><span><i class="i i-download"></i>1,7k</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== Hộp Chia sẻ & phân quyền (popover) ========== -->
+    <div id="share-modal" class="modal" popover>
+      <div class="modal-head">
+        <h3><i class="i i-shield-check"></i>Chia sẻ &amp; phân quyền</h3>
+        <button class="icon-btn" type="button" popovertarget="share-modal" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-label">Thêm người hoặc lớp</p>
+          <div class="share-invite">
+            <input class="input" placeholder="Email, tên giáo viên hoặc tên lớp (VD: 12A1)" aria-label="Người được chia sẻ">
+            <select class="select" aria-label="Quyền">
+              <option>Người xem</option>
+              <option>Người chỉnh sửa</option>
+            </select>
+            <button class="btn btn-primary" type="button">Mời</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="modal-label">Người có quyền truy cập</p>
+          <div class="people">
+            <div class="person">
+              <span class="avatar avatar-sm av-1">NN</span>
+              <div><b>Thầy Nguyễn Hoàng Nam</b><small>nam.nh@giaovien.edu.vn</small></div>
+              <span class="role-fixed">Chủ sở hữu</span>
+            </div>
+            <div class="person">
+              <span class="avatar avatar-sm av-4">TH</span>
+              <div><b>Cô Trần Thu Hà</b><small>ha.tt@giaovien.edu.vn</small></div>
+              <select class="select" aria-label="Quyền của Cô Trần Thu Hà">
+                <option selected>Người chỉnh sửa</option>
+                <option>Người xem</option>
+                <option>Xóa quyền truy cập</option>
+              </select>
+            </div>
+            <div class="person">
+              <span class="avatar avatar-sm group av-6">12A1</span>
+              <div><b>Lớp 12A1</b><small>38 học sinh</small></div>
+              <select class="select" aria-label="Quyền của lớp 12A1">
+                <option>Người chỉnh sửa</option>
+                <option selected>Người xem</option>
+                <option>Xóa quyền truy cập</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="modal-label">Quyền truy cập chung</p>
+          <div class="access-box">
+            <span class="rc-icon"><i class="i i-globe"></i></span>
+            <div>
+              <select class="select" aria-label="Ai có thể xem">
+                <option>Tất cả học sinh trên Kho Tài Liệu</option>
+                <option>Chỉ người được mời</option>
+              </select>
+              <small class="text-muted">Có thể xem và tải xuống, không thể chỉnh sửa</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="toggle-list">
+          <label class="switch"><input type="checkbox" checked><span class="switch-track"></span>Cho phép người xem tải xuống</label>
+          <label class="switch"><input type="checkbox" checked><span class="switch-track"></span>Hiện danh sách người đang xem cùng</label>
+          <label class="switch"><input type="checkbox"><span class="switch-track"></span>Người chỉnh sửa được mời thêm người khác</label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" type="button"><i class="i i-link"></i>Sao chép liên kết</button>
+        <button class="btn btn-primary" type="button" popovertarget="share-modal" popovertargetaction="hide">Xong</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><span class="brand-mark"><i class="i i-library-big"></i></span><span class="brand-text">Kho <b>Tài Liệu</b></span></a>
+          <p class="footer-about">Kho tài liệu, đề thi và video bài giảng ôn thi THPTQG: giáo viên biên soạn, quản trị viên kiểm duyệt, học sinh học miễn phí.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Khám phá</h4>
+          <a href="tai-lieu.html">Tài liệu</a>
+          <a href="bai-giang.html">Bài giảng</a>
+          <a href="phong-thi-nghiem.html">Phòng thí nghiệm</a>
+          <a href="bang-xep-hang.html">Bảng xếp hạng</a>
+        </div>
+        <div class="footer-col">
+          <h4>Hỗ trợ</h4>
+          <a href="trang-gioi-thieu.html">Giới thiệu</a>
+          <a href="tro-ly-ai.html">Trợ lý AI</a>
+          <a href="tin-nhan.html">Nhắn tin hỏi bài</a>
+          <a href="trang-gioi-thieu.html#hoi-dap">Câu hỏi thường gặp</a>
+        </div>
+        <div class="footer-col">
+          <h4>Tài khoản</h4>
+          <a href="dang-nhap.html">Đăng nhập</a>
+          <a href="dang-ky.html">Đăng ký</a>
+          <a href="ca-nhan.html">Trang cá nhân</a>
+          <a href="dang-tai.html">Đăng tài liệu (giáo viên)</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Kho Tài Liệu · Bản giao diện tĩnh (HTML/CSS)</span>
+        <span>Làm với ♥ cho các sĩ tử THPTQG</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Nhạc nền sự kiện: bài hiện ra tùy theo class chủ đề trên <body> -->
+  <div id="music-player" class="music-player" popover>
+    <div class="music-player-head">
+      <span class="music-disc"><i class="i i-music"></i></span>
+      <div>
+        <b class="track-title track-giang-sinh">Jingle Bells (bản chuông)</b>
+        <b class="track-title track-trung-thu">Đêm hội trăng rằm</b>
+        <b class="track-title track-tet">Xuân về rộn ràng</b>
+        <span class="text-muted">Nhạc nền sự kiện</span>
+      </div>
+      <button class="icon-btn" popovertarget="music-player" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+    </div>
+    <audio class="track-giang-sinh" controls loop preload="none" src="assets/audio/giang-sinh.wav"></audio>
+    <audio class="track-trung-thu" controls loop preload="none" src="assets/audio/trung-thu.wav"></audio>
+    <audio class="track-tet" controls loop preload="none" src="assets/audio/tet.wav"></audio>
+    <small>Trình duyệt không cho tự phát nhạc, bấm ▶ để nghe.</small>
+  </div>
+
+  <!-- Trợ lý AI nổi (popover của HTML, không cần JavaScript) -->
+  <button class="ai-fab" popovertarget="ai-widget"><span class="ai-fab-icon"><i class="i i-bot"></i></span><span>Hỏi trợ lý AI</span></button>
+  <div id="ai-widget" class="ai-widget" popover>
+    <div class="ai-widget-head">
+      <span class="avatar ai-avatar"><i class="i i-bot"></i></span>
+      <div><b>Trợ lý AI</b><small><span class="live-dot"></span>Đang trực tuyến</small></div>
+      <button class="icon-btn" popovertarget="ai-widget" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+    </div>
+    <div class="ai-widget-body">
+      <p class="bubble bot">Chào Khang! Mình có thể giải thích bài, tóm tắt tài liệu hoặc tạo đề ôn tập cho bạn.</p>
+      <p class="bubble me">Chu kì con lắc lò xo phụ thuộc vào gì?</p>
+      <p class="bubble bot">Chu kì <b>T = 2π√(m/k)</b> chỉ phụ thuộc khối lượng <i>m</i> và độ cứng <i>k</i>, không phụ thuộc biên độ. Xem lại bài giảng "Con lắc lò xo" từ phút 12:34 nhé.</p>
+      <div class="bubble bot typing"><span></span><span></span><span></span></div>
+    </div>
+    <div class="ai-suggest">
+      <a href="tro-ly-ai.html">Tóm tắt tài liệu</a>
+      <a href="tro-ly-ai.html">Tạo 10 câu trắc nghiệm</a>
+      <a href="tro-ly-ai.html">Giải thích công thức</a>
+    </div>
+    <form class="ai-widget-input" action="tro-ly-ai.html">
+      <input class="input" placeholder="Nhập câu hỏi của bạn..." aria-label="Câu hỏi cho trợ lý AI">
+      <button class="btn btn-primary btn-icon" type="submit" aria-label="Gửi"><i class="i i-send-horizontal"></i></button>
+    </form>
+  </div>
+</body>
+</html>

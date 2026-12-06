@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trợ lý AI · Kho Tài Liệu</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/pages/chat.css">
+</head>
+<!-- Chủ đề sự kiện: theme-giang-sinh | theme-trung-thu | theme-tet (bỏ class = mặc định) -->
+<body class="theme-giang-sinh">
+  <!-- Trang trí sự kiện (nằm sau nội dung). Đổi chủ đề: sửa class của <body> -->
+  <div class="event-decor" aria-hidden="true">
+    <div class="decor decor-giang-sinh">
+      <span class="snow"></span>
+      <span class="snow snow-2"></span>
+      <span class="hang ornament o1"><i></i></span>
+      <span class="hang ornament o2"><i></i></span>
+      <span class="hang ornament o3"><i></i></span>
+      <span class="hang ornament o4"><i></i></span>
+      <span class="hang xmas-star"></span>
+    </div>
+    <div class="decor decor-trung-thu">
+      <span class="moon"></span>
+      <span class="stars"></span>
+      <span class="hang lantern l1"><i></i></span>
+      <span class="hang lantern l2"><i></i></span>
+      <span class="hang lantern l3"><i></i></span>
+      <span class="hang star-lantern"></span>
+    </div>
+    <div class="decor decor-tet">
+      <span class="petals"></span>
+      <span class="petals petals-2"></span>
+      <span class="hang lixi x1"></span>
+      <span class="hang lixi x2"></span>
+      <span class="hang lantern t1"><i></i></span>
+      <span class="hang lantern t2"><i></i></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><i class="i i-library-big"></i></span><span class="brand-text">Kho <b>Tài Liệu</b></span></a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html"><i class="i i-house"></i>Trang chủ</a>
+        <a href="tai-lieu.html"><i class="i i-book-open"></i>Tài liệu</a>
+        <a href="bai-giang.html"><i class="i i-circle-play"></i>Bài giảng</a>
+        <a href="phong-thi-nghiem.html"><i class="i i-flask-conical"></i>Thí nghiệm</a>
+        <a href="bang-xep-hang.html"><i class="i i-trophy"></i>Xếp hạng</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn hide-sm" href="tro-ly-ai.html" data-tooltip="Trợ lý AI"><i class="i i-sparkles"></i></a>
+        <a class="icon-btn" href="tin-nhan.html" data-tooltip="Tin nhắn"><i class="i i-message-circle"></i><span class="count">3</span></a>
+        <details class="dropdown">
+          <summary class="icon-btn" aria-label="Thông báo"><i class="i i-bell"></i><span class="count">3</span></summary>
+          <div class="dropdown-menu notif-menu">
+            <p class="dropdown-label">Thông báo mới</p>
+            <a class="notif-item unread" href="xem-bai-giang.html">
+              <span class="notif-icon"><i class="i i-circle-play"></i></span>
+              <span><p>Cô Trần Thu Hà vừa đăng bài giảng <b>Sóng cơ – Giao thoa sóng</b></p><small>5 phút trước</small></span>
+            </a>
+            <a class="notif-item unread" href="chi-tiet-tai-lieu.html">
+              <span class="notif-icon"><i class="i i-pencil"></i></span>
+              <span><p>Bạn được cấp quyền <b>chỉnh sửa</b> tài liệu "Đề cương ôn tập HK1 – Vật lí"</p><small>1 giờ trước</small></span>
+            </a>
+            <a class="notif-item" href="bang-xep-hang.html">
+              <span class="notif-icon"><i class="i i-trophy"></i></span>
+              <span><p>Chúc mừng! Bạn đã lên hạng <b>#27</b> bảng xếp hạng tuần</p><small>Hôm qua</small></span>
+            </a>
+          </div>
+        </details>
+        <details class="dropdown user-menu">
+          <summary>
+            <span class="avatar avatar-sm av-3">MK</span>
+            <span class="user-meta"><b>Minh Khang</b><small>Học sinh · 12A1</small></span>
+            <i class="i i-chevron-down"></i>
+          </summary>
+          <div class="dropdown-menu">
+            <div class="menu-profile">
+              <span class="avatar av-3">MK</span>
+              <div><b>Trần Minh Khang</b><small>khang.tm@hocsinh.edu.vn</small></div>
+            </div>
+            <hr>
+            <a href="ca-nhan.html"><i class="i i-user-round"></i>Trang cá nhân</a>
+            <a href="ca-nhan.html#lich-su-xem"><i class="i i-history"></i>Lịch sử xem bài giảng</a>
+            <a href="tin-nhan.html"><i class="i i-message-circle"></i>Tin nhắn</a>
+            <hr>
+            <p class="dropdown-label">Xem giao diện vai trò khác</p>
+            <a href="dang-tai.html"><i class="i i-cloud-upload"></i>Giáo viên · Đăng tài liệu</a>
+            <a href="quan-tri.html"><i class="i i-shield-check"></i>Quản trị viên · Duyệt bài</a>
+            <hr>
+            <a href="dang-nhap.html"><i class="i i-log-out"></i>Đăng xuất</a>
+          </div>
+        </details>
+        <label for="nav-toggle" class="icon-btn nav-burger" aria-label="Mở menu"><i class="i i-menu"></i></label>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-page">
+    <div class="container">
+      <div class="ai-app">
+        <!-- ========== Lịch sử trò chuyện ========== -->
+        <aside class="ai-side">
+          <a class="btn btn-primary btn-block" href="tro-ly-ai.html"><i class="i i-plus"></i>Cuộc trò chuyện mới</a>
+          <div class="input-icon">
+            <i class="i i-search"></i>
+            <input class="input" type="search" placeholder="Tìm cuộc trò chuyện..." aria-label="Tìm cuộc trò chuyện">
+          </div>
+          <nav class="history" aria-label="Lịch sử">
+            <h3>Hôm nay</h3>
+            <a class="active" href="tro-ly-ai.html"><i class="i i-message-circle"></i><span>Chu kì con lắc lò xo</span></a>
+            <a href="tro-ly-ai.html"><i class="i i-message-circle"></i><span>Tóm tắt đề thi thử Toán lần 1</span></a>
+            <h3>7 ngày trước</h3>
+            <a href="tro-ly-ai.html"><i class="i i-message-circle"></i><span>10 câu trắc nghiệm về este</span></a>
+            <a href="tro-ly-ai.html"><i class="i i-message-circle"></i><span>Dàn ý nghị luận xã hội về lòng biết ơn</span></a>
+            <a href="tro-ly-ai.html"><i class="i i-message-circle"></i><span>Phân biệt thì hiện tại hoàn thành</span></a>
+            <h3>Tháng trước</h3>
+            <a href="tro-ly-ai.html"><i class="i i-message-circle"></i><span>Quy luật phân li độc lập</span></a>
+          </nav>
+          <div class="quota">
+            <b>Còn 38 / 50 lượt hỏi hôm nay</b>
+            <div class="progress"><span style="--value: 76%"></span></div>
+          </div>
+        </aside>
+
+        <!-- ========== Khung trò chuyện với AI ========== -->
+        <section class="ai-main">
+          <header class="chat-head">
+            <span class="avatar bot-avatar"><i class="i i-bot"></i></span>
+            <div>
+              <b>Trợ lý AI Kho Tài Liệu</b>
+              <small><span class="live-dot"></span>Trả lời dựa trên tài liệu và bài giảng đã duyệt</small>
+            </div>
+            <div class="chat-head-actions">
+              <button class="icon-btn" type="button" data-tooltip="Xuất cuộc trò chuyện"><i class="i i-download"></i></button>
+              <button class="icon-btn" type="button" data-tooltip="Xóa cuộc trò chuyện"><i class="i i-trash-2"></i></button>
+            </div>
+          </header>
+
+          <div class="ai-modes" role="radiogroup" aria-label="Chế độ">
+            <label class="chip"><input type="radio" name="ai-mode" checked><i class="i i-lightbulb"></i>Giải thích khái niệm</label>
+            <label class="chip"><input type="radio" name="ai-mode"><i class="i i-wand-sparkles"></i>Giải bài tập</label>
+            <label class="chip"><input type="radio" name="ai-mode"><i class="i i-file-text"></i>Tóm tắt tài liệu</label>
+            <label class="chip"><input type="radio" name="ai-mode"><i class="i i-list-checks"></i>Tạo đề trắc nghiệm</label>
+          </div>
+
+          <div class="ai-thread">
+            <div class="turn user">
+              <span class="avatar avatar-sm av-3">MK</span>
+              <div class="turn-body">Giải thích giúp mình vì sao chu kì con lắc lò xo không phụ thuộc vào biên độ?</div>
+            </div>
+
+            <div class="turn bot">
+              <span class="avatar avatar-sm bot-avatar"><i class="i i-bot"></i></span>
+              <div class="turn-body">
+                <p>Câu hỏi hay! Mình giải thích theo 3 bước nhé:</p>
+                <ol>
+                  <li>Theo định luật II Newton, vật chịu lực đàn hồi F = −kx nên <span class="math">ma = −kx</span>, tức là <span class="math">x'' + (k/m)·x = 0</span>.</li>
+                  <li>Phương trình này có nghiệm <span class="math">x = A cos(ωt + φ)</span> với <span class="math">ω = √(k/m)</span>.</li>
+                  <li>Chu kì <span class="math">T = 2π/ω = 2π√(m/k)</span>: công thức chỉ chứa m và k, hoàn toàn không có biên độ A.</li>
+                </ol>
+                <div class="example-box"><b>Ví dụ:</b> con lắc có k = 100 N/m, m = 250 g thì T = 2π√(0,25/100) = 0,1π ≈ 0,314 s, dù bạn kéo vật ra 2 cm hay 5 cm.</div>
+                <div class="sources">
+                  <a class="source" href="chi-tiet-tai-lieu.html"><i class="i i-file-text"></i><span><b>Tổng hợp công thức Con lắc lò xo</b><small>Tài liệu · trang 2</small></span></a>
+                  <a class="source" href="xem-bai-giang.html"><i class="i i-circle-play"></i><span><b>Bài giảng: Con lắc lò xo</b><small>Video · từ phút 12:34</small></span></a>
+                </div>
+                <div class="turn-actions">
+                  <button class="btn btn-sm btn-ghost" type="button"><i class="i i-copy"></i>Sao chép</button>
+                  <button class="btn btn-sm btn-ghost" type="button" aria-label="Hữu ích"><i class="i i-thumbs-up"></i></button>
+                  <button class="btn btn-sm btn-ghost" type="button" aria-label="Chưa hữu ích"><i class="i i-thumbs-down"></i></button>
+                  <button class="btn btn-sm btn-soft" type="button"><i class="i i-list-checks"></i>Tạo câu hỏi luyện tập</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="turn user">
+              <span class="avatar avatar-sm av-3">MK</span>
+              <div class="turn-body">Tạo cho mình 3 câu trắc nghiệm về phần này nha</div>
+            </div>
+
+            <div class="turn bot">
+              <span class="avatar avatar-sm bot-avatar"><i class="i i-bot"></i></span>
+              <div class="turn-body">
+                <p>Bạn chọn đáp án để kiểm tra ngay nhé (đúng sẽ hiện màu xanh):</p>
+                <!-- Chấm điểm bằng CSS: đáp án đúng có class "correct" -->
+                <div class="quiz">
+                  <div class="quiz-q">
+                    <p>Câu 1. Nếu tăng khối lượng vật nặng lên 4 lần thì chu kì con lắc lò xo</p>
+                    <div class="quiz-opts">
+                      <label class="quiz-opt"><input type="radio" name="q1" class="correct"> A. tăng 2 lần</label>
+                      <label class="quiz-opt"><input type="radio" name="q1"> B. tăng 4 lần</label>
+                      <label class="quiz-opt"><input type="radio" name="q1"> C. giảm 2 lần</label>
+                      <label class="quiz-opt"><input type="radio" name="q1"> D. không đổi</label>
+                    </div>
+                    <p class="quiz-feedback ok">Chính xác! T tỉ lệ với √m nên m tăng 4 lần thì T tăng 2 lần.</p>
+                    <p class="quiz-feedback no">Chưa đúng. Gợi ý: T = 2π√(m/k), T tỉ lệ với căn bậc hai của m.</p>
+                  </div>
+                  <div class="quiz-q">
+                    <p>Câu 2. Con lắc lò xo có k = 100 N/m, m = 100 g, lấy π² = 10. Tần số dao động là</p>
+                    <div class="quiz-opts">
+                      <label class="quiz-opt"><input type="radio" name="q2"> A. 2,5 Hz</label>
+                      <label class="quiz-opt"><input type="radio" name="q2" class="correct"> B. 5 Hz</label>
+                      <label class="quiz-opt"><input type="radio" name="q2"> C. 10 Hz</label>
+                      <label class="quiz-opt"><input type="radio" name="q2"> D. 0,2 Hz</label>
+                    </div>
+                    <p class="quiz-feedback ok">Chính xác! ω = √(k/m) = √1000 = 10π rad/s nên f = ω/2π = 5 Hz.</p>
+                    <p class="quiz-feedback no">Chưa đúng. Gợi ý: tính ω = √(k/m) với m = 0,1 kg, rồi f = ω/2π.</p>
+                  </div>
+                  <div class="quiz-q">
+                    <p>Câu 3. Cơ năng của con lắc lò xo dao động điều hòa tỉ lệ thuận với</p>
+                    <div class="quiz-opts">
+                      <label class="quiz-opt"><input type="radio" name="q3"> A. biên độ</label>
+                      <label class="quiz-opt"><input type="radio" name="q3" class="correct"> B. bình phương biên độ</label>
+                      <label class="quiz-opt"><input type="radio" name="q3"> C. khối lượng vật</label>
+                      <label class="quiz-opt"><input type="radio" name="q3"> D. chu kì dao động</label>
+                    </div>
+                    <p class="quiz-feedback ok">Chính xác! W = ½kA², tỉ lệ với A².</p>
+                    <p class="quiz-feedback no">Chưa đúng. Gợi ý: nhớ lại công thức W = ½kA².</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="turn bot">
+              <span class="avatar avatar-sm bot-avatar"><i class="i i-bot"></i></span>
+              <div class="typing" aria-label="AI đang trả lời"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+
+          <form class="ai-composer" action="tro-ly-ai.html">
+            <div class="ai-input">
+              <button class="icon-btn" type="button" data-tooltip="Đính kèm tài liệu"><i class="i i-paperclip"></i></button>
+              <textarea rows="1" placeholder="Hỏi về bài học, dán đề bài hoặc yêu cầu tóm tắt tài liệu..." aria-label="Câu hỏi cho AI"></textarea>
+              <button class="icon-btn" type="button" data-tooltip="Nói"><i class="i i-mic"></i></button>
+              <button class="btn btn-primary btn-icon" type="submit" aria-label="Gửi"><i class="i i-send-horizontal"></i></button>
+            </div>
+            <p class="ai-hint">AI có thể nhầm lẫn. Hãy kiểm tra lại với tài liệu hoặc hỏi thầy cô khi cần.</p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

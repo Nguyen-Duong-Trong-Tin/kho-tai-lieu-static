@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng thí nghiệm ảo · Kho Tài Liệu</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/pages/lab.css">
+</head>
+<!-- Chủ đề sự kiện: theme-giang-sinh | theme-trung-thu | theme-tet (bỏ class = mặc định) -->
+<body class="theme-giang-sinh">
+  <!-- Trang trí sự kiện (nằm sau nội dung). Đổi chủ đề: sửa class của <body> -->
+  <div class="event-decor" aria-hidden="true">
+    <div class="decor decor-giang-sinh">
+      <span class="snow"></span>
+      <span class="snow snow-2"></span>
+      <span class="hang ornament o1"><i></i></span>
+      <span class="hang ornament o2"><i></i></span>
+      <span class="hang ornament o3"><i></i></span>
+      <span class="hang ornament o4"><i></i></span>
+      <span class="hang xmas-star"></span>
+    </div>
+    <div class="decor decor-trung-thu">
+      <span class="moon"></span>
+      <span class="stars"></span>
+      <span class="hang lantern l1"><i></i></span>
+      <span class="hang lantern l2"><i></i></span>
+      <span class="hang lantern l3"><i></i></span>
+      <span class="hang star-lantern"></span>
+    </div>
+    <div class="decor decor-tet">
+      <span class="petals"></span>
+      <span class="petals petals-2"></span>
+      <span class="hang lixi x1"></span>
+      <span class="hang lixi x2"></span>
+      <span class="hang lantern t1"><i></i></span>
+      <span class="hang lantern t2"><i></i></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><i class="i i-library-big"></i></span><span class="brand-text">Kho <b>Tài Liệu</b></span></a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html"><i class="i i-house"></i>Trang chủ</a>
+        <a href="tai-lieu.html"><i class="i i-book-open"></i>Tài liệu</a>
+        <a href="bai-giang.html"><i class="i i-circle-play"></i>Bài giảng</a>
+        <a href="phong-thi-nghiem.html" aria-current="page"><i class="i i-flask-conical"></i>Thí nghiệm</a>
+        <a href="bang-xep-hang.html"><i class="i i-trophy"></i>Xếp hạng</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn hide-sm" href="tro-ly-ai.html" data-tooltip="Trợ lý AI"><i class="i i-sparkles"></i></a>
+        <a class="icon-btn" href="tin-nhan.html" data-tooltip="Tin nhắn"><i class="i i-message-circle"></i><span class="count">3</span></a>
+        <details class="dropdown">
+          <summary class="icon-btn" aria-label="Thông báo"><i class="i i-bell"></i><span class="count">3</span></summary>
+          <div class="dropdown-menu notif-menu">
+            <p class="dropdown-label">Thông báo mới</p>
+            <a class="notif-item unread" href="xem-bai-giang.html">
+              <span class="notif-icon"><i class="i i-circle-play"></i></span>
+              <span><p>Cô Trần Thu Hà vừa đăng bài giảng <b>Sóng cơ – Giao thoa sóng</b></p><small>5 phút trước</small></span>
+            </a>
+            <a class="notif-item unread" href="chi-tiet-tai-lieu.html">
+              <span class="notif-icon"><i class="i i-pencil"></i></span>
+              <span><p>Bạn được cấp quyền <b>chỉnh sửa</b> tài liệu "Đề cương ôn tập HK1 – Vật lí"</p><small>1 giờ trước</small></span>
+            </a>
+            <a class="notif-item" href="bang-xep-hang.html">
+              <span class="notif-icon"><i class="i i-trophy"></i></span>
+              <span><p>Chúc mừng! Bạn đã lên hạng <b>#27</b> bảng xếp hạng tuần</p><small>Hôm qua</small></span>
+            </a>
+          </div>
+        </details>
+        <details class="dropdown user-menu">
+          <summary>
+            <span class="avatar avatar-sm av-3">MK</span>
+            <span class="user-meta"><b>Minh Khang</b><small>Học sinh · 12A1</small></span>
+            <i class="i i-chevron-down"></i>
+          </summary>
+          <div class="dropdown-menu">
+            <div class="menu-profile">
+              <span class="avatar av-3">MK</span>
+              <div><b>Trần Minh Khang</b><small>khang.tm@hocsinh.edu.vn</small></div>
+            </div>
+            <hr>
+            <a href="ca-nhan.html"><i class="i i-user-round"></i>Trang cá nhân</a>
+            <a href="ca-nhan.html#lich-su-xem"><i class="i i-history"></i>Lịch sử xem bài giảng</a>
+            <a href="tin-nhan.html"><i class="i i-message-circle"></i>Tin nhắn</a>
+            <hr>
+            <p class="dropdown-label">Xem giao diện vai trò khác</p>
+            <a href="dang-tai.html"><i class="i i-cloud-upload"></i>Giáo viên · Đăng tài liệu</a>
+            <a href="quan-tri.html"><i class="i i-shield-check"></i>Quản trị viên · Duyệt bài</a>
+            <hr>
+            <a href="dang-nhap.html"><i class="i i-log-out"></i>Đăng xuất</a>
+          </div>
+        </details>
+        <label for="nav-toggle" class="icon-btn nav-burger" aria-label="Mở menu"><i class="i i-menu"></i></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="event-banner">
+    <div class="container event-banner-inner">
+      <p class="eb-text eb-giang-sinh"><i class="i i-gift"></i><span><b>Giáng sinh an lành!</b> Bộ đề ôn tập học kì I được mở miễn phí đến hết 25/12.</span></p>
+      <p class="eb-text eb-trung-thu"><i class="i i-moon"></i><span><b>Trung thu đoàn viên!</b> Rước đèn cùng thí nghiệm "thắp sáng bóng đèn" trong phòng thí nghiệm ảo.</span></p>
+      <p class="eb-text eb-tet"><i class="i i-sparkles"></i><span><b>Chúc mừng năm mới 2027!</b> Lì xì 50 lượt hỏi Trợ lý AI cho mọi học sinh.</span></p>
+      <button class="eb-music" popovertarget="music-player"><i class="i i-music"></i>Nhạc nền</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <div class="container lab">
+      <div class="page-head">
+        <div>
+          <nav class="breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><i class="i i-chevron-right"></i><span>Phòng thí nghiệm</span></nav>
+          <h1 class="page-title">Phòng thí nghiệm ảo</h1>
+          <p class="page-desc">Bấm thẳng vào dụng cụ để làm thí nghiệm: châm đèn cồn, đóng công tắc, rót nước vào phễu. Bật "Hướng dẫn từng bước" nếu bạn cần gợi ý.</p>
+        </div>
+        <div class="page-actions">
+          <!-- Công tắc bật/tắt gợi ý trên các trạm (CSS :has) -->
+          <label class="switch guide-switch"><input type="checkbox" id="lab-guide"><span class="switch-track"></span>Hướng dẫn từng bước</label>
+          <a class="btn" href="xem-bai-giang.html"><i class="i i-circle-play"></i>Video hướng dẫn</a>
+        </div>
+      </div>
+
+      <div class="lab-layout">
+        <!-- ========== Tủ dụng cụ ========== -->
+        <aside class="card toolbox">
+          <div class="card-head"><h2 class="card-title"><i class="i i-briefcase"></i>Dụng cụ</h2><span class="badge">12 món</span></div>
+          <div class="tool-list">
+            <p class="tool-group">Trạm 1 · Đun nóng</p>
+            <a class="tool" href="#tram-1"><span class="tool-icon"><i class="i i-flame"></i></span><span><b>Đèn cồn</b><small>Nguồn nhiệt để đun nóng</small></span></a>
+            <a class="tool" href="#tram-1"><span class="tool-icon"><i class="i i-flask-round"></i></span><span><b>Cốc thủy tinh</b><small>Chịu nhiệt, có vạch chia</small></span></a>
+            <a class="tool" href="#tram-1"><span class="tool-icon"><i class="i i-thermometer"></i></span><span><b>Nhiệt kế</b><small>Đo nhiệt độ nước</small></span></a>
+            <a class="tool" href="#tram-1"><span class="tool-icon"><i class="i i-grid-3x3"></i></span><span><b>Giá ba chân &amp; lưới</b><small>Đỡ cốc khi đun</small></span></a>
+            <p class="tool-group">Trạm 2 · Mạch điện</p>
+            <a class="tool" href="#tram-2"><span class="tool-icon"><i class="i i-battery-full"></i></span><span><b>Pin 4,5 V</b><small>Nguồn điện một chiều</small></span></a>
+            <a class="tool" href="#tram-2"><span class="tool-icon"><i class="i i-toggle-left"></i></span><span><b>Công tắc</b><small>Đóng / mở mạch điện</small></span></a>
+            <a class="tool" href="#tram-2"><span class="tool-icon"><i class="i i-lightbulb"></i></span><span><b>Bóng đèn</b><small>Sáng khi có dòng điện</small></span></a>
+            <a class="tool" href="#tram-2"><span class="tool-icon"><i class="i i-cable"></i></span><span><b>Dây dẫn</b><small>Nối các thiết bị</small></span></a>
+            <p class="tool-group">Trạm 3 · Lọc nước</p>
+            <a class="tool" href="#tram-3"><span class="tool-icon"><i class="i i-funnel"></i></span><span><b>Phễu</b><small>Dẫn nước qua giấy lọc</small></span></a>
+            <a class="tool" href="#tram-3"><span class="tool-icon"><i class="i i-sticky-note"></i></span><span><b>Giấy lọc</b><small>Giữ lại cặn đất cát</small></span></a>
+            <a class="tool" href="#tram-3"><span class="tool-icon"><i class="i i-test-tube"></i></span><span><b>Giá đỡ</b><small>Giữ phễu cố định</small></span></a>
+            <a class="tool" href="#tram-3"><span class="tool-icon"><i class="i i-droplets"></i></span><span><b>Nước đục</b><small>Nước có lẫn đất cát</small></span></a>
+          </div>
+          <div class="note warning"><i class="i i-triangle-alert"></i><p>Làm thí nghiệm thật luôn cần giáo viên hướng dẫn và đồ bảo hộ.</p></div>
+        </aside>
+
+        <!-- ========== Bàn thí nghiệm ========== -->
+        <div class="bench">
+          <!-- ===== Trạm 1 ===== -->
+          <section class="station" id="tram-1">
+            <input type="checkbox" id="lab-lamp" class="sr-only">
+            <header class="station-head">
+              <span class="station-no">1</span>
+              <div><h2>Đun nóng nước bằng đèn cồn</h2><p>Hóa học – Vật lí · Sự sôi của nước</p></div>
+              <label for="lab-lamp" class="btn btn-sm station-btn">
+                <span class="when-off"><i class="i i-flame"></i>Châm đèn cồn</span>
+                <span class="when-on"><i class="i i-x"></i>Đậy nắp tắt đèn</span>
+              </label>
+            </header>
+            <label for="lab-lamp" class="stage">
+              <svg viewBox="0 0 560 300" role="img" aria-label="Đèn cồn đặt dưới giá ba chân, trên giá là cốc nước, bên cạnh có nhiệt kế">
+                <defs>
+                  <linearGradient id="s1-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7d3b1"/><stop offset="1" stop-color="#cfae7e"/></linearGradient>
+                  <linearGradient id="s1-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".6"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".3"/><stop offset="1" stop-color="#bae6fd" stop-opacity=".6"/></linearGradient>
+                  <radialGradient id="s1-flame" cx=".5" cy=".75" r=".75"><stop offset="0" stop-color="#fef9c3"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></radialGradient>
+                  <radialGradient id="s1-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fde68a" stop-opacity=".8"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect x="0" y="268" width="560" height="32" fill="url(#s1-wood)"/>
+                <!-- chân sau giá ba chân -->
+                <line x1="280" y1="158" x2="280" y2="262" stroke="#a3a3a3" stroke-width="6" stroke-linecap="round"/>
+                <!-- đèn cồn -->
+                <g class="clickable">
+                  <path d="M244 268 h72 a8 8 0 0 0 8 -8 v-16 c0 -20 -20 -32 -44 -32 s-44 12 -44 32 v16 a8 8 0 0 0 8 8 z" fill="url(#s1-glass)" stroke="#94a3b8" stroke-width="3"/>
+                  <path d="M240 244 h80 v14 a6 6 0 0 1 -6 6 h-68 a6 6 0 0 1 -6 -6 z" fill="#c4b5fd" opacity=".75"/>
+                  <rect x="270" y="200" width="20" height="14" rx="3" fill="#9ca3af"/>
+                  <rect x="277" y="190" width="6" height="12" rx="2" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5"/>
+                  <text x="280" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">CỒN</text>
+                </g>
+                <!-- ngọn lửa (hiện khi châm đèn) -->
+                <g class="flame">
+                  <ellipse cx="280" cy="172" rx="36" ry="30" fill="url(#s1-glow)"/>
+                  <path d="M280 156 C 297 172, 295 185, 280 192 C 265 185, 263 172, 280 156 Z" fill="url(#s1-flame)"/>
+                  <path d="M280 170 C 287 178, 286 186, 280 190 C 274 186, 273 178, 280 170 Z" fill="#60a5fa" opacity=".85"/>
+                </g>
+                <!-- nắp đèn cồn (bay ra khi châm lửa) -->
+                <path class="lamp-cap" d="M264 204 h32 v-10 a16 16 0 0 0 -32 0 z" fill="#64748b"/>
+                <!-- chân trước, vòng giá và lưới thép -->
+                <line x1="218" y1="158" x2="192" y2="266" stroke="#6b7280" stroke-width="6" stroke-linecap="round"/>
+                <line x1="342" y1="158" x2="368" y2="266" stroke="#6b7280" stroke-width="6" stroke-linecap="round"/>
+                <rect x="202" y="150" width="156" height="9" rx="4" fill="#6b7280"/>
+                <rect x="212" y="143" width="136" height="8" rx="2" fill="#d1d5db" stroke="#9ca3af" stroke-dasharray="3 3"/>
+                <!-- cốc thủy tinh có nước -->
+                <path d="M222 58 h116" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                <path d="M228 58 v72 a12 12 0 0 0 12 12 h80 a12 12 0 0 0 12 -12 v-72" fill="url(#s1-glass)" stroke="#94a3b8" stroke-width="3"/>
+                <rect x="231" y="92" width="98" height="47" rx="9" fill="#93c5fd" opacity=".75"/>
+                <g stroke="#94a3b8" stroke-width="2"><line x1="316" y1="72" x2="326" y2="72"/><line x1="320" y1="86" x2="326" y2="86"/><line x1="316" y1="100" x2="326" y2="100"/><line x1="320" y1="114" x2="326" y2="114"/></g>
+                <!-- bọt khí -->
+                <g fill="#ffffff">
+                  <circle class="bubble" cx="254" cy="132" r="3"/>
+                  <circle class="bubble" cx="280" cy="136" r="4"/>
+                  <circle class="bubble" cx="304" cy="131" r="3"/>
+                  <circle class="bubble" cx="268" cy="128" r="2.5"/>
+                  <circle class="bubble" cx="294" cy="134" r="2"/>
+                </g>
+                <!-- hơi nước -->
+                <g>
+                  <path class="steam" d="M258 50 c-8 -9 8 -15 0 -24 c-8 -9 8 -15 0 -22"/>
+                  <path class="steam" d="M282 50 c-8 -9 8 -15 0 -24 c-8 -9 8 -15 0 -22"/>
+                  <path class="steam" d="M306 50 c-8 -9 8 -15 0 -24 c-8 -9 8 -15 0 -22"/>
+                </g>
+                <!-- nhiệt kế -->
+                <rect x="414" y="40" width="14" height="190" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5"/>
+                <rect class="mercury" x="418" y="60" width="6" height="176" rx="3" fill="#ef4444"/>
+                <circle cx="421" cy="236" r="13" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+                <g stroke="#94a3b8" stroke-width="2"><line x1="430" y1="60" x2="438" y2="60"/><line x1="430" y1="100" x2="436" y2="100"/><line x1="430" y1="140" x2="438" y2="140"/><line x1="430" y1="180" x2="436" y2="180"/><line x1="430" y1="220" x2="438" y2="220"/></g>
+                <g font-size="11" font-weight="600" fill="#64748b"><text x="442" y="64">100°</text><text x="442" y="144">50°</text><text x="442" y="224">0°</text></g>
+              </svg>
+              <span class="hint" style="left: 56%; top: 66%"><b>1</b>Bấm vào đèn cồn để châm lửa</span>
+              <span class="hint" style="left: 64%; top: 4%"><b>2</b>Theo dõi nhiệt kế</span>
+              <span class="hint" style="left: 3%; top: 26%"><b>3</b>Bọt khí xuất hiện khi nước sắp sôi</span>
+            </label>
+            <footer class="station-foot">
+              <span class="readout"><i class="i i-thermometer"></i>Nhiệt độ nước: <b class="temp"></b></span>
+              <span class="status when-off"><i class="i i-circle"></i>Đèn đang tắt</span>
+              <span class="status when-on"><i class="i i-flame"></i>Đang đun nóng...</span>
+            </footer>
+          </section>
+
+          <!-- ===== Trạm 2 ===== -->
+          <section class="station" id="tram-2">
+            <input type="checkbox" id="lab-switch" class="sr-only">
+            <header class="station-head">
+              <span class="station-no">2</span>
+              <div><h2>Thắp sáng bóng đèn bằng pin</h2><p>Vật lí · Mạch điện kín và mạch hở</p></div>
+              <label for="lab-switch" class="btn btn-sm station-btn">
+                <span class="when-off"><i class="i i-toggle-right"></i>Đóng công tắc</span>
+                <span class="when-on"><i class="i i-toggle-left"></i>Mở công tắc</span>
+              </label>
+            </header>
+            <label for="lab-switch" class="stage">
+              <svg viewBox="0 0 560 300" role="img" aria-label="Mạch điện gồm pin, công tắc, dây dẫn và bóng đèn">
+                <defs>
+                  <linearGradient id="s2-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7d3b1"/><stop offset="1" stop-color="#cfae7e"/></linearGradient>
+                  <radialGradient id="s2-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fef08a" stop-opacity=".95"/><stop offset=".45" stop-color="#fde047" stop-opacity=".45"/><stop offset="1" stop-color="#fde047" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect x="0" y="268" width="560" height="32" fill="url(#s2-wood)"/>
+                <!-- dây dẫn -->
+                <g fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M178 225 H230 V158 H252"/>
+                  <path d="M308 158 H404 V226"/>
+                  <path d="M476 232 H504 V258 H52 V225 H70"/>
+                </g>
+                <!-- dòng điện chạy (hiện khi đóng công tắc) -->
+                <path class="current" d="M178 225 H230 V158 H252"/>
+                <path class="current" d="M308 158 H404 V226"/>
+                <path class="current" d="M476 232 H504 V258 H52 V225 H70"/>
+                <!-- ánh sáng của bóng đèn -->
+                <circle class="bulb-glow" cx="280" cy="88" r="92" fill="url(#s2-glow)"/>
+                <g class="rays" stroke="#facc15" stroke-width="4" stroke-linecap="round">
+                  <line x1="280" y1="4" x2="280" y2="22"/>
+                  <line x1="216" y1="30" x2="228" y2="42"/>
+                  <line x1="344" y1="30" x2="332" y2="42"/>
+                  <line x1="188" y1="92" x2="206" y2="92"/>
+                  <line x1="372" y1="92" x2="354" y2="92"/>
+                </g>
+                <!-- bóng đèn -->
+                <g class="clickable">
+                  <circle class="bulb-glass" cx="280" cy="88" r="38" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3"/>
+                  <path class="filament" d="M268 124 L272 96 q4 -10 8 0 q4 -10 8 0 L292 124" fill="none" stroke="#78716c" stroke-width="2.5" stroke-linecap="round"/>
+                  <rect x="262" y="122" width="36" height="28" rx="4" fill="#9ca3af"/>
+                  <g stroke="#6b7280" stroke-width="2"><line x1="262" y1="130" x2="298" y2="130"/><line x1="262" y1="138" x2="298" y2="138"/></g>
+                  <rect x="250" y="150" width="60" height="14" rx="4" fill="#475569"/>
+                </g>
+                <text x="280" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Bóng đèn</text>
+                <!-- pin -->
+                <rect x="70" y="200" width="100" height="50" rx="8" fill="#1f2937"/>
+                <rect x="70" y="200" width="40" height="50" rx="8" fill="#f59e0b"/>
+                <rect x="100" y="200" width="10" height="50" fill="#f59e0b"/>
+                <rect x="170" y="215" width="8" height="20" rx="2" fill="#9ca3af"/>
+                <text x="150" y="231" font-size="18" font-weight="800" fill="#ffffff">+</text>
+                <text x="82" y="231" font-size="18" font-weight="800" fill="#1f2937">−</text>
+                <text x="120" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#7c5a2e">Pin 4,5 V</text>
+                <!-- công tắc -->
+                <g class="clickable">
+                  <rect x="388" y="232" width="100" height="16" rx="5" fill="#475569"/>
+                  <circle cx="404" cy="232" r="7" fill="#9ca3af"/>
+                  <circle cx="474" cy="232" r="7" fill="#9ca3af"/>
+                  <g class="lever">
+                    <rect x="400" y="227" width="78" height="9" rx="4.5" fill="#f59e0b"/>
+                    <circle cx="476" cy="231" r="7" fill="#ef4444"/>
+                  </g>
+                </g>
+                <text x="438" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#7c5a2e">Công tắc</text>
+              </svg>
+              <span class="hint" style="left: 60%; top: 58%"><b>1</b>Bấm vào công tắc để đóng mạch</span>
+              <span class="hint" style="left: 66%; top: 12%"><b>2</b>Dòng điện làm dây tóc nóng sáng</span>
+              <span class="hint" style="left: 3%; top: 44%"><b>3</b>Mở công tắc: mạch hở, đèn tắt</span>
+            </label>
+            <footer class="station-foot">
+              <span class="readout"><i class="i i-zap"></i>Mạch điện: <b class="when-off">hở</b><b class="when-on">kín · I ≈ 0,3 A</b></span>
+              <span class="status when-off"><i class="i i-lightbulb-off"></i>Đèn tắt</span>
+              <span class="status when-on"><i class="i i-lightbulb"></i>Đèn đang sáng</span>
+            </footer>
+          </section>
+
+          <!-- ===== Trạm 3 ===== -->
+          <section class="station" id="tram-3">
+            <input type="checkbox" id="lab-pour" class="sr-only">
+            <header class="station-head">
+              <span class="station-no">3</span>
+              <div><h2>Lọc nước đục bằng phễu và giấy lọc</h2><p>Hóa học · Tách chất rắn không tan</p></div>
+              <label for="lab-pour" class="btn btn-sm station-btn">
+                <span class="when-off"><i class="i i-droplets"></i>Rót nước vào phễu</span>
+                <span class="when-on"><i class="i i-rotate-ccw"></i>Làm lại</span>
+              </label>
+            </header>
+            <label for="lab-pour" class="stage">
+              <svg viewBox="0 0 560 300" role="img" aria-label="Phễu có giấy lọc đặt trên giá đỡ, cốc nước đục rót vào phễu, cốc hứng nước trong bên dưới">
+                <defs>
+                  <linearGradient id="s3-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7d3b1"/><stop offset="1" stop-color="#cfae7e"/></linearGradient>
+                  <linearGradient id="s3-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".6"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".3"/><stop offset="1" stop-color="#bae6fd" stop-opacity=".6"/></linearGradient>
+                </defs>
+                <rect x="0" y="268" width="560" height="32" fill="url(#s3-wood)"/>
+                <!-- giá đỡ -->
+                <rect x="110" y="254" width="130" height="14" rx="4" fill="#475569"/>
+                <rect x="128" y="40" width="8" height="216" rx="3" fill="#64748b"/>
+                <rect x="132" y="115" width="118" height="7" rx="3" fill="#64748b"/>
+                <!-- cốc hứng bên dưới -->
+                <path d="M234 196 h92" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                <path d="M240 196 v56 a10 10 0 0 0 10 10 h60 a10 10 0 0 0 10 -10 v-56" fill="url(#s3-glass)" stroke="#94a3b8" stroke-width="3"/>
+                <rect class="filtrate" x="243" y="228" width="74" height="31" rx="7" fill="#93c5fd" opacity=".85"/>
+                <!-- giọt nước đã lọc -->
+                <g fill="#60a5fa">
+                  <circle class="drop" cx="280" cy="218" r="3.5"/>
+                  <circle class="drop" cx="280" cy="218" r="3"/>
+                  <circle class="drop" cx="280" cy="218" r="3.5"/>
+                </g>
+                <!-- phễu + giấy lọc -->
+                <g class="clickable">
+                  <path d="M236 100 L324 100 L286 150 L286 214 L274 214 L274 150 Z" fill="url(#s3-glass)" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M244 104 L316 104 L288 142 L272 142 Z" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.5"/>
+                  <path class="funnel-water" d="M252 116 L308 116 L289 140 L271 140 Z" fill="#a16207"/>
+                  <path class="residue" d="M266 136 Q280 129 294 136 L289 141 L271 141 Z" fill="#78350f"/>
+                </g>
+                <ellipse cx="280" cy="118" rx="32" ry="5" fill="none" stroke="#64748b" stroke-width="5"/>
+                <!-- dòng nước đục rót vào phễu -->
+                <path class="stream" d="M358 88 C 340 90, 316 98, 300 114"/>
+                <!-- cốc nước đục (nghiêng khi rót) -->
+                <g class="pour-beaker clickable">
+                  <path d="M354 84 h80" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M360 84 v66 a10 10 0 0 0 10 10 h48 a10 10 0 0 0 10 -10 v-66" fill="url(#s3-glass)" stroke="#94a3b8" stroke-width="3"/>
+                  <rect x="363" y="112" width="62" height="45" rx="8" fill="#a16207" opacity=".85"/>
+                  <g fill="#78350f" opacity=".6"><circle cx="378" cy="140" r="3"/><circle cx="398" cy="128" r="2.5"/><circle cx="410" cy="146" r="3.5"/></g>
+                </g>
+                <g font-size="12" font-weight="700" fill="#475569">
+                  <text x="448" y="178">Cốc nước đục</text>
+                  <text x="336" y="246">Nước đã lọc</text>
+                </g>
+              </svg>
+              <span class="hint" style="left: 62%; top: 4%"><b>1</b>Bấm để rót nước đục vào phễu</span>
+              <span class="hint" style="left: 26%; top: 24%"><b>2</b>Giấy lọc giữ lại đất cát</span>
+              <span class="hint" style="left: 60%; top: 66%"><b>3</b>Nước trong chảy xuống cốc</span>
+            </label>
+            <footer class="station-foot">
+              <span class="readout"><i class="i i-droplets"></i>Nước sau lọc: <b class="when-off">chưa có</b><b class="when-on">trong, không còn cặn</b></span>
+              <span class="status when-off"><i class="i i-circle"></i>Chưa rót</span>
+              <span class="status when-on"><i class="i i-funnel"></i>Đang lọc...</span>
+            </footer>
+          </section>
+        </div>
+
+        <!-- ========== Hướng dẫn thí nghiệm ========== -->
+        <aside class="guide" aria-label="Hướng dẫn thí nghiệm">
+          <details open>
+            <summary><span class="station-no">1</span>Đun nóng nước bằng đèn cồn<i class="i i-chevron-down"></i></summary>
+            <div class="guide-body">
+              <h4>Mục tiêu</h4>
+              <p>Quan sát nhiệt độ tăng dần và hiện tượng sôi của nước.</p>
+              <h4>Dụng cụ</h4>
+              <div class="chip-row"><span>Đèn cồn</span><span>Giá ba chân</span><span>Lưới thép</span><span>Cốc chịu nhiệt</span><span>Nhiệt kế</span></div>
+              <h4>Các bước</h4>
+              <ol>
+                <li>Đặt lưới thép lên giá ba chân, đặt cốc nước lên lưới.</li>
+                <li>Mở nắp đèn cồn, dùng que diêm châm lửa vào bấc.</li>
+                <li>Đặt đèn dưới giá, theo dõi nhiệt kế mỗi phút.</li>
+                <li>Khi nước sôi, đậy nắp để tắt đèn.</li>
+              </ol>
+              <p class="explain"><b>Vì sao?</b> Nước nhận nhiệt nên nóng dần. Ở khoảng 100 °C (áp suất 1 atm), nước sôi, bọt khí sinh ra từ đáy cốc và nổi lên.</p>
+              <div class="note warning"><i class="i i-triangle-alert"></i><p>Không thổi tắt đèn cồn, không châm đèn từ một đèn cồn khác.</p></div>
+            </div>
+          </details>
+          <details>
+            <summary><span class="station-no">2</span>Thắp sáng bóng đèn bằng pin<i class="i i-chevron-down"></i></summary>
+            <div class="guide-body">
+              <h4>Mục tiêu</h4>
+              <p>Hiểu mạch kín, mạch hở và tác dụng phát sáng của dòng điện.</p>
+              <h4>Các bước</h4>
+              <ol>
+                <li>Nối cực dương của pin với bóng đèn.</li>
+                <li>Nối bóng đèn với công tắc, công tắc về cực âm.</li>
+                <li>Đóng công tắc và quan sát bóng đèn.</li>
+                <li>Mở công tắc: đèn tắt vì mạch hở.</li>
+              </ol>
+              <p class="explain"><b>Vì sao?</b> Khi mạch kín, dòng điện chạy qua dây tóc vonfram làm nó nóng tới hơn 2000 °C và phát sáng.</p>
+              <div class="note warning"><i class="i i-triangle-alert"></i><p>Tuyệt đối không dùng điện lưới 220 V cho thí nghiệm này.</p></div>
+            </div>
+          </details>
+          <details>
+            <summary><span class="station-no">3</span>Lọc nước bằng phễu<i class="i i-chevron-down"></i></summary>
+            <div class="guide-body">
+              <h4>Mục tiêu</h4>
+              <p>Tách chất rắn không tan ra khỏi nước bằng phương pháp lọc.</p>
+              <h4>Các bước</h4>
+              <ol>
+                <li>Gấp giấy lọc thành hình nón, đặt vào phễu và làm ướt cho giấy áp sát.</li>
+                <li>Đặt phễu lên giá, đuôi phễu chạm thành cốc hứng.</li>
+                <li>Rót từ từ nước đục theo đũa thủy tinh vào phễu.</li>
+                <li>Quan sát nước trong chảy xuống, cặn đọng lại trên giấy lọc.</li>
+              </ol>
+              <p class="explain"><b>Vì sao?</b> Lỗ của giấy lọc rất nhỏ nên giữ lại hạt đất cát, chỉ cho nước và chất tan đi qua.</p>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><span class="brand-mark"><i class="i i-library-big"></i></span><span class="brand-text">Kho <b>Tài Liệu</b></span></a>
+          <p class="footer-about">Kho tài liệu, đề thi và video bài giảng ôn thi THPTQG: giáo viên biên soạn, quản trị viên kiểm duyệt, học sinh học miễn phí.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Khám phá</h4>
+          <a href="tai-lieu.html">Tài liệu</a>
+          <a href="bai-giang.html">Bài giảng</a>
+          <a href="phong-thi-nghiem.html">Phòng thí nghiệm</a>
+          <a href="bang-xep-hang.html">Bảng xếp hạng</a>
+        </div>
+        <div class="footer-col">
+          <h4>Hỗ trợ</h4>
+          <a href="trang-gioi-thieu.html">Giới thiệu</a>
+          <a href="tro-ly-ai.html">Trợ lý AI</a>
+          <a href="tin-nhan.html">Nhắn tin hỏi bài</a>
+          <a href="trang-gioi-thieu.html#hoi-dap">Câu hỏi thường gặp</a>
+        </div>
+        <div class="footer-col">
+          <h4>Tài khoản</h4>
+          <a href="dang-nhap.html">Đăng nhập</a>
+          <a href="dang-ky.html">Đăng ký</a>
+          <a href="ca-nhan.html">Trang cá nhân</a>
+          <a href="dang-tai.html">Đăng tài liệu (giáo viên)</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Kho Tài Liệu · Bản giao diện tĩnh (HTML/CSS)</span>
+        <span>Làm với ♥ cho các sĩ tử THPTQG</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Nhạc nền sự kiện: bài hiện ra tùy theo class chủ đề trên <body> -->
+  <div id="music-player" class="music-player" popover>
+    <div class="music-player-head">
+      <span class="music-disc"><i class="i i-music"></i></span>
+      <div>
+        <b class="track-title track-giang-sinh">Jingle Bells (bản chuông)</b>
+        <b class="track-title track-trung-thu">Đêm hội trăng rằm</b>
+        <b class="track-title track-tet">Xuân về rộn ràng</b>
+        <span class="text-muted">Nhạc nền sự kiện</span>
+      </div>
+      <button class="icon-btn" popovertarget="music-player" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+    </div>
+    <audio class="track-giang-sinh" controls loop preload="none" src="assets/audio/giang-sinh.wav"></audio>
+    <audio class="track-trung-thu" controls loop preload="none" src="assets/audio/trung-thu.wav"></audio>
+    <audio class="track-tet" controls loop preload="none" src="assets/audio/tet.wav"></audio>
+    <small>Trình duyệt không cho tự phát nhạc, bấm ▶ để nghe.</small>
+  </div>
+
+  <!-- Trợ lý AI nổi (popover của HTML, không cần JavaScript) -->
+  <button class="ai-fab" popovertarget="ai-widget"><span class="ai-fab-icon"><i class="i i-bot"></i></span><span>Hỏi trợ lý AI</span></button>
+  <div id="ai-widget" class="ai-widget" popover>
+    <div class="ai-widget-head">
+      <span class="avatar ai-avatar"><i class="i i-bot"></i></span>
+      <div><b>Trợ lý AI</b><small><span class="live-dot"></span>Đang trực tuyến</small></div>
+      <button class="icon-btn" popovertarget="ai-widget" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+    </div>
+    <div class="ai-widget-body">
+      <p class="bubble bot">Chào Khang! Mình có thể giải thích bài, tóm tắt tài liệu hoặc tạo đề ôn tập cho bạn.</p>
+      <p class="bubble me">Chu kì con lắc lò xo phụ thuộc vào gì?</p>
+      <p class="bubble bot">Chu kì <b>T = 2π√(m/k)</b> chỉ phụ thuộc khối lượng <i>m</i> và độ cứng <i>k</i>, không phụ thuộc biên độ. Xem lại bài giảng "Con lắc lò xo" từ phút 12:34 nhé.</p>
+      <div class="bubble bot typing"><span></span><span></span><span></span></div>
+    </div>
+    <div class="ai-suggest">
+      <a href="tro-ly-ai.html">Tóm tắt tài liệu</a>
+      <a href="tro-ly-ai.html">Tạo 10 câu trắc nghiệm</a>
+      <a href="tro-ly-ai.html">Giải thích công thức</a>
+    </div>
+    <form class="ai-widget-input" action="tro-ly-ai.html">
+      <input class="input" placeholder="Nhập câu hỏi của bạn..." aria-label="Câu hỏi cho trợ lý AI">
+      <button class="btn btn-primary btn-icon" type="submit" aria-label="Gửi"><i class="i i-send-horizontal"></i></button>
+    </form>
+  </div>
+</body>
+</html>

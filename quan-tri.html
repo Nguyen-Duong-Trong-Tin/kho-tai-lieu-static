@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị · Bảng điều khiển · Kho Tài Liệu</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/pages/admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="brand" href="quan-tri.html"><span class="brand-mark"><i class="i i-library-big"></i></span><span class="brand-text">Kho <b>Tài Liệu</b></span></a>
+      <nav class="admin-nav" aria-label="Quản trị">
+        <p class="admin-nav-label">Tổng quan</p>
+        <a href="quan-tri.html" aria-current="page"><i class="i i-layout-dashboard"></i>Bảng điều khiển</a>
+        <a href="quan-tri.html#duyet-noi-dung"><i class="i i-clipboard-check"></i>Duyệt nội dung<span class="count">8</span></a>
+        <a href="quan-tri.html#tien-do-hoc-sinh"><i class="i i-chart-column"></i>Tiến độ học sinh</a>
+        <a href="quan-tri.html#nguoi-dung"><i class="i i-users"></i>Người dùng mới</a>
+        <p class="admin-nav-label">Hệ thống</p>
+        <a href="quan-tri-giao-dien.html"><i class="i i-palette"></i>Giao diện sự kiện</a>
+        <a href="index.html"><i class="i i-external-link"></i>Xem trang học sinh</a>
+      </nav>
+      <div class="admin-sidebar-foot">
+        <b>Sự kiện đang bật</b>
+        <p>Giáng sinh · 01/12 – 31/12</p>
+        <a href="quan-tri-giao-dien.html">Đổi giao diện <i class="i i-arrow-right"></i></a>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="input-icon">
+          <i class="i i-search"></i>
+          <input class="input" type="search" placeholder="Tìm tài liệu, bài giảng, người dùng..." aria-label="Tìm kiếm">
+        </div>
+        <div class="header-actions">
+          <a class="icon-btn" href="quan-tri.html#duyet-noi-dung" data-tooltip="8 bài chờ duyệt"><i class="i i-bell"></i><span class="count">8</span></a>
+          <details class="dropdown user-menu">
+            <summary>
+              <span class="avatar avatar-sm av-8">QB</span>
+              <span class="user-meta"><b>Thầy Quốc Bảo</b><small>Quản trị viên</small></span>
+              <i class="i i-chevron-down"></i>
+            </summary>
+            <div class="dropdown-menu">
+              <div class="menu-profile">
+                <span class="avatar av-8">QB</span>
+                <div><b>Phạm Quốc Bảo</b><small>bao.pq@quantri.edu.vn</small></div>
+              </div>
+              <hr>
+              <p class="dropdown-label">Xem giao diện vai trò khác</p>
+              <a href="index.html"><i class="i i-graduation-cap"></i>Học sinh · Trang chủ</a>
+              <a href="dang-tai.html"><i class="i i-cloud-upload"></i>Giáo viên · Đăng tài liệu</a>
+              <hr>
+              <a href="dang-nhap.html"><i class="i i-log-out"></i>Đăng xuất</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="admin-hello">
+          <div>
+            <h1>Chào buổi sáng, thầy Bảo</h1>
+            <p>Thứ Bảy, 21/11/2026 · Có 8 nội dung đang chờ bạn duyệt.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn" type="button"><i class="i i-download"></i>Xuất báo cáo</button>
+            <a class="btn btn-primary" href="quan-tri-giao-dien.html"><i class="i i-palette"></i>Giao diện sự kiện</a>
+          </div>
+        </div>
+
+        <!-- ========== Số liệu ========== -->
+        <section class="kpi-grid">
+          <div class="card kpi">
+            <div class="kpi-top">Người dùng<span class="kpi-icon"><i class="i i-users"></i></span></div>
+            <b>48.320</b>
+            <small><span class="up">▲ 312</span> tuần này</small>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-top">Tài liệu<span class="kpi-icon"><i class="i i-file-text"></i></span></div>
+            <b>12.548</b>
+            <small><span class="up">▲ 86</span> tuần này</small>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-top">Video bài giảng<span class="kpi-icon"><i class="i i-circle-play"></i></span></div>
+            <b>3.214</b>
+            <small><span class="up">▲ 19</span> tuần này</small>
+          </div>
+          <div class="card kpi attention">
+            <div class="kpi-top">Chờ duyệt<span class="kpi-icon"><i class="i i-clock"></i></span></div>
+            <b>8</b>
+            <small>Cũ nhất: 1 ngày trước</small>
+          </div>
+        </section>
+
+        <div class="admin-grid">
+          <!-- ========== Hàng chờ duyệt ========== -->
+          <section class="card wide" id="duyet-noi-dung">
+            <div class="card-head">
+              <h2 class="card-title"><i class="i i-clipboard-check"></i>Nội dung chờ duyệt</h2>
+              <div class="tabs-nav">
+                <label><input type="radio" name="queue" checked>Tất cả (8)</label>
+                <label><input type="radio" name="queue">Tài liệu (5)</label>
+                <label><input type="radio" name="queue">Video (3)</label>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr><th>Nội dung</th><th>Người đăng</th><th>Môn</th><th>Gửi lúc</th><th>Trạng thái</th><th>Thao tác</th></tr>
+                </thead>
+                <tbody>
+                  <!-- Bấm Duyệt / Từ chối: hàng đổi màu và trạng thái nhờ CSS :has() -->
+                  <tr>
+                    <td><div class="item-cell"><span class="type-icon"><i class="i i-file-text"></i></span><div><b>Đề thi thử TN THPT 2027 môn Vật lí – Lần 2</b><small>PDF · 9 trang</small></div></div></td>
+                    <td>Cô Trần Thu Hà</td>
+                    <td><span class="subject sub-ly">Vật lí</span></td>
+                    <td class="nowrap">10 phút trước</td>
+                    <td class="state-badge"><span class="badge badge-warning pending"><i class="i i-clock"></i>Chờ duyệt</span><span class="badge badge-success after-approve"><i class="i i-circle-check"></i>Đã duyệt</span><span class="badge badge-danger after-reject"><i class="i i-circle-x"></i>Đã từ chối</span></td>
+                    <td><div class="decide"><a class="btn btn-sm btn-ghost" href="chi-tiet-tai-lieu.html"><i class="i i-eye"></i>Xem</a><label class="approve"><input type="radio" name="d1"><i class="i i-check"></i>Duyệt</label><label class="reject"><input type="radio" name="d1"><i class="i i-x"></i>Từ chối</label></div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="item-cell"><span class="type-icon video"><i class="i i-video"></i></span><div><b>Sóng cơ – Giao thoa sóng (Bài 8)</b><small>Video · 50:40 · kèm tài liệu PDF</small></div></div></td>
+                    <td>Cô Trần Thu Hà</td>
+                    <td><span class="subject sub-ly">Vật lí</span></td>
+                    <td class="nowrap">35 phút trước</td>
+                    <td class="state-badge"><span class="badge badge-warning pending"><i class="i i-clock"></i>Chờ duyệt</span><span class="badge badge-success after-approve"><i class="i i-circle-check"></i>Đã duyệt</span><span class="badge badge-danger after-reject"><i class="i i-circle-x"></i>Đã từ chối</span></td>
+                    <td><div class="decide"><a class="btn btn-sm btn-ghost" href="xem-bai-giang.html"><i class="i i-eye"></i>Xem</a><label class="approve"><input type="radio" name="d2"><i class="i i-check"></i>Duyệt</label><label class="reject"><input type="radio" name="d2"><i class="i i-x"></i>Từ chối</label></div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="item-cell"><span class="type-icon"><i class="i i-file-text"></i></span><div><b>Chuyên đề Amin – Amino axit</b><small>DOCX · 16 trang</small></div></div></td>
+                    <td>Cô Lê Mai Phương</td>
+                    <td><span class="subject sub-hoa">Hóa học</span></td>
+                    <td class="nowrap">2 giờ trước</td>
+                    <td class="state-badge"><span class="badge badge-warning pending"><i class="i i-clock"></i>Chờ duyệt</span><span class="badge badge-success after-approve"><i class="i i-circle-check"></i>Đã duyệt</span><span class="badge badge-danger after-reject"><i class="i i-circle-x"></i>Đã từ chối</span></td>
+                    <td><div class="decide"><a class="btn btn-sm btn-ghost" href="chi-tiet-tai-lieu.html"><i class="i i-eye"></i>Xem</a><label class="approve"><input type="radio" name="d3"><i class="i i-check"></i>Duyệt</label><label class="reject"><input type="radio" name="d3"><i class="i i-x"></i>Từ chối</label></div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="item-cell"><span class="type-icon video"><i class="i i-video"></i></span><div><b>Đọc hiểu văn bản nghị luận</b><small>Video · 37:20</small></div></div></td>
+                    <td>Thầy Đỗ Minh Quân</td>
+                    <td><span class="subject sub-van">Ngữ văn</span></td>
+                    <td class="nowrap">3 giờ trước</td>
+                    <td class="state-badge"><span class="badge badge-warning pending"><i class="i i-clock"></i>Chờ duyệt</span><span class="badge badge-success after-approve"><i class="i i-circle-check"></i>Đã duyệt</span><span class="badge badge-danger after-reject"><i class="i i-circle-x"></i>Đã từ chối</span></td>
+                    <td><div class="decide"><a class="btn btn-sm btn-ghost" href="xem-bai-giang.html"><i class="i i-eye"></i>Xem</a><label class="approve"><input type="radio" name="d4"><i class="i i-check"></i>Duyệt</label><label class="reject"><input type="radio" name="d4"><i class="i i-x"></i>Từ chối</label></div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="item-cell"><span class="type-icon"><i class="i i-file-text"></i></span><div><b>Đề cương ôn tập HK1 Tiếng Anh 12</b><small>PDF · 12 trang</small></div></div></td>
+                    <td>Cô Phạm Thanh Tâm</td>
+                    <td><span class="subject sub-anh">Tiếng Anh</span></td>
+                    <td class="nowrap">Hôm qua</td>
+                    <td class="state-badge"><span class="badge badge-warning pending"><i class="i i-clock"></i>Chờ duyệt</span><span class="badge badge-success after-approve"><i class="i i-circle-check"></i>Đã duyệt</span><span class="badge badge-danger after-reject"><i class="i i-circle-x"></i>Đã từ chối</span></td>
+                    <td><div class="decide"><a class="btn btn-sm btn-ghost" href="chi-tiet-tai-lieu.html"><i class="i i-eye"></i>Xem</a><label class="approve"><input type="radio" name="d5"><i class="i i-check"></i>Duyệt</label><label class="reject"><input type="radio" name="d5"><i class="i i-x"></i>Từ chối</label></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ========== Tiến độ xem bài giảng của từng học sinh ========== -->
+          <section class="card" id="tien-do-hoc-sinh">
+            <div class="card-head">
+              <h2 class="card-title"><i class="i i-chart-column"></i>Tiến độ xem bài giảng của học sinh</h2>
+              <span class="badge badge-success"><span class="live-dot"></span>Trực tiếp</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr><th>Học sinh</th><th>Bài giảng</th><th>Đã xem tới</th><th>Tiến độ</th><th>Cập nhật</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap">Trần Minh Khang <small class="text-muted">12A1</small></td><td>Con lắc lò xo <small class="text-muted">(45:10)</small></td><td><b>12:34</b></td><td style="min-width: 120px"><div class="progress accent"><span style="--value: 28%"></span></div></td><td class="nowrap text-muted">2 giờ trước</td></tr>
+                  <tr><td class="nowrap">Nguyễn Ngọc Anh <small class="text-muted">12A3</small></td><td>Con lắc lò xo <small class="text-muted">(45:10)</small></td><td><span class="badge badge-success">Xem hết</span></td><td><div class="progress success"><span style="--value: 100%"></span></div></td><td class="nowrap text-muted">Hôm qua</td></tr>
+                  <tr><td class="nowrap">Lê Trịnh <small class="text-muted">12A1</small></td><td>Hàm số mũ &amp; logarit <small class="text-muted">(52:08)</small></td><td><b>38:20</b></td><td><div class="progress accent"><span style="--value: 74%"></span></div></td><td class="nowrap text-muted">30 phút trước</td></tr>
+                  <tr><td class="nowrap">Trần Gia Bảo <small class="text-muted">11A2</small></td><td>Este: phản ứng thủy phân <small class="text-muted">(31:45)</small></td><td><b>05:12</b></td><td><div class="progress accent"><span style="--value: 16%"></span></div></td><td class="nowrap text-muted">5 phút trước</td></tr>
+                  <tr><td class="nowrap">Võ Minh Thư <small class="text-muted">12A1</small></td><td>Sóng cơ – Giao thoa sóng <small class="text-muted">(50:40)</small></td><td><b>22:05</b></td><td><div class="progress accent"><span style="--value: 44%"></span></div></td><td class="nowrap text-muted">1 giờ trước</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ========== Lượt xem 7 ngày ========== -->
+          <section class="card">
+            <div class="card-head"><h2 class="card-title"><i class="i i-activity"></i>Lượt xem 7 ngày qua</h2></div>
+            <div class="views-chart">
+              <div class="vbar"><span class="stack" style="--h: 55%; --v: 30%"><span></span><span></span></span><small>T2</small></div>
+              <div class="vbar"><span class="stack" style="--h: 68%; --v: 34%"><span></span><span></span></span><small>T3</small></div>
+              <div class="vbar"><span class="stack" style="--h: 60%; --v: 28%"><span></span><span></span></span><small>T4</small></div>
+              <div class="vbar"><span class="stack" style="--h: 82%; --v: 36%"><span></span><span></span></span><small>T5</small></div>
+              <div class="vbar"><span class="stack" style="--h: 74%; --v: 32%"><span></span><span></span></span><small>T6</small></div>
+              <div class="vbar"><span class="stack" style="--h: 92%; --v: 40%"><span></span><span></span></span><small>T7</small></div>
+              <div class="vbar"><span class="stack" style="--h: 48%; --v: 26%"><span></span><span></span></span><small>CN</small></div>
+            </div>
+            <div class="legend"><span><i></i>Bài giảng</span><span><i class="alt"></i>Tài liệu</span></div>
+          </section>
+
+          <!-- ========== Người dùng mới ========== -->
+          <section class="card" id="nguoi-dung">
+            <div class="card-head"><h2 class="card-title"><i class="i i-user-plus"></i>Người dùng mới</h2></div>
+            <div class="feed">
+              <div class="feed-item"><span class="avatar avatar-sm av-7">HV</span><div>Hoàng Văn Việt <span class="badge badge-warning">Giáo viên · chờ xác minh</span><small>Đăng ký 20 phút trước · môn Hóa học</small></div></div>
+              <div class="feed-item"><span class="avatar avatar-sm av-5">PA</span><div>Phạm Phương Anh <span class="badge">Học sinh</span><small>Đăng ký 1 giờ trước · lớp 12</small></div></div>
+              <div class="feed-item"><span class="avatar avatar-sm av-2">ĐK</span><div>Đinh Khôi <span class="badge">Học sinh</span><small>Đăng ký 3 giờ trước · lớp 11</small></div></div>
+            </div>
+          </section>
+
+          <!-- ========== Hoạt động gần đây ========== -->
+          <section class="card">
+            <div class="card-head"><h2 class="card-title"><i class="i i-history"></i>Hoạt động gần đây</h2></div>
+            <div class="feed">
+              <div class="feed-item"><span class="avatar avatar-sm av-8">QB</span><div>Bạn đã duyệt "Con lắc lò xo – Bài 3"<small>Hôm qua, 21:15</small></div></div>
+              <div class="feed-item"><span class="avatar avatar-sm av-1">NN</span><div>Thầy Hoàng Nam cấp quyền chỉnh sửa cho Cô Thu Hà<small>Hôm qua, 18:40</small></div></div>
+              <div class="feed-item"><span class="avatar avatar-sm av-8">QB</span><div>Bạn đã bật giao diện sự kiện Giáng sinh<small>01/12, 00:00 (tự động)</small></div></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

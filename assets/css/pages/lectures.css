@@ -1,0 +1,823 @@
+/* =========================================================
+   lectures.css — Danh sách bài giảng (bai-giang.html)
+   và Xem bài giảng (xem-bai-giang.html)
+   ========================================================= */
+
+/* ===================== Danh sách bài giảng ===================== */
+.continue-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.continue-card {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.continue-card .video-thumb {
+  padding: 0;
+  border-radius: 12px;
+}
+
+.continue-card .video-thumb .play {
+  width: 38px;
+  height: 38px;
+  transform: translate(-50%, -50%);
+}
+
+.continue-card .video-thumb:hover .play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.continue-card .video-thumb .play .i {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+}
+
+.continue-card h3 {
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.continue-card p {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.continue-card p b {
+  color: #c2410c;
+}
+
+.continue-card .btn {
+  margin-top: 10px;
+}
+
+.subject-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.subject-filter .chip {
+  position: relative;
+}
+
+.lecture-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lecture-tools .input-icon {
+  width: 280px;
+}
+
+.lecture-tools .select {
+  width: auto;
+}
+
+/* ===================== Trình phát video ===================== */
+.watch-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.player {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  background: #0f1029;
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+/* "Khung hình" bài giảng: bảng trắng với công thức và đồ thị */
+.player-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 24px;
+  align-items: center;
+  /* chừa chỗ phía trên cho hộp "xem tiếp" và phía dưới cho thanh điều khiển */
+  padding: 12% 6% 16%;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(99, 102, 241, .35), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(124, 58, 237, .3), transparent 45%),
+    linear-gradient(135deg, #1e1b4b, #312e81);
+}
+
+.slide-kicker {
+  color: var(--accent-300);
+  font-size: clamp(11px, 1.2vw, 14px);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.slide-title {
+  margin: 6px 0 14px;
+  font-size: clamp(20px, 2.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.slide-formula {
+  display: inline-block;
+  margin: 4px 8px 4px 0;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .08);
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  font-size: clamp(13px, 1.5vw, 19px);
+  font-style: italic;
+}
+
+.slide-graph {
+  width: 100%;
+  height: auto;
+}
+
+.slide-graph .axis {
+  stroke: rgba(255, 255, 255, .5);
+  stroke-width: 2;
+}
+
+.slide-graph .wave {
+  fill: none;
+  stroke: var(--accent-400);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  animation: draw-wave 4s ease-in-out infinite alternate;
+}
+
+@keyframes draw-wave {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.slide-graph .dot {
+  fill: #fff;
+}
+
+.slide-graph text {
+  fill: rgba(255, 255, 255, .7);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* Camera giáo viên ở góc */
+.teacher-cam {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .35);
+  font-size: 12.5px;
+  backdrop-filter: blur(6px);
+}
+
+.rec-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: live-pulse 1.6s ease-out infinite;
+}
+
+/* Thông báo "xem tiếp từ phút đã dừng" */
+.resume-toast {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .96);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  font-size: 13.5px;
+  animation: pop-in .4s ease .4s both;
+}
+
+.resume-toast .i {
+  color: #ea580c;
+}
+
+.resume-toast b {
+  color: #c2410c;
+}
+
+/* Thanh điều khiển */
+.player-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 40px 16px 12px;
+  background: linear-gradient(transparent, rgba(5, 6, 24, .85));
+}
+
+.timeline-bar {
+  position: relative;
+  height: 6px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .22);
+  cursor: pointer;
+}
+
+.timeline-bar .buffered {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 46%;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, .35);
+}
+
+.timeline-bar .played {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 27.8%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-400), #f97316);
+}
+
+.timeline-bar .handle {
+  position: absolute;
+  top: 50%;
+  left: 27.8%;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #f97316;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 5px rgba(249, 115, 22, .3);
+}
+
+/* Mốc chương trên thanh thời gian */
+.timeline-bar .tick {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 3px;
+  background: rgba(15, 16, 41, .9);
+}
+
+.timeline-bar .last-stop {
+  position: absolute;
+  bottom: 14px;
+  left: 27.8%;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #fff;
+  color: #c2410c;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.timeline-bar .last-stop::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: 5px solid transparent;
+  border-top-color: #fff;
+  transform: translateX(-50%);
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ctrl {
+  display: inline-grid;
+  place-items: center;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color .2s;
+}
+
+.ctrl:hover {
+  background: rgba(255, 255, 255, .16);
+}
+
+.ctrl .i {
+  width: 20px;
+  height: 20px;
+}
+
+.ctrl-time {
+  margin: 0 8px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  opacity: .9;
+}
+
+.ctrl-spacer {
+  flex: 1;
+}
+
+/* Nút mở tài liệu trong cửa sổ nhỏ: làm nổi bật */
+.ctrl-doc {
+  display: inline-flex;
+  gap: 6px;
+  padding: 0 12px;
+  background: rgba(251, 191, 36, .22);
+  color: var(--accent-300);
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .45);
+}
+
+.ctrl-doc:hover {
+  background: rgba(251, 191, 36, .32);
+}
+
+/* Thông tin dưới video */
+.watch-info {
+  margin-top: 20px;
+}
+
+.watch-info h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.watch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.teacher-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.teacher-line b {
+  display: block;
+}
+
+.teacher-line small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.watch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.watch-tabs {
+  margin-top: 20px;
+}
+
+.watch-tabs .tab-panels {
+  margin-top: 16px;
+}
+
+.chapter-list {
+  display: grid;
+  gap: 8px;
+}
+
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.chapter .time {
+  flex-shrink: 0;
+  min-width: 58px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--primary-50);
+  color: var(--primary-700);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter > div {
+  flex: 1;
+}
+
+.chapter b {
+  display: block;
+  font-size: 14.5px;
+}
+
+.chapter small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.chapter .state {
+  color: var(--muted);
+}
+
+.chapter.done .state {
+  color: var(--success);
+}
+
+.chapter.current {
+  border-color: #fed7aa;
+  background: #fff7ed;
+}
+
+.chapter.current .time {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.chapter.current .state {
+  color: #ea580c;
+}
+
+.note-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fffdf5;
+}
+
+.note-item + .note-item {
+  margin-top: 10px;
+}
+
+.note-item p {
+  font-size: 14px;
+}
+
+.qa-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.qa-item p {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.qa-item small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.qa-reply {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--primary-300);
+  border-radius: 0 10px 10px 0;
+  background: var(--primary-50);
+  font-size: 13.5px;
+}
+
+/* ===================== Cột phải ===================== */
+.watch-side {
+  display: grid;
+  gap: 16px;
+}
+
+/* Vòng tiến độ đã xem (vẽ bằng conic-gradient) */
+.progress-ring-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+}
+
+.progress-ring {
+  --p: 27.8%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 0 64%, transparent 65%),
+    conic-gradient(#f97316 var(--p), #ffedd5 0);
+}
+
+.progress-ring b {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.progress-ring small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.progress-ring-wrap h3 {
+  font-size: 15px;
+}
+
+.progress-ring-wrap p {
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+
+.progress-ring-wrap p b {
+  color: #c2410c;
+}
+
+.save-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 20px 18px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--success-bg);
+  color: #15803d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.watching-now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.attach-doc {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px 6px;
+}
+
+.attach-doc b {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.attach-doc small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.attach-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 18px 18px;
+}
+
+.playlist {
+  display: grid;
+  padding: 6px;
+}
+
+.pl-item {
+  display: grid;
+  grid-template-columns: 24px 108px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.pl-item:hover {
+  background: var(--surface-2);
+}
+
+.pl-item.active {
+  background: #fff7ed;
+}
+
+.pl-no {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pl-item .video-thumb {
+  padding: 0;
+  border-radius: 10px;
+}
+
+.pl-item .video-thumb .play {
+  display: none;
+}
+
+.pl-item .video-thumb .duration {
+  right: 6px;
+  bottom: 8px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 11px;
+}
+
+.pl-item b {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.35;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.pl-item small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ===================== Cửa sổ nhỏ hiển thị tài liệu =====================
+   popover="manual": không tự đóng khi bấm ra ngoài, nên vừa xem video vừa đọc tài liệu.
+   Kéo góc dưới bên phải để đổi kích thước (thuộc tính CSS resize). */
+.pip-window {
+  inset: auto 24px 24px auto;
+  display: none;
+  flex-direction: column;
+  width: 380px;
+  height: 460px;
+  min-width: 300px;
+  min-height: 260px;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgba(15, 16, 41, .35);
+  resize: both;
+}
+
+.pip-window:popover-open {
+  display: flex;
+}
+
+.pip-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  background: var(--gradient-primary);
+  color: #fff;
+}
+
+.pip-head b {
+  display: block;
+  overflow: hidden;
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pip-head small {
+  font-size: 12px;
+  opacity: .85;
+}
+
+.pip-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.pip-head .icon-btn {
+  width: 32px;
+  height: 32px;
+  color: #fff;
+}
+
+.pip-head .icon-btn:hover {
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+}
+
+.pip-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background: #eef0f7;
+}
+
+.pip-body .paper {
+  width: 100%;
+  padding: 22px 20px;
+  font-size: 14px;
+}
+
+.pip-body .paper h4 {
+  margin-top: 12px;
+}
+
+.formula-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px dotted #d1d5db;
+}
+
+.formula-row span:last-child {
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.pip-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .watch-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .continue-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .continue-row {
+    grid-template-columns: 1fr;
+  }
+
+  .player-screen {
+    grid-template-columns: 1fr;
+  }
+
+  .slide-graph,
+  .resume-toast,
+  .ctrl.hide-sm {
+    display: none;
+  }
+
+  .lecture-tools .input-icon {
+    width: 100%;
+  }
+}

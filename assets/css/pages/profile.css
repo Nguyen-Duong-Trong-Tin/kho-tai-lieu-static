@@ -1,0 +1,417 @@
+/* =========================================================
+   profile.css — Trang cá nhân học sinh (ca-nhan.html)
+   ========================================================= */
+.profile-card {
+  overflow: hidden;
+}
+
+.profile-cover {
+  height: 150px;
+  background:
+    radial-gradient(circle at 15% 30%, rgba(255, 255, 255, .18) 0 40px, transparent 41px),
+    radial-gradient(circle at 80% 120%, rgba(251, 191, 36, .4), transparent 40%),
+    var(--gradient-primary);
+}
+
+/* Chỉ avatar đè lên ảnh bìa, tên nằm hẳn bên dưới */
+.profile-main {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  min-height: 96px;
+  padding: 18px 28px 22px 160px;
+}
+
+.profile-main .avatar-xl {
+  position: absolute;
+  top: -56px;
+  left: 28px;
+  border: 5px solid #fff;
+  box-shadow: var(--shadow);
+}
+
+.profile-name {
+  flex: 1;
+  min-width: 240px;
+}
+
+.profile-name h1 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.profile-name p {
+  margin-top: 2px;
+  color: var(--text-2);
+}
+
+.profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+}
+
+.profile-stats div {
+  padding: 18px 24px;
+  border-right: 1px solid var(--border);
+}
+
+.profile-stats div:last-child {
+  border-right: 0;
+}
+
+.profile-stats b {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.profile-stats span {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.profile-col {
+  display: grid;
+  gap: 24px;
+}
+
+/* ---------- Lịch sử xem: phút đã dừng của từng video ---------- */
+.history-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 170px;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-row:last-child {
+  border-bottom: 0;
+}
+
+.history-row .video-thumb {
+  padding: 0;
+  border-radius: 12px;
+}
+
+.history-row .video-thumb .play {
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+}
+
+.history-row .video-thumb .play .i {
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+}
+
+.history-row h3 {
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.history-row .meta {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.stop-at {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.stop-at b {
+  color: #c2410c;
+}
+
+.history-row .btn {
+  justify-self: end;
+}
+
+/* ---------- Biểu đồ cột thời gian học ---------- */
+.bar-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 14px;
+  height: 220px;
+  padding: 20px 24px 0;
+}
+
+.bar {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 6px;
+  height: 100%;
+}
+
+.bar span {
+  width: 100%;
+  max-width: 44px;
+  height: var(--h);
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(var(--primary-400), var(--primary-600));
+  transition: filter .2s;
+}
+
+.bar:hover span {
+  filter: brightness(1.12);
+}
+
+.bar.today span {
+  background: var(--gradient-accent);
+}
+
+.bar small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bar em {
+  color: var(--text-2);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.chart-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 24px 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- Tài liệu của tôi ---------- */
+.my-docs .tabs-nav {
+  margin: 16px 20px 0;
+}
+
+.my-doc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.my-doc:last-child {
+  border-bottom: 0;
+}
+
+.my-doc > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-doc b {
+  display: block;
+  font-size: 14px;
+}
+
+.my-doc small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.my-doc .file-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 44px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.my-doc .file-icon.docx {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.my-docs .tab-panels {
+  margin-top: 8px;
+}
+
+/* ---------- Cột phải ---------- */
+.side-col {
+  display: grid;
+  gap: 16px;
+}
+
+.mini-countdown {
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--gradient-primary);
+  color: #fff;
+}
+
+.mini-countdown .countdown-grid {
+  gap: 8px;
+}
+
+.mini-countdown .cd-unit {
+  padding: 8px 4px;
+}
+
+.mini-countdown .cd-unit b {
+  font-size: 22px;
+}
+
+.mini-countdown .cd-unit span {
+  font-size: 10.5px;
+}
+
+.goal-box {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.big-ring {
+  --p: 47%;
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 0 66%, transparent 67%),
+    conic-gradient(var(--primary-600) var(--p), var(--primary-100) 0);
+}
+
+.big-ring b {
+  display: block;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.big-ring small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.goal-box p {
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.achievements {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 18px;
+}
+
+.achievement {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.achievement span {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: var(--gradient-accent);
+  color: #fff;
+}
+
+.achievement span .i {
+  width: 24px;
+  height: 24px;
+}
+
+.achievement:nth-child(2) span {
+  background: var(--gradient-primary);
+}
+
+.achievement:nth-child(3) span {
+  background: linear-gradient(135deg, #10b981, #0891b2);
+}
+
+.achievement.locked {
+  color: var(--muted);
+}
+
+.achievement.locked span {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .profile-main {
+    padding: 62px 20px 20px;
+  }
+
+  .profile-main .avatar-xl {
+    left: 20px;
+  }
+
+  .profile-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .profile-stats div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .history-row {
+    grid-template-columns: 110px 1fr;
+  }
+
+  .history-row .btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .bar-chart {
+    gap: 8px;
+    padding: 20px 14px 0;
+  }
+}

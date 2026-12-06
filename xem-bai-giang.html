@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Con lắc lò xo – Dao động điều hòa · Kho Tài Liệu</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/pages/lectures.css">
+  <link rel="stylesheet" href="assets/css/pages/documents.css">
+</head>
+<!-- Chủ đề sự kiện: theme-giang-sinh | theme-trung-thu | theme-tet (bỏ class = mặc định) -->
+<body class="theme-giang-sinh">
+  <!-- Trang trí sự kiện (nằm sau nội dung). Đổi chủ đề: sửa class của <body> -->
+  <div class="event-decor" aria-hidden="true">
+    <div class="decor decor-giang-sinh">
+      <span class="snow"></span>
+      <span class="snow snow-2"></span>
+      <span class="hang ornament o1"><i></i></span>
+      <span class="hang ornament o2"><i></i></span>
+      <span class="hang ornament o3"><i></i></span>
+      <span class="hang ornament o4"><i></i></span>
+      <span class="hang xmas-star"></span>
+    </div>
+    <div class="decor decor-trung-thu">
+      <span class="moon"></span>
+      <span class="stars"></span>
+      <span class="hang lantern l1"><i></i></span>
+      <span class="hang lantern l2"><i></i></span>
+      <span class="hang lantern l3"><i></i></span>
+      <span class="hang star-lantern"></span>
+    </div>
+    <div class="decor decor-tet">
+      <span class="petals"></span>
+      <span class="petals petals-2"></span>
+      <span class="hang lixi x1"></span>
+      <span class="hang lixi x2"></span>
+      <span class="hang lantern t1"><i></i></span>
+      <span class="hang lantern t2"><i></i></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><i class="i i-library-big"></i></span><span class="brand-text">Kho <b>Tài Liệu</b></span></a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html"><i class="i i-house"></i>Trang chủ</a>
+        <a href="tai-lieu.html"><i class="i i-book-open"></i>Tài liệu</a>
+        <a href="bai-giang.html" aria-current="page"><i class="i i-circle-play"></i>Bài giảng</a>
+        <a href="phong-thi-nghiem.html"><i class="i i-flask-conical"></i>Thí nghiệm</a>
+        <a href="bang-xep-hang.html"><i class="i i-trophy"></i>Xếp hạng</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn hide-sm" href="tro-ly-ai.html" data-tooltip="Trợ lý AI"><i class="i i-sparkles"></i></a>
+        <a class="icon-btn" href="tin-nhan.html" data-tooltip="Tin nhắn"><i class="i i-message-circle"></i><span class="count">3</span></a>
+        <details class="dropdown">
+          <summary class="icon-btn" aria-label="Thông báo"><i class="i i-bell"></i><span class="count">3</span></summary>
+          <div class="dropdown-menu notif-menu">
+            <p class="dropdown-label">Thông báo mới</p>
+            <a class="notif-item unread" href="xem-bai-giang.html">
+              <span class="notif-icon"><i class="i i-circle-play"></i></span>
+              <span><p>Cô Trần Thu Hà vừa đăng bài giảng <b>Sóng cơ – Giao thoa sóng</b></p><small>5 phút trước</small></span>
+            </a>
+            <a class="notif-item unread" href="chi-tiet-tai-lieu.html">
+              <span class="notif-icon"><i class="i i-pencil"></i></span>
+              <span><p>Bạn được cấp quyền <b>chỉnh sửa</b> tài liệu "Đề cương ôn tập HK1 – Vật lí"</p><small>1 giờ trước</small></span>
+            </a>
+            <a class="notif-item" href="bang-xep-hang.html">
+              <span class="notif-icon"><i class="i i-trophy"></i></span>
+              <span><p>Chúc mừng! Bạn đã lên hạng <b>#27</b> bảng xếp hạng tuần</p><small>Hôm qua</small></span>
+            </a>
+          </div>
+        </details>
+        <details class="dropdown user-menu">
+          <summary>
+            <span class="avatar avatar-sm av-3">MK</span>
+            <span class="user-meta"><b>Minh Khang</b><small>Học sinh · 12A1</small></span>
+            <i class="i i-chevron-down"></i>
+          </summary>
+          <div class="dropdown-menu">
+            <div class="menu-profile">
+              <span class="avatar av-3">MK</span>
+              <div><b>Trần Minh Khang</b><small>khang.tm@hocsinh.edu.vn</small></div>
+            </div>
+            <hr>
+            <a href="ca-nhan.html"><i class="i i-user-round"></i>Trang cá nhân</a>
+            <a href="ca-nhan.html#lich-su-xem"><i class="i i-history"></i>Lịch sử xem bài giảng</a>
+            <a href="tin-nhan.html"><i class="i i-message-circle"></i>Tin nhắn</a>
+            <hr>
+            <p class="dropdown-label">Xem giao diện vai trò khác</p>
+            <a href="dang-tai.html"><i class="i i-cloud-upload"></i>Giáo viên · Đăng tài liệu</a>
+            <a href="quan-tri.html"><i class="i i-shield-check"></i>Quản trị viên · Duyệt bài</a>
+            <hr>
+            <a href="dang-nhap.html"><i class="i i-log-out"></i>Đăng xuất</a>
+          </div>
+        </details>
+        <label for="nav-toggle" class="icon-btn nav-burger" aria-label="Mở menu"><i class="i i-menu"></i></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="event-banner">
+    <div class="container event-banner-inner">
+      <p class="eb-text eb-giang-sinh"><i class="i i-gift"></i><span><b>Giáng sinh an lành!</b> Bộ đề ôn tập học kì I được mở miễn phí đến hết 25/12.</span></p>
+      <p class="eb-text eb-trung-thu"><i class="i i-moon"></i><span><b>Trung thu đoàn viên!</b> Rước đèn cùng thí nghiệm "thắp sáng bóng đèn" trong phòng thí nghiệm ảo.</span></p>
+      <p class="eb-text eb-tet"><i class="i i-sparkles"></i><span><b>Chúc mừng năm mới 2027!</b> Lì xì 50 lượt hỏi Trợ lý AI cho mọi học sinh.</span></p>
+      <button class="eb-music" popovertarget="music-player"><i class="i i-music"></i>Nhạc nền</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a><i class="i i-chevron-right"></i>
+        <a href="bai-giang.html">Bài giảng</a><i class="i i-chevron-right"></i>
+        <a href="bai-giang.html">Vật lí 12</a><i class="i i-chevron-right"></i>
+        <span>Con lắc lò xo</span>
+      </nav>
+
+      <div class="watch-layout" style="margin-top: 16px">
+        <section>
+          <!-- ========== Trình phát video (giả lập) ========== -->
+          <div class="player">
+            <div class="player-screen">
+              <div>
+                <p class="slide-kicker">Chương 1 · Dao động cơ</p>
+                <h2 class="slide-title">Bài 3. Con lắc lò xo</h2>
+                <span class="slide-formula">x = A cos(ωt + φ)</span>
+                <span class="slide-formula">ω = √(k / m)</span>
+                <span class="slide-formula">T = 2π√(m / k)</span>
+              </div>
+              <svg class="slide-graph" viewBox="0 0 320 200" aria-hidden="true">
+                <line class="axis" x1="10" y1="100" x2="310" y2="100"/>
+                <line class="axis" x1="20" y1="10" x2="20" y2="190"/>
+                <path class="wave" d="M20 100 C 45 20, 70 20, 95 100 S 145 180, 170 100 S 220 20, 245 100 S 295 180, 310 140"/>
+                <circle class="dot" cx="95" cy="100" r="5"/>
+                <text x="290" y="92">t</text>
+                <text x="28" y="22">x</text>
+              </svg>
+            </div>
+
+            <span class="teacher-cam"><span class="rec-dot"></span><span class="avatar avatar-xs av-4">TH</span>Cô Trần Thu Hà</span>
+
+            <!-- Hệ thống nhớ phút đã xem của riêng học sinh này -->
+            <div class="resume-toast">
+              <i class="i i-history"></i>
+              <span>Lần trước bạn dừng ở <b>12:34</b></span>
+              <a class="btn btn-sm btn-primary" href="#">Xem tiếp</a>
+              <a class="btn btn-sm btn-ghost" href="#">Từ đầu</a>
+            </div>
+
+            <div class="player-controls">
+              <div class="timeline-bar" aria-label="Thanh thời gian">
+                <span class="buffered"></span>
+                <span class="played"></span>
+                <span class="tick" style="left: 9.3%"></span>
+                <span class="tick" style="left: 21.6%"></span>
+                <span class="tick" style="left: 48.3%"></span>
+                <span class="tick" style="left: 73.6%"></span>
+                <span class="tick" style="left: 93%"></span>
+                <span class="last-stop">Lần trước: 12:34</span>
+                <span class="handle"></span>
+              </div>
+              <div class="controls-row">
+                <button class="ctrl" type="button" aria-label="Phát"><i class="i i-play"></i></button>
+                <button class="ctrl hide-sm" type="button" aria-label="Lùi 10 giây"><i class="i i-rotate-ccw"></i></button>
+                <button class="ctrl hide-sm" type="button" aria-label="Tiến 10 giây"><i class="i i-rotate-cw"></i></button>
+                <button class="ctrl" type="button" aria-label="Âm lượng"><i class="i i-volume-2"></i></button>
+                <span class="ctrl-time">12:34 / 45:10</span>
+                <span class="ctrl-spacer"></span>
+                <!-- Mở tài liệu trong cửa sổ nhỏ ngay trên video -->
+                <button class="ctrl ctrl-doc" type="button" popovertarget="pip-doc"><i class="i i-picture-in-picture-2"></i>Tài liệu</button>
+                <button class="ctrl hide-sm" type="button">1x</button>
+                <button class="ctrl hide-sm" type="button" aria-label="Phụ đề"><i class="i i-captions"></i></button>
+                <button class="ctrl" type="button" aria-label="Cài đặt"><i class="i i-settings"></i></button>
+                <button class="ctrl" type="button" aria-label="Toàn màn hình"><i class="i i-maximize"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== Thông tin bài giảng ========== -->
+          <div class="watch-info">
+            <h1>Con lắc lò xo – Dao động điều hòa (Bài 3)</h1>
+            <div class="watch-meta">
+              <div class="teacher-line">
+                <span class="avatar av-4">TH</span>
+                <div><b>Cô Trần Thu Hà</b><small>Giáo viên Vật lí · 15.204 lượt xem · đăng 05/11/2026</small></div>
+                <span class="badge badge-success"><i class="i i-badge-check"></i>Đã duyệt</span>
+              </div>
+              <div class="watch-actions">
+                <span class="live-badge"><span class="live-dot"></span>24 bạn đang xem</span>
+                <button class="btn btn-sm" type="button"><i class="i i-bookmark"></i>Lưu</button>
+                <button class="btn btn-sm" type="button"><i class="i i-share-2"></i>Chia sẻ</button>
+                <a class="btn btn-sm btn-soft" href="tro-ly-ai.html"><i class="i i-sparkles"></i>Hỏi AI về bài này</a>
+              </div>
+            </div>
+
+            <!-- Tab chỉ dùng CSS -->
+            <div class="tabs watch-tabs">
+              <div class="tabs-nav">
+                <label><input type="radio" name="watch-tab" checked><i class="i i-list-checks"></i>Nội dung bài học</label>
+                <label><input type="radio" name="watch-tab"><i class="i i-notebook-pen"></i>Ghi chú của tôi</label>
+                <label><input type="radio" name="watch-tab"><i class="i i-message-circle"></i>Hỏi đáp (18)</label>
+              </div>
+              <div class="tab-panels">
+                <div class="tab-panel">
+                  <div class="chapter-list">
+                    <div class="chapter done"><span class="time">00:00</span><div><b>Mở đầu &amp; mục tiêu bài học</b><small>Ôn lại dao động điều hòa</small></div><i class="i i-circle-check state"></i></div>
+                    <div class="chapter done"><span class="time">04:12</span><div><b>Cấu tạo con lắc lò xo</b><small>Lò xo nhẹ, độ cứng k; vật nặng khối lượng m</small></div><i class="i i-circle-check state"></i></div>
+                    <div class="chapter done"><span class="time">09:45</span><div><b>Phương trình động lực học</b><small>ma = −kx ⇒ x'' + ω²x = 0</small></div><i class="i i-circle-check state"></i></div>
+                    <div class="chapter current"><span class="time">12:34</span><div><b>Chu kì và tần số</b><small>Bạn đang xem tới đây</small></div><i class="i i-circle-play state"></i></div>
+                    <div class="chapter"><span class="time">21:50</span><div><b>Năng lượng của con lắc lò xo</b><small>Động năng, thế năng, cơ năng W = ½kA²</small></div><i class="i i-circle state"></i></div>
+                    <div class="chapter"><span class="time">33:15</span><div><b>Bài tập vận dụng</b><small>6 bài từ cơ bản đến nâng cao</small></div><i class="i i-circle state"></i></div>
+                    <div class="chapter"><span class="time">42:00</span><div><b>Tổng kết</b><small>Sơ đồ tư duy cả bài</small></div><i class="i i-circle state"></i></div>
+                  </div>
+                </div>
+                <div class="tab-panel">
+                  <div class="note-item"><span class="chapter-time"><span class="badge badge-warning">09:45</span></span><p>ma = −kx ⇒ x'' + ω²x = 0 với ω = √(k/m). Nhớ dấu trừ: lực đàn hồi luôn hướng về vị trí cân bằng.</p></div>
+                  <div class="note-item"><span class="chapter-time"><span class="badge badge-warning">12:34</span></span><p>Chu kì T = 2π√(m/k) <b>không phụ thuộc biên độ A</b>, câu lý thuyết hay hỏi!</p></div>
+                </div>
+                <div class="tab-panel">
+                  <div class="qa-item">
+                    <span class="avatar avatar-sm av-4">NA</span>
+                    <div>
+                      <b>Nguyễn Ngọc Anh</b> <small>· 2 giờ trước · phút 12:50</small>
+                      <p>Cô ơi, nếu treo con lắc thẳng đứng thì chu kì có đổi không ạ?</p>
+                      <div class="qa-reply"><b>Cô Trần Thu Hà:</b> Không đổi em nhé, vẫn là T = 2π√(m/k). Chỉ có vị trí cân bằng dịch xuống một đoạn Δl₀ = mg/k.</div>
+                    </div>
+                  </div>
+                  <div class="qa-item">
+                    <span class="avatar avatar-sm av-5">LT</span>
+                    <div>
+                      <b>Lê Trịnh</b> <small>· Hôm qua · phút 33:40</small>
+                      <p>Bài tập 4 sao mình ra 0,314 s mà đáp án ghi 0,1π s ạ?</p>
+                      <div class="qa-reply"><b>Cô Trần Thu Hà:</b> Hai kết quả là một đấy em: 0,1π ≈ 0,314 s.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== Cột phải ========== -->
+        <aside class="watch-side">
+          <!-- Tiến độ đã xem (lưu riêng cho từng học sinh, từng video) -->
+          <div class="card">
+            <div class="progress-ring-wrap">
+              <div class="progress-ring"><div><b>28%</b><small>đã xem</small></div></div>
+              <div>
+                <h3>Tiến độ của bạn</h3>
+                <p>Đã xem tới <b>12:34</b> / 45:10</p>
+                <p>Hoàn thành 3/7 phần nội dung</p>
+              </div>
+            </div>
+            <p class="save-note"><i class="i i-cloud-check"></i>Tự động lưu vị trí xem mỗi 5 giây</p>
+          </div>
+
+          <!-- Tài liệu đi kèm video -->
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><i class="i i-paperclip"></i>Tài liệu kèm bài giảng</h2></div>
+            <div class="attach-doc">
+              <span class="file-icon">PDF</span>
+              <div><b>Tổng hợp công thức Con lắc lò xo</b><small>6 trang · 1,2 MB</small></div>
+            </div>
+            <div class="attach-actions">
+              <button class="btn btn-sm btn-primary" type="button" popovertarget="pip-doc"><i class="i i-picture-in-picture-2"></i>Mở cửa sổ nhỏ</button>
+              <a class="btn btn-sm" href="chi-tiet-tai-lieu.html"><i class="i i-download"></i>Tải xuống</a>
+            </div>
+          </div>
+
+          <!-- Đang xem cùng -->
+          <div class="card">
+            <div class="watching-now">
+              <div>
+                <span class="live-badge"><span class="live-dot"></span>24 bạn đang xem</span>
+              </div>
+              <div class="avatar-stack">
+                <span class="avatar avatar-sm av-4">NA</span>
+                <span class="avatar avatar-sm av-5">LT</span>
+                <span class="avatar avatar-sm av-2">GB</span>
+                <span class="avatar avatar-sm av-7">KL</span>
+                <span class="avatar avatar-sm more">+20</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danh sách phát -->
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><i class="i i-list-video"></i>Chương 1 · Dao động cơ</h2><span class="badge">5 bài</span></div>
+            <div class="playlist">
+              <a class="pl-item" href="xem-bai-giang.html"><span class="pl-no"><i class="i i-circle-check" style="color: var(--success)"></i></span><span class="video-thumb sub-ly"><span class="badge badge-dark duration">38:20</span><span class="watch-progress"><span style="--value: 100%"></span></span></span><span><b>Dao động điều hòa</b><small>Đã xem hết</small></span></a>
+              <a class="pl-item" href="xem-bai-giang.html"><span class="pl-no"><i class="i i-circle-check" style="color: var(--success)"></i></span><span class="video-thumb sub-ly"><span class="badge badge-dark duration">41:05</span><span class="watch-progress"><span style="--value: 100%"></span></span></span><span><b>Con lắc đơn</b><small>Đã xem hết</small></span></a>
+              <a class="pl-item active" href="xem-bai-giang.html"><span class="pl-no">3</span><span class="video-thumb sub-ly"><span class="badge badge-dark duration">45:10</span><span class="watch-progress"><span style="--value: 27.8%"></span></span></span><span><b>Con lắc lò xo</b><small>Đang xem · 12:34</small></span></a>
+              <a class="pl-item" href="xem-bai-giang.html"><span class="pl-no">4</span><span class="video-thumb sub-ly"><span class="badge badge-dark duration">33:48</span></span><span><b>Dao động tắt dần – Cộng hưởng</b><small>Chưa xem</small></span></a>
+              <a class="pl-item" href="xem-bai-giang.html"><span class="pl-no">5</span><span class="video-thumb sub-ly"><span class="badge badge-dark duration">39:30</span></span><span><b>Tổng hợp dao động</b><small>Chưa xem</small></span></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ========== Cửa sổ nhỏ hiển thị tài liệu trên video ==========
+         popover="manual": không tự đóng khi bấm chỗ khác, kéo góc dưới phải để đổi kích thước -->
+    <div id="pip-doc" class="pip-window" popover="manual">
+      <div class="pip-head">
+        <i class="i i-file-text"></i>
+        <div><b>Tổng hợp công thức Con lắc lò xo</b><small>Trang 2 / 6 · đồng bộ với phút 12:34</small></div>
+        <a class="icon-btn" href="chi-tiet-tai-lieu.html" aria-label="Mở toàn trang"><i class="i i-maximize-2"></i></a>
+        <button class="icon-btn" type="button" popovertarget="pip-doc" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+      </div>
+      <div class="pip-body">
+        <article class="paper">
+          <p class="paper-title" style="margin-top: 0">Con lắc lò xo</p>
+          <p class="paper-sub">Tóm tắt công thức – Cô Trần Thu Hà</p>
+          <h4>1. Chu kì, tần số</h4>
+          <div class="formula-row"><span>Tần số góc</span><span>ω = √(k/m)</span></div>
+          <div class="formula-row"><span>Chu kì</span><span>T = 2π√(m/k)</span></div>
+          <div class="formula-row"><span>Tần số</span><span>f = (1/2π)·√(k/m)</span></div>
+          <h4>2. Phương trình dao động</h4>
+          <div class="formula-row"><span>Li độ</span><span>x = A cos(ωt + φ)</span></div>
+          <div class="formula-row"><span>Vận tốc cực đại</span><span>v<sub>max</sub> = ωA</span></div>
+          <div class="formula-row"><span>Gia tốc cực đại</span><span>a<sub>max</sub> = ω²A</span></div>
+          <h4>3. Năng lượng</h4>
+          <div class="formula-row"><span>Cơ năng</span><span>W = ½kA²</span></div>
+          <h4>Ví dụ</h4>
+          <p>Con lắc có k = 100 N/m, m = 250 g. Chu kì: T = 2π√(0,25/100) = 0,1π ≈ 0,314 s.</p>
+        </article>
+      </div>
+      <div class="pip-foot"><span><i class="i i-grip"></i> Kéo góc để đổi kích thước</span><span>Phút 12:34 ↔ Trang 2</span></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><span class="brand-mark"><i class="i i-library-big"></i></span><span class="brand-text">Kho <b>Tài Liệu</b></span></a>
+          <p class="footer-about">Kho tài liệu, đề thi và video bài giảng ôn thi THPTQG: giáo viên biên soạn, quản trị viên kiểm duyệt, học sinh học miễn phí.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Khám phá</h4>
+          <a href="tai-lieu.html">Tài liệu</a>
+          <a href="bai-giang.html">Bài giảng</a>
+          <a href="phong-thi-nghiem.html">Phòng thí nghiệm</a>
+          <a href="bang-xep-hang.html">Bảng xếp hạng</a>
+        </div>
+        <div class="footer-col">
+          <h4>Hỗ trợ</h4>
+          <a href="trang-gioi-thieu.html">Giới thiệu</a>
+          <a href="tro-ly-ai.html">Trợ lý AI</a>
+          <a href="tin-nhan.html">Nhắn tin hỏi bài</a>
+          <a href="trang-gioi-thieu.html#hoi-dap">Câu hỏi thường gặp</a>
+        </div>
+        <div class="footer-col">
+          <h4>Tài khoản</h4>
+          <a href="dang-nhap.html">Đăng nhập</a>
+          <a href="dang-ky.html">Đăng ký</a>
+          <a href="ca-nhan.html">Trang cá nhân</a>
+          <a href="dang-tai.html">Đăng tài liệu (giáo viên)</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Kho Tài Liệu · Bản giao diện tĩnh (HTML/CSS)</span>
+        <span>Làm với ♥ cho các sĩ tử THPTQG</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Nhạc nền sự kiện: bài hiện ra tùy theo class chủ đề trên <body> -->
+  <div id="music-player" class="music-player" popover>
+    <div class="music-player-head">
+      <span class="music-disc"><i class="i i-music"></i></span>
+      <div>
+        <b class="track-title track-giang-sinh">Jingle Bells (bản chuông)</b>
+        <b class="track-title track-trung-thu">Đêm hội trăng rằm</b>
+        <b class="track-title track-tet">Xuân về rộn ràng</b>
+        <span class="text-muted">Nhạc nền sự kiện</span>
+      </div>
+      <button class="icon-btn" popovertarget="music-player" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+    </div>
+    <audio class="track-giang-sinh" controls loop preload="none" src="assets/audio/giang-sinh.wav"></audio>
+    <audio class="track-trung-thu" controls loop preload="none" src="assets/audio/trung-thu.wav"></audio>
+    <audio class="track-tet" controls loop preload="none" src="assets/audio/tet.wav"></audio>
+    <small>Trình duyệt không cho tự phát nhạc, bấm ▶ để nghe.</small>
+  </div>
+
+  <!-- Trợ lý AI nổi (popover của HTML, không cần JavaScript) -->
+  <button class="ai-fab" popovertarget="ai-widget"><span class="ai-fab-icon"><i class="i i-bot"></i></span><span>Hỏi trợ lý AI</span></button>
+  <div id="ai-widget" class="ai-widget" popover>
+    <div class="ai-widget-head">
+      <span class="avatar ai-avatar"><i class="i i-bot"></i></span>
+      <div><b>Trợ lý AI</b><small><span class="live-dot"></span>Đang trực tuyến</small></div>
+      <button class="icon-btn" popovertarget="ai-widget" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+    </div>
+    <div class="ai-widget-body">
+      <p class="bubble bot">Chào Khang! Mình có thể giải thích bài, tóm tắt tài liệu hoặc tạo đề ôn tập cho bạn.</p>
+      <p class="bubble me">Chu kì con lắc lò xo phụ thuộc vào gì?</p>
+      <p class="bubble bot">Chu kì <b>T = 2π√(m/k)</b> chỉ phụ thuộc khối lượng <i>m</i> và độ cứng <i>k</i>, không phụ thuộc biên độ. Xem lại bài giảng "Con lắc lò xo" từ phút 12:34 nhé.</p>
+      <div class="bubble bot typing"><span></span><span></span><span></span></div>
+    </div>
+    <div class="ai-suggest">
+      <a href="tro-ly-ai.html">Tóm tắt tài liệu</a>
+      <a href="tro-ly-ai.html">Tạo 10 câu trắc nghiệm</a>
+      <a href="tro-ly-ai.html">Giải thích công thức</a>
+    </div>
+    <form class="ai-widget-input" action="tro-ly-ai.html">
+      <input class="input" placeholder="Nhập câu hỏi của bạn..." aria-label="Câu hỏi cho trợ lý AI">
+      <button class="btn btn-primary btn-icon" type="submit" aria-label="Gửi"><i class="i i-send-horizontal"></i></button>
+    </form>
+  </div>
+</body>
+</html>

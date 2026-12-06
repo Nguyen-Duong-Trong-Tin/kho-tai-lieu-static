@@ -1,0 +1,539 @@
+/* =========================================================
+   themes.css — giao diện theo sự kiện (Giáng sinh, Trung thu, Tết)
+
+   Cách đổi chủ đề cho toàn trang: đặt class trên thẻ <body>
+     <body class="theme-giang-sinh">  |  theme-trung-thu  |  theme-tet
+   Không có class nào = giao diện mặc định (không trang trí).
+
+   Trang quản trị (quan-tri-giao-dien.html) xem trước chủ đề bằng các nút
+   radio #pv-... nằm trong .theme-editor; trang trí hiện trong khung .theme-preview.
+   ========================================================= */
+
+/* ---------- Lớp trang trí nằm phía sau nội dung ---------- */
+.event-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.decor {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+
+.theme-giang-sinh .decor-giang-sinh,
+.theme-trung-thu .decor-trung-thu,
+.theme-tet .decor-tet,
+.theme-editor:has(#pv-giang-sinh:checked) .decor-giang-sinh,
+.theme-editor:has(#pv-trung-thu:checked) .decor-trung-thu,
+.theme-editor:has(#pv-tet:checked) .decor-tet {
+  display: block;
+}
+
+/* Lắc lư nhẹ quanh điểm treo phía trên */
+@keyframes sway {
+  from {
+    transform: rotate(var(--from, -7deg));
+  }
+
+  to {
+    transform: rotate(var(--to, 7deg));
+  }
+}
+
+/* Đồ vật treo: sợi dây dài --len, treo ngay dưới thanh đầu trang */
+.hang {
+  --len: 110px;
+  --size: 34px;
+  position: absolute;
+  top: var(--header-h);
+  width: var(--size);
+  height: calc(var(--len) + var(--size));
+  transform-origin: 50% 0;
+  animation: sway var(--dur, 4s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.hang::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - .75px);
+  width: 1.5px;
+  height: var(--len);
+  background: rgba(90, 98, 130, .45);
+}
+
+/* ===================== GIÁNG SINH ===================== */
+
+/* Tuyết rơi: mỗi lớp là nhiều bông tuyết vẽ bằng radial-gradient */
+.snow {
+  position: absolute;
+  inset: 0;
+  --flake: rgba(129, 140, 248, .5);
+  background-image:
+    radial-gradient(circle, var(--flake) 0 2px, transparent 2.6px),
+    radial-gradient(circle, var(--flake) 0 1.5px, transparent 2px),
+    radial-gradient(circle, var(--flake) 0 3px, transparent 3.6px);
+  background-size: 210px 210px, 160px 160px, 300px 300px;
+  background-position: 0 0, 70px 40px, 140px 110px;
+  animation: snowfall 16s linear infinite, drift 6s ease-in-out infinite alternate;
+}
+
+.snow-2 {
+  --flake: rgba(167, 139, 250, .45);
+  background-size: 260px 260px, 190px 190px, 340px 340px;
+  background-position: 90px 30px, 20px 120px, 200px 60px;
+  animation-duration: 24s, 8s;
+  filter: blur(.6px);
+}
+
+@keyframes snowfall {
+  to {
+    background-position: 0 210px, 70px 200px, 140px 410px;
+  }
+}
+
+.snow-2 {
+  animation-name: snowfall-2, drift;
+}
+
+@keyframes snowfall-2 {
+  to {
+    background-position: 90px 290px, 20px 310px, 200px 400px;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-14px);
+  }
+
+  to {
+    transform: translateX(14px);
+  }
+}
+
+/* Quả châu treo */
+.ornament {
+  --c1: #f87171;
+  --c2: #b91c1c;
+}
+
+.ornament::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .9) 0 9%, transparent 10%),
+    radial-gradient(circle at 50% 55%, var(--c1), var(--c2));
+  box-shadow: 0 8px 16px color-mix(in srgb, var(--c2) 35%, transparent);
+}
+
+/* Nắp vàng của quả châu */
+.ornament > i {
+  position: absolute;
+  bottom: calc(var(--size) - 3px);
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 7px;
+  border-radius: 2px;
+  background: linear-gradient(#fcd34d, #d97706);
+}
+
+.ornament.o1 { left: 2%; --len: 64px; --size: 34px; --dur: 3.6s; }
+.ornament.o2 { left: 6%; --len: 150px; --size: 26px; --c1: #fcd34d; --c2: #d97706; --dur: 4.4s; --delay: -1.2s; }
+.ornament.o3 { right: 2.4%; --len: 100px; --size: 36px; --c1: #a5b4fc; --c2: #4f46e5; --dur: 4s; --delay: -2s; }
+.ornament.o4 { right: 6.5%; --len: 176px; --size: 28px; --c1: #86efac; --c2: #15803d; --dur: 3.2s; --delay: -.6s; }
+
+/* Ngôi sao nhỏ treo */
+.xmas-star {
+  left: 4%;
+  --len: 22px;
+  --size: 30px;
+  --dur: 5s;
+  --delay: -3s;
+}
+
+.xmas-star::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, .6));
+}
+
+/* Dây đèn nhấp nháy dưới thanh đầu trang */
+.theme-giang-sinh .site-header::after,
+.theme-editor:has(#pv-giang-sinh:checked) .pv-header::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -11px;
+  left: 0;
+  height: 16px;
+  background:
+    radial-gradient(circle at 50% 65%, #ef4444 0 4px, transparent 4.6px) 0 0 / 64px 16px repeat-x,
+    radial-gradient(circle at 50% 65%, #f59e0b 0 4px, transparent 4.6px) 16px 0 / 64px 16px repeat-x,
+    radial-gradient(circle at 50% 65%, #22c55e 0 4px, transparent 4.6px) 32px 0 / 64px 16px repeat-x,
+    radial-gradient(circle at 50% 65%, #6366f1 0 4px, transparent 4.6px) 48px 0 / 64px 16px repeat-x,
+    radial-gradient(ellipse 12px 8px at 50% 0, transparent 9px, rgba(70, 78, 110, .4) 9.5px 10.5px, transparent 11px) 0 -1px / 16px 16px repeat-x;
+  animation: twinkle 1.4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  from {
+    filter: brightness(.85) saturate(.9);
+  }
+
+  to {
+    filter: brightness(1.3) saturate(1.3) drop-shadow(0 0 3px rgba(255, 220, 120, .8));
+  }
+}
+
+/* ===================== TRUNG THU ===================== */
+.moon {
+  position: absolute;
+  top: calc(var(--header-h) + 48px);
+  right: 3%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 58%, rgba(217, 119, 6, .22) 0 8px, transparent 9px),
+    radial-gradient(circle at 62% 34%, rgba(217, 119, 6, .18) 0 11px, transparent 12px),
+    radial-gradient(circle at 66% 70%, rgba(217, 119, 6, .16) 0 6px, transparent 7px),
+    radial-gradient(circle at 35% 32%, #fffbeb, #fde68a 55%, #fbbf24);
+  box-shadow: 0 0 40px 12px rgba(251, 191, 36, .35);
+  animation: moon-glow 5s ease-in-out infinite alternate;
+}
+
+@keyframes moon-glow {
+  to {
+    box-shadow: 0 0 60px 22px rgba(251, 191, 36, .5);
+  }
+}
+
+.stars {
+  position: absolute;
+  top: calc(var(--header-h) + 30px);
+  left: 1%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow:
+    40px 20px #f59e0b, 90px 70px #fbbf24, 20px 140px #f59e0b, 70px 200px #fcd34d,
+    110px 260px #f59e0b, 30px 330px #fbbf24, 85px 400px #f59e0b, 15px 470px #fcd34d,
+    calc(100vw - 120px) 260px #f59e0b, calc(100vw - 60px) 330px #fbbf24, calc(100vw - 100px) 420px #f59e0b;
+  animation: star-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes star-twinkle {
+  from {
+    opacity: .35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Đèn lồng đỏ */
+.lantern {
+  --size: 46px;
+}
+
+.lantern::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--size);
+  height: calc(var(--size) * 1.25);
+  border-radius: 45% / 38%;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(254, 240, 138, .85) 0 16%, transparent 60%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .1) 0 2px, transparent 2px 10px),
+    linear-gradient(90deg, #991b1b, #ef4444 50%, #991b1b);
+  box-shadow:
+    inset 0 6px 0 #f59e0b,
+    inset 0 -6px 0 #f59e0b,
+    0 0 26px rgba(239, 68, 68, .45);
+}
+
+/* Tua rua dưới đèn lồng */
+.lantern > i {
+  position: absolute;
+  bottom: -22px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 22px;
+  border-radius: 0 0 3px 3px;
+  background: repeating-linear-gradient(90deg, #f59e0b 0 1.5px, #dc2626 1.5px 3px);
+}
+
+.lantern {
+  height: calc(var(--len) + var(--size) * 1.25);
+}
+
+.lantern.l1 { left: 2.5%; --len: 70px; --dur: 4.2s; }
+.lantern.l2 { left: 7%; --len: 160px; --size: 38px; --dur: 3.6s; --delay: -1.4s; }
+.lantern.l3 { right: 9%; --len: 200px; --size: 40px; --dur: 4.6s; --delay: -2.4s; }
+
+/* Đèn ông sao */
+.star-lantern {
+  right: 2.5%;
+  top: calc(var(--header-h) + 150px);
+  --len: 70px;
+  --size: 62px;
+  --dur: 5s;
+  --delay: -.8s;
+}
+
+.star-lantern::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  background:
+    radial-gradient(circle at 50% 55%, #fef08a 0 18%, transparent 45%),
+    linear-gradient(160deg, #facc15, #f97316 55%, #dc2626);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, .7));
+}
+
+/* ===================== TẾT NGUYÊN ĐÁN ===================== */
+
+/* Cánh hoa mai (vàng) và hoa đào (hồng) rơi */
+.petals {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(5px 3.5px, #fbbf24 96%, transparent),
+    radial-gradient(4px 3px, #f9a8d4 96%, transparent),
+    radial-gradient(5px 3px, #fcd34d 96%, transparent);
+  background-size: 230px 230px, 180px 180px, 320px 320px;
+  background-position: 30px 0, 110px 60px, 200px 140px;
+  animation: petals-fall 18s linear infinite, drift 5s ease-in-out infinite alternate;
+  opacity: .85;
+}
+
+@keyframes petals-fall {
+  to {
+    background-position: 30px 230px, 110px 240px, 200px 460px;
+  }
+}
+
+.petals-2 {
+  background-size: 280px 280px, 200px 200px, 360px 360px;
+  background-position: 160px 20px, 40px 100px, 260px 40px;
+  animation-name: petals-fall-2, drift;
+  animation-duration: 26s, 7s;
+  filter: blur(.5px);
+}
+
+@keyframes petals-fall-2 {
+  to {
+    background-position: 160px 300px, 40px 300px, 260px 400px;
+  }
+}
+
+/* Bao lì xì treo */
+.lixi {
+  --size: 34px;
+  height: calc(var(--len) + var(--size) * 1.4);
+}
+
+.lixi::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--size);
+  height: calc(var(--size) * 1.4);
+  border-radius: 5px;
+  background:
+    radial-gradient(circle at 50% 58%, #fcd34d 0 7px, #d97706 7.5px 8.5px, transparent 9px),
+    linear-gradient(to bottom, #b91c1c 0 26%, transparent 26%),
+    linear-gradient(#ef4444, #dc2626);
+  box-shadow: 0 8px 16px rgba(185, 28, 28, .3);
+}
+
+.lixi.x1 { left: 2.4%; --len: 90px; --dur: 3.8s; }
+.lixi.x2 { right: 3%; --len: 140px; --size: 30px; --dur: 4.4s; --delay: -1.6s; }
+
+.lantern.t1 { left: 6.5%; --len: 170px; --size: 40px; --dur: 4.6s; --delay: -2s; }
+.lantern.t2 { right: 7.5%; --len: 60px; --size: 44px; --dur: 4s; --delay: -.4s; }
+
+/* Dây cờ đỏ – vàng dưới thanh đầu trang */
+.theme-tet .site-header::after,
+.theme-editor:has(#pv-tet:checked) .pv-header::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -13px;
+  left: 0;
+  height: 13px;
+  background:
+    conic-gradient(from 135deg at 50% 100%, #dc2626 90deg, transparent 0) 0 0 / 28px 13px repeat-x,
+    conic-gradient(from 135deg at 50% 100%, #f59e0b 90deg, transparent 0) 14px 0 / 28px 13px repeat-x;
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+
+/* Viền đèn lồng dưới thanh đầu trang dịp Trung thu */
+.theme-trung-thu .site-header::after,
+.theme-editor:has(#pv-trung-thu:checked) .pv-header::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f59e0b, #ef4444, #f59e0b);
+  pointer-events: none;
+}
+
+/* ---------- Dải thông báo sự kiện ---------- */
+.theme-giang-sinh .event-banner,
+.theme-editor:has(#pv-giang-sinh:checked) .event-banner {
+  display: block;
+  background: linear-gradient(90deg, #166534, #15803d 30%, #b91c1c 70%, #991b1b);
+}
+
+.theme-trung-thu .event-banner,
+.theme-editor:has(#pv-trung-thu:checked) .event-banner {
+  display: block;
+  background: linear-gradient(90deg, #7c2d12, #c2410c 50%, #d97706);
+}
+
+.theme-tet .event-banner,
+.theme-editor:has(#pv-tet:checked) .event-banner {
+  display: block;
+  background: linear-gradient(90deg, #991b1b, #dc2626 50%, #d97706);
+}
+
+.theme-giang-sinh .eb-giang-sinh,
+.theme-trung-thu .eb-trung-thu,
+.theme-tet .eb-tet,
+.theme-editor:has(#pv-giang-sinh:checked) .eb-giang-sinh,
+.theme-editor:has(#pv-trung-thu:checked) .eb-trung-thu,
+.theme-editor:has(#pv-tet:checked) .eb-tet {
+  display: inline-flex;
+}
+
+/* ---------- Nhạc nền sự kiện ----------
+   Trình duyệt không cho tự phát nhạc khi chưa bấm, nên dùng thẻ <audio controls>. */
+.music-player {
+  inset: 120px 0 auto 0;
+  width: min(340px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.music-player-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-player-head .icon-btn {
+  margin-left: auto;
+}
+
+.music-disc {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  color: #fff;
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.music-player audio {
+  display: none;
+  width: 100%;
+  height: 40px;
+  margin-top: 12px;
+}
+
+.music-player .track-title {
+  display: none;
+}
+
+.theme-giang-sinh .music-player .track-giang-sinh,
+.theme-trung-thu .music-player .track-trung-thu,
+.theme-tet .music-player .track-tet {
+  display: block;
+}
+
+.music-player small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---------- Khung xem trước trong trang quản trị ---------- */
+.theme-preview {
+  --header-h: 44px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.theme-preview .event-decor {
+  position: absolute;
+  z-index: 0;
+}
+
+.theme-preview .hang {
+  --len: 46px;
+}
+
+.theme-preview .ornament.o2,
+.theme-preview .lantern.l3,
+.theme-preview .lantern.t1 {
+  --len: 80px;
+}
+
+.theme-preview .moon {
+  width: 60px;
+  height: 60px;
+  top: 90px;
+}
+
+/* Màn hình nhỏ: bỏ đồ treo cho đỡ rối, chỉ giữ tuyết/hoa rơi */
+@media (max-width: 1100px) {
+  .event-decor .hang,
+  .event-decor .moon {
+    display: none;
+  }
+}

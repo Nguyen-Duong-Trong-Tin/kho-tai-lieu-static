@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký · Kho Tài Liệu</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/pages/auth.css">
+</head>
+<!-- Chủ đề sự kiện: theme-giang-sinh | theme-trung-thu | theme-tet (bỏ class = mặc định) -->
+<body class="theme-giang-sinh">
+  <!-- Trang trí sự kiện (nằm sau nội dung). Đổi chủ đề: sửa class của <body> -->
+  <div class="event-decor" aria-hidden="true">
+    <div class="decor decor-giang-sinh">
+      <span class="snow"></span>
+      <span class="snow snow-2"></span>
+      <span class="hang ornament o1"><i></i></span>
+      <span class="hang ornament o2"><i></i></span>
+      <span class="hang ornament o3"><i></i></span>
+      <span class="hang ornament o4"><i></i></span>
+      <span class="hang xmas-star"></span>
+    </div>
+    <div class="decor decor-trung-thu">
+      <span class="moon"></span>
+      <span class="stars"></span>
+      <span class="hang lantern l1"><i></i></span>
+      <span class="hang lantern l2"><i></i></span>
+      <span class="hang lantern l3"><i></i></span>
+      <span class="hang star-lantern"></span>
+    </div>
+    <div class="decor decor-tet">
+      <span class="petals"></span>
+      <span class="petals petals-2"></span>
+      <span class="hang lixi x1"></span>
+      <span class="hang lixi x2"></span>
+      <span class="hang lantern t1"><i></i></span>
+      <span class="hang lantern t2"><i></i></span>
+    </div>
+  </div>
+
+  <div class="auth">
+    <!-- Nửa trái: hình minh họa -->
+    <aside class="auth-art">
+      <a class="brand" href="index.html"><span class="brand-mark"><i class="i i-library-big"></i></span><span class="brand-text">Kho <b>Tài Liệu</b></span></a>
+
+      <div class="auth-stage" aria-hidden="true">
+        <div class="float-card fc-1">
+          <span class="fc-icon"><i class="i i-history"></i></span>
+          <div><b>Xem tiếp từ 12:34</b><small>Con lắc lò xo · còn 32 phút</small></div>
+        </div>
+        <div class="float-card fc-2">
+          <span class="fc-icon"><i class="i i-bot"></i></span>
+          <div><b>Trợ lý AI</b><small>"Chu kì T chỉ phụ thuộc m và k..."</small></div>
+        </div>
+        <div class="float-card fc-3">
+          <span class="fc-icon"><i class="i i-flask-conical"></i></span>
+          <div><b>Phòng thí nghiệm ảo</b><small>Đèn cồn đang đun nước · 86°C</small></div>
+        </div>
+      </div>
+
+      <h2>Tham gia cùng <span>48.000</span> sĩ tử đang ôn thi mỗi ngày</h2>
+      <ul class="auth-points">
+        <li><i class="i i-circle-check"></i>Miễn phí trọn đời cho học sinh</li>
+        <li><i class="i i-circle-check"></i>Giáo viên được đăng tài liệu và video bài giảng</li>
+        <li><i class="i i-circle-check"></i>Lên bảng vinh danh khi chăm chỉ xem bài giảng</li>
+      </ul>
+      <p class="auth-countdown"><i class="i i-hourglass"></i>Còn <b>201 ngày</b> nữa đến kỳ thi THPTQG 2027</p>
+    </aside>
+
+    <!-- Nửa phải: form đăng ký -->
+    <main class="auth-panel">
+      <a class="back-home" href="index.html"><i class="i i-arrow-left"></i>Về trang chủ</a>
+      <div class="auth-card">
+        <h1>Tạo tài khoản mới</h1>
+        <p class="sub">Miễn phí cho học sinh. Tài khoản giáo viên cần quản trị viên xác minh.</p>
+
+        <form class="auth-form" action="dang-nhap.html">
+          <!-- Chọn vai trò: các ô bên dưới tự đổi theo vai trò nhờ CSS :has() -->
+          <div class="role-cards">
+            <label class="radio-card">
+              <input type="radio" name="role" id="role-student" checked>
+              <span class="rc-icon"><i class="i i-graduation-cap"></i></span>
+              <span><b>Học sinh</b><small>Xem tài liệu, bài giảng</small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="role" id="role-teacher">
+              <span class="rc-icon"><i class="i i-presentation"></i></span>
+              <span><b>Giáo viên</b><small>Đăng tài liệu, video</small></span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label class="label" for="fullname">Họ và tên</label>
+            <div class="input-icon">
+              <i class="i i-user-round"></i>
+              <input class="input" id="fullname" placeholder="Nguyễn Văn A" autocomplete="name" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="reg-email">Email</label>
+            <div class="input-icon">
+              <i class="i i-mail"></i>
+              <input class="input" id="reg-email" type="email" placeholder="ban@hocsinh.edu.vn" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="form-row only-student">
+            <div class="field">
+              <label class="label" for="grade">Lớp</label>
+              <select class="select" id="grade">
+                <option>Lớp 12</option>
+                <option>Lớp 11</option>
+                <option>Lớp 10</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="school">Trường</label>
+              <input class="input" id="school" placeholder="THPT ...">
+            </div>
+          </div>
+
+          <div class="form-row only-teacher">
+            <div class="field">
+              <label class="label" for="teach-subject">Môn giảng dạy</label>
+              <select class="select" id="teach-subject">
+                <option>Vật lí</option>
+                <option>Toán</option>
+                <option>Hóa học</option>
+                <option>Ngữ văn</option>
+                <option>Tiếng Anh</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="workplace">Nơi công tác</label>
+              <input class="input" id="workplace" placeholder="THPT ...">
+            </div>
+          </div>
+          <div class="note only-teacher">
+            <i class="i i-info"></i>
+            <p>Tài khoản giáo viên sẽ được quản trị viên xác minh trong vòng 24 giờ trước khi có thể đăng tài liệu và video.</p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="reg-password">Mật khẩu</label>
+            <div class="input-icon">
+              <i class="i i-lock"></i>
+              <input class="input" id="reg-password" type="password" placeholder="Ít nhất 8 ký tự" autocomplete="new-password" required>
+            </div>
+            <div class="pw-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <span class="hint">Độ mạnh: Khá · thêm ký tự đặc biệt để mật khẩu mạnh hơn</span>
+          </div>
+
+          <div class="field">
+            <label class="label" for="reg-password2">Nhập lại mật khẩu</label>
+            <div class="input-icon">
+              <i class="i i-key-round"></i>
+              <input class="input" id="reg-password2" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
+            </div>
+          </div>
+
+          <label class="check auth-terms">
+            <input type="checkbox" required>
+            <span>Tôi đồng ý với <a href="#">Điều khoản sử dụng</a> và <a href="#">Chính sách bảo mật</a></span>
+          </label>
+
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Tạo tài khoản <i class="i i-arrow-right"></i></button>
+        </form>
+
+        <p class="auth-switch">Đã có tài khoản? <a href="dang-nhap.html">Đăng nhập</a></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

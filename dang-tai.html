@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng tài liệu & bài giảng · Kho Tài Liệu</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/pages/documents.css">
+</head>
+<!-- Chủ đề sự kiện: theme-giang-sinh | theme-trung-thu | theme-tet (bỏ class = mặc định) -->
+<body class="theme-giang-sinh">
+  <!-- Trang trí sự kiện (nằm sau nội dung). Đổi chủ đề: sửa class của <body> -->
+  <div class="event-decor" aria-hidden="true">
+    <div class="decor decor-giang-sinh">
+      <span class="snow"></span>
+      <span class="snow snow-2"></span>
+      <span class="hang ornament o1"><i></i></span>
+      <span class="hang ornament o2"><i></i></span>
+      <span class="hang ornament o3"><i></i></span>
+      <span class="hang ornament o4"><i></i></span>
+      <span class="hang xmas-star"></span>
+    </div>
+    <div class="decor decor-trung-thu">
+      <span class="moon"></span>
+      <span class="stars"></span>
+      <span class="hang lantern l1"><i></i></span>
+      <span class="hang lantern l2"><i></i></span>
+      <span class="hang lantern l3"><i></i></span>
+      <span class="hang star-lantern"></span>
+    </div>
+    <div class="decor decor-tet">
+      <span class="petals"></span>
+      <span class="petals petals-2"></span>
+      <span class="hang lixi x1"></span>
+      <span class="hang lixi x2"></span>
+      <span class="hang lantern t1"><i></i></span>
+      <span class="hang lantern t2"><i></i></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><i class="i i-library-big"></i></span><span class="brand-text">Kho <b>Tài Liệu</b></span></a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html"><i class="i i-house"></i>Trang chủ</a>
+        <a href="tai-lieu.html"><i class="i i-book-open"></i>Tài liệu</a>
+        <a href="bai-giang.html"><i class="i i-circle-play"></i>Bài giảng</a>
+        <a href="phong-thi-nghiem.html"><i class="i i-flask-conical"></i>Thí nghiệm</a>
+        <a href="bang-xep-hang.html"><i class="i i-trophy"></i>Xếp hạng</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn hide-sm" href="tro-ly-ai.html" data-tooltip="Trợ lý AI"><i class="i i-sparkles"></i></a>
+        <a class="icon-btn" href="tin-nhan.html" data-tooltip="Tin nhắn"><i class="i i-message-circle"></i><span class="count">3</span></a>
+        <details class="dropdown">
+          <summary class="icon-btn" aria-label="Thông báo"><i class="i i-bell"></i><span class="count">3</span></summary>
+          <div class="dropdown-menu notif-menu">
+            <p class="dropdown-label">Thông báo mới</p>
+            <a class="notif-item unread" href="xem-bai-giang.html">
+              <span class="notif-icon"><i class="i i-circle-play"></i></span>
+              <span><p>Cô Trần Thu Hà vừa đăng bài giảng <b>Sóng cơ – Giao thoa sóng</b></p><small>5 phút trước</small></span>
+            </a>
+            <a class="notif-item unread" href="chi-tiet-tai-lieu.html">
+              <span class="notif-icon"><i class="i i-pencil"></i></span>
+              <span><p>Bạn được cấp quyền <b>chỉnh sửa</b> tài liệu "Đề cương ôn tập HK1 – Vật lí"</p><small>1 giờ trước</small></span>
+            </a>
+            <a class="notif-item" href="bang-xep-hang.html">
+              <span class="notif-icon"><i class="i i-trophy"></i></span>
+              <span><p>Chúc mừng! Bạn đã lên hạng <b>#27</b> bảng xếp hạng tuần</p><small>Hôm qua</small></span>
+            </a>
+          </div>
+        </details>
+        <details class="dropdown user-menu">
+          <summary>
+            <span class="avatar avatar-sm av-4">TH</span>
+            <span class="user-meta"><b>Cô Thu Hà</b><small>Giáo viên · Vật lí</small></span>
+            <i class="i i-chevron-down"></i>
+          </summary>
+          <div class="dropdown-menu">
+            <div class="menu-profile">
+              <span class="avatar av-4">TH</span>
+              <div><b>Trần Thu Hà</b><small>ha.tt@giaovien.edu.vn</small></div>
+            </div>
+            <hr>
+            <a href="dang-tai.html"><i class="i i-cloud-upload"></i>Đăng tài liệu mới</a>
+            <a href="dang-tai.html#bai-dang"><i class="i i-folder-open"></i>Bài đăng của tôi</a>
+            <a href="tin-nhan.html"><i class="i i-message-circle"></i>Tin nhắn</a>
+            <hr>
+            <p class="dropdown-label">Xem giao diện vai trò khác</p>
+            <a href="index.html"><i class="i i-graduation-cap"></i>Học sinh · Trang chủ</a>
+            <a href="quan-tri.html"><i class="i i-shield-check"></i>Quản trị viên · Duyệt bài</a>
+            <hr>
+            <a href="dang-nhap.html"><i class="i i-log-out"></i>Đăng xuất</a>
+          </div>
+        </details>
+        <label for="nav-toggle" class="icon-btn nav-burger" aria-label="Mở menu"><i class="i i-menu"></i></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="event-banner">
+    <div class="container event-banner-inner">
+      <p class="eb-text eb-giang-sinh"><i class="i i-gift"></i><span><b>Giáng sinh an lành!</b> Bộ đề ôn tập học kì I được mở miễn phí đến hết 25/12.</span></p>
+      <p class="eb-text eb-trung-thu"><i class="i i-moon"></i><span><b>Trung thu đoàn viên!</b> Rước đèn cùng thí nghiệm "thắp sáng bóng đèn" trong phòng thí nghiệm ảo.</span></p>
+      <p class="eb-text eb-tet"><i class="i i-sparkles"></i><span><b>Chúc mừng năm mới 2027!</b> Lì xì 50 lượt hỏi Trợ lý AI cho mọi học sinh.</span></p>
+      <button class="eb-music" popovertarget="music-player"><i class="i i-music"></i>Nhạc nền</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <nav class="breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><i class="i i-chevron-right"></i><span>Khu vực giáo viên</span></nav>
+          <h1 class="page-title">Đăng tài liệu &amp; bài giảng</h1>
+          <p class="page-desc">Bài đăng sẽ được quản trị viên duyệt trước khi học sinh nhìn thấy. Bạn có thể chọn ai được xem và ai được cùng chỉnh sửa.</p>
+        </div>
+      </div>
+
+      <ol class="stepper">
+        <li class="step-item done"><span><i class="i i-check"></i></span>Chọn loại</li>
+        <li class="step-item done"><span><i class="i i-check"></i></span>Tải tệp lên</li>
+        <li class="step-item current"><span>3</span>Thông tin &amp; phân quyền</li>
+        <li class="step-item"><span>4</span>Gửi duyệt</li>
+      </ol>
+
+      <div class="upload-layout">
+        <!-- ========== Form đăng ========== -->
+        <form class="card form-card upload-form" action="dang-tai.html">
+          <section class="form-section">
+            <h2><span class="num">1</span>Loại nội dung</h2>
+            <div class="type-cards">
+              <label class="radio-card">
+                <input type="radio" name="upload-type" id="type-doc">
+                <span class="rc-icon"><i class="i i-file-text"></i></span>
+                <span><b>Tài liệu</b><small>PDF, Word, PowerPoint · tối đa 50 MB</small></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="upload-type" id="type-video" checked>
+                <span class="rc-icon"><i class="i i-video"></i></span>
+                <span><b>Video bài giảng</b><small>MP4 · tối đa 2 GB, kèm tài liệu</small></span>
+              </label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h2><span class="num">2</span>Tệp tải lên</h2>
+            <!-- Thẻ <label> bao input file: bấm vào vùng này là mở hộp chọn tệp của máy -->
+            <label class="dropzone">
+              <input type="file">
+              <span class="dz-icon"><i class="i i-cloud-upload"></i></span>
+              <b class="for-doc">Kéo thả tài liệu vào đây hoặc <u>chọn tệp</u></b>
+              <b class="for-video">Kéo thả video bài giảng vào đây hoặc <u>chọn tệp</u></b>
+              <small class="for-doc">Hỗ trợ PDF, DOCX, PPTX</small>
+              <small class="for-video">Hỗ trợ MP4, độ phân giải tối thiểu 720p</small>
+            </label>
+            <div class="upload-list">
+              <div class="upload-item for-video">
+                <span class="file-icon mp4">MP4</span>
+                <div>
+                  <b>song-co-giao-thoa-song.mp4</b>
+                  <small>1,4 GB · đang tải lên 64% · còn khoảng 2 phút</small>
+                  <div class="progress"><span style="--value: 64%"></span></div>
+                </div>
+                <button class="icon-btn" type="button" aria-label="Hủy"><i class="i i-x"></i></button>
+              </div>
+              <div class="upload-item">
+                <span class="file-icon">PDF</span>
+                <div>
+                  <b>cong-thuc-song-co.pdf</b>
+                  <small>860 KB · đã tải lên</small>
+                  <div class="progress success"><span style="--value: 100%"></span></div>
+                </div>
+                <i class="i i-circle-check" style="color: var(--success)"></i>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h2><span class="num">3</span>Thông tin</h2>
+            <div class="field">
+              <label class="label" for="up-title">Tiêu đề</label>
+              <input class="input" id="up-title" value="Sóng cơ – Giao thoa sóng (Bài 8)">
+            </div>
+            <div class="field">
+              <label class="label" for="up-desc">Mô tả</label>
+              <textarea class="textarea" id="up-desc">Bài giảng về giao thoa sóng cơ: điều kiện giao thoa, vị trí cực đại – cực tiểu và 5 dạng bài tập thường gặp trong đề thi THPTQG.</textarea>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label class="label" for="up-subject">Môn</label>
+                <select class="select" id="up-subject"><option>Vật lí</option><option>Toán</option><option>Hóa học</option></select>
+              </div>
+              <div class="field">
+                <label class="label" for="up-grade">Lớp</label>
+                <select class="select" id="up-grade"><option>Lớp 12</option><option>Lớp 11</option><option>Lớp 10</option></select>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label">Thẻ</span>
+              <div class="tag-input">
+                <span class="tag">sóng cơ <i class="i i-x"></i></span>
+                <span class="tag">giao thoa <i class="i i-x"></i></span>
+                <span class="tag">THPTQG <i class="i i-x"></i></span>
+                <input placeholder="Thêm thẻ..." aria-label="Thêm thẻ">
+              </div>
+            </div>
+            <!-- Chỉ hiện khi đăng video: tài liệu sẽ mở trong cửa sổ nhỏ trên video -->
+            <div class="field for-video">
+              <label class="label" for="up-attach">Tài liệu hiển thị kèm video</label>
+              <select class="select" id="up-attach">
+                <option>cong-thuc-song-co.pdf (vừa tải lên)</option>
+                <option>Tổng hợp công thức Con lắc lò xo</option>
+              </select>
+              <span class="hint">Học sinh bấm nút "Tài liệu" trên video để mở tài liệu này trong một cửa sổ nhỏ.</span>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h2><span class="num">4</span>Phân quyền</h2>
+            <div class="field">
+              <span class="label">Ai được xem?</span>
+              <div class="access-options">
+                <label class="radio-card">
+                  <input type="radio" name="access" checked>
+                  <span class="rc-icon"><i class="i i-globe"></i></span>
+                  <span><b>Tất cả học sinh</b><small>Hiển thị trong kho sau khi được duyệt</small></span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="access" id="access-class">
+                  <span class="rc-icon"><i class="i i-users"></i></span>
+                  <span><b>Chỉ các lớp được chọn</b><small>Phù hợp tài liệu ôn tập nội bộ</small></span>
+                </label>
+                <div class="class-picker">
+                  <label class="chip"><input type="checkbox" checked>12A1</label>
+                  <label class="chip"><input type="checkbox" checked>12A3</label>
+                  <label class="chip"><input type="checkbox">12A5</label>
+                  <label class="chip"><input type="checkbox">11A2</label>
+                </div>
+                <label class="radio-card">
+                  <input type="radio" name="access">
+                  <span class="rc-icon"><i class="i i-lock"></i></span>
+                  <span><b>Chỉ mình tôi</b><small>Lưu nháp, chưa chia sẻ</small></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">Người được cùng chỉnh sửa</span>
+              <div class="people">
+                <div class="person">
+                  <span class="avatar avatar-sm av-1">NN</span>
+                  <div><b>Thầy Nguyễn Hoàng Nam</b><small>nam.nh@giaovien.edu.vn</small></div>
+                  <select class="select" aria-label="Quyền của Thầy Nguyễn Hoàng Nam"><option selected>Có thể chỉnh sửa</option><option>Chỉ xem</option><option>Xóa</option></select>
+                </div>
+                <div class="person">
+                  <span class="avatar avatar-sm av-3">LP</span>
+                  <div><b>Cô Lê Mai Phương</b><small>phuong.lm@giaovien.edu.vn</small></div>
+                  <select class="select" aria-label="Quyền của Cô Lê Mai Phương"><option>Có thể chỉnh sửa</option><option selected>Chỉ xem</option><option>Xóa</option></select>
+                </div>
+              </div>
+              <div class="share-invite">
+                <input class="input" placeholder="Thêm giáo viên bằng email..." aria-label="Email giáo viên">
+                <button class="btn btn-soft" type="button"><i class="i i-user-plus"></i>Thêm</button>
+              </div>
+            </div>
+
+            <div class="toggle-list">
+              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span>Cho phép học sinh tải xuống</label>
+              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span>Cho phép hỏi đáp dưới bài giảng</label>
+            </div>
+          </section>
+
+          <div class="note warning" style="margin: 0 24px 20px">
+            <i class="i i-triangle-alert"></i>
+            <p>Sau khi gửi, bài đăng chuyển sang trạng thái <b>Chờ duyệt</b>. Quản trị viên sẽ kiểm tra nội dung và bản quyền trong vòng 24 giờ.</p>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn" type="button"><i class="i i-save"></i>Lưu nháp</button>
+            <button class="btn btn-primary" type="button" popovertarget="sent-modal"><i class="i i-send-horizontal"></i>Gửi duyệt</button>
+          </div>
+        </form>
+
+        <!-- ========== Cột phải ========== -->
+        <aside class="side-stack">
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><i class="i i-route"></i>Quy trình duyệt</h2></div>
+            <div class="timeline">
+              <div class="tl-item"><span class="tl-dot"><i class="i i-cloud-upload"></i></span><div><b>Giáo viên đăng</b><small>Tải tệp, điền thông tin, chọn quyền</small></div></div>
+              <div class="tl-item"><span class="tl-dot"><i class="i i-clipboard-check"></i></span><div><b>Quản trị viên duyệt</b><small>Kiểm tra trong vòng 24 giờ</small></div></div>
+              <div class="tl-item"><span class="tl-dot"><i class="i i-graduation-cap"></i></span><div><b>Học sinh xem</b><small>Chỉ xem, không chỉnh sửa được</small></div></div>
+            </div>
+          </div>
+
+          <div class="card" id="bai-dang">
+            <div class="card-head"><h2 class="card-title"><i class="i i-folder-open"></i>Bài đăng của tôi</h2><a class="link-more" href="#bai-dang">Tất cả</a></div>
+            <div class="post-list">
+              <div class="post-row">
+                <span class="badge badge-success"><i class="i i-circle-check"></i>Đã duyệt</span>
+                <b>Con lắc lò xo – Dao động điều hòa (Bài 3)</b>
+                <small class="text-muted">Video · 15.204 lượt xem</small>
+              </div>
+              <div class="post-row">
+                <span class="badge badge-warning"><i class="i i-clock"></i>Chờ duyệt</span>
+                <b>Đề thi thử TN THPT 2027 môn Vật lí – Lần 2</b>
+                <small class="text-muted">Tài liệu · gửi 10 phút trước</small>
+              </div>
+              <div class="post-row">
+                <span class="badge badge-danger"><i class="i i-circle-x"></i>Bị từ chối</span>
+                <b>Bài tập Sóng dừng nâng cao</b>
+                <span class="reject-reason">Lý do: thiếu đáp án phần II, vui lòng bổ sung rồi gửi lại.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            <i class="i i-lightbulb"></i>
+            <p>Mẹo: đặt tiêu đề có tên bài và số bài (VD: "Bài 8") để học sinh dễ tìm, và gắn thẻ "THPTQG" cho nội dung ôn thi.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Hộp thông báo đã gửi duyệt -->
+    <div id="sent-modal" class="modal sent-modal" popover>
+      <div class="sent-icon"><i class="i i-circle-check"></i></div>
+      <h3>Đã gửi duyệt!</h3>
+      <p>"Sóng cơ – Giao thoa sóng (Bài 8)" đang chờ quản trị viên duyệt. Bạn sẽ nhận thông báo khi có kết quả.</p>
+      <button class="btn btn-primary btn-block" type="button" popovertarget="sent-modal" popovertargetaction="hide">Đã hiểu</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><span class="brand-mark"><i class="i i-library-big"></i></span><span class="brand-text">Kho <b>Tài Liệu</b></span></a>
+          <p class="footer-about">Kho tài liệu, đề thi và video bài giảng ôn thi THPTQG: giáo viên biên soạn, quản trị viên kiểm duyệt, học sinh học miễn phí.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Khám phá</h4>
+          <a href="tai-lieu.html">Tài liệu</a>
+          <a href="bai-giang.html">Bài giảng</a>
+          <a href="phong-thi-nghiem.html">Phòng thí nghiệm</a>
+          <a href="bang-xep-hang.html">Bảng xếp hạng</a>
+        </div>
+        <div class="footer-col">
+          <h4>Hỗ trợ</h4>
+          <a href="trang-gioi-thieu.html">Giới thiệu</a>
+          <a href="tro-ly-ai.html">Trợ lý AI</a>
+          <a href="tin-nhan.html">Nhắn tin hỏi bài</a>
+          <a href="trang-gioi-thieu.html#hoi-dap">Câu hỏi thường gặp</a>
+        </div>
+        <div class="footer-col">
+          <h4>Tài khoản</h4>
+          <a href="dang-nhap.html">Đăng nhập</a>
+          <a href="dang-ky.html">Đăng ký</a>
+          <a href="ca-nhan.html">Trang cá nhân</a>
+          <a href="dang-tai.html">Đăng tài liệu (giáo viên)</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Kho Tài Liệu · Bản giao diện tĩnh (HTML/CSS)</span>
+        <span>Làm với ♥ cho các sĩ tử THPTQG</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Nhạc nền sự kiện: bài hiện ra tùy theo class chủ đề trên <body> -->
+  <div id="music-player" class="music-player" popover>
+    <div class="music-player-head">
+      <span class="music-disc"><i class="i i-music"></i></span>
+      <div>
+        <b class="track-title track-giang-sinh">Jingle Bells (bản chuông)</b>
+        <b class="track-title track-trung-thu">Đêm hội trăng rằm</b>
+        <b class="track-title track-tet">Xuân về rộn ràng</b>
+        <span class="text-muted">Nhạc nền sự kiện</span>
+      </div>
+      <button class="icon-btn" popovertarget="music-player" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+    </div>
+    <audio class="track-giang-sinh" controls loop preload="none" src="assets/audio/giang-sinh.wav"></audio>
+    <audio class="track-trung-thu" controls loop preload="none" src="assets/audio/trung-thu.wav"></audio>
+    <audio class="track-tet" controls loop preload="none" src="assets/audio/tet.wav"></audio>
+    <small>Trình duyệt không cho tự phát nhạc, bấm ▶ để nghe.</small>
+  </div>
+
+  <!-- Trợ lý AI nổi (popover của HTML, không cần JavaScript) -->
+  <button class="ai-fab" popovertarget="ai-widget"><span class="ai-fab-icon"><i class="i i-bot"></i></span><span>Hỏi trợ lý AI</span></button>
+  <div id="ai-widget" class="ai-widget" popover>
+    <div class="ai-widget-head">
+      <span class="avatar ai-avatar"><i class="i i-bot"></i></span>
+      <div><b>Trợ lý AI</b><small><span class="live-dot"></span>Đang trực tuyến</small></div>
+      <button class="icon-btn" popovertarget="ai-widget" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+    </div>
+    <div class="ai-widget-body">
+      <p class="bubble bot">Chào Khang! Mình có thể giải thích bài, tóm tắt tài liệu hoặc tạo đề ôn tập cho bạn.</p>
+      <p class="bubble me">Chu kì con lắc lò xo phụ thuộc vào gì?</p>
+      <p class="bubble bot">Chu kì <b>T = 2π√(m/k)</b> chỉ phụ thuộc khối lượng <i>m</i> và độ cứng <i>k</i>, không phụ thuộc biên độ. Xem lại bài giảng "Con lắc lò xo" từ phút 12:34 nhé.</p>
+      <div class="bubble bot typing"><span></span><span></span><span></span></div>
+    </div>
+    <div class="ai-suggest">
+      <a href="tro-ly-ai.html">Tóm tắt tài liệu</a>
+      <a href="tro-ly-ai.html">Tạo 10 câu trắc nghiệm</a>
+      <a href="tro-ly-ai.html">Giải thích công thức</a>
+    </div>
+    <form class="ai-widget-input" action="tro-ly-ai.html">
+      <input class="input" placeholder="Nhập câu hỏi của bạn..." aria-label="Câu hỏi cho trợ lý AI">
+      <button class="btn btn-primary btn-icon" type="submit" aria-label="Gửi"><i class="i i-send-horizontal"></i></button>
+    </form>
+  </div>
+</body>
+</html>

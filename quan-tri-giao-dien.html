@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị · Giao diện sự kiện · Kho Tài Liệu</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/pages/admin.css">
+  <link rel="stylesheet" href="assets/css/pages/documents.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="brand" href="quan-tri.html"><span class="brand-mark"><i class="i i-library-big"></i></span><span class="brand-text">Kho <b>Tài Liệu</b></span></a>
+      <nav class="admin-nav" aria-label="Quản trị">
+        <p class="admin-nav-label">Tổng quan</p>
+        <a href="quan-tri.html"><i class="i i-layout-dashboard"></i>Bảng điều khiển</a>
+        <a href="quan-tri.html#duyet-noi-dung"><i class="i i-clipboard-check"></i>Duyệt nội dung<span class="count">8</span></a>
+        <a href="quan-tri.html#tien-do-hoc-sinh"><i class="i i-chart-column"></i>Tiến độ học sinh</a>
+        <a href="quan-tri.html#nguoi-dung"><i class="i i-users"></i>Người dùng mới</a>
+        <p class="admin-nav-label">Hệ thống</p>
+        <a href="quan-tri-giao-dien.html" aria-current="page"><i class="i i-palette"></i>Giao diện sự kiện</a>
+        <a href="index.html"><i class="i i-external-link"></i>Xem trang học sinh</a>
+      </nav>
+      <div class="admin-sidebar-foot">
+        <b>Sự kiện đang bật</b>
+        <p>Giáng sinh · 01/12 – 31/12</p>
+        <a href="quan-tri-giao-dien.html">Đổi giao diện <i class="i i-arrow-right"></i></a>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="input-icon">
+          <i class="i i-search"></i>
+          <input class="input" type="search" placeholder="Tìm tài liệu, bài giảng, người dùng..." aria-label="Tìm kiếm">
+        </div>
+        <div class="header-actions">
+          <a class="icon-btn" href="quan-tri.html#duyet-noi-dung" data-tooltip="8 bài chờ duyệt"><i class="i i-bell"></i><span class="count">8</span></a>
+          <details class="dropdown user-menu">
+            <summary>
+              <span class="avatar avatar-sm av-8">QB</span>
+              <span class="user-meta"><b>Thầy Quốc Bảo</b><small>Quản trị viên</small></span>
+              <i class="i i-chevron-down"></i>
+            </summary>
+            <div class="dropdown-menu">
+              <div class="menu-profile">
+                <span class="avatar av-8">QB</span>
+                <div><b>Phạm Quốc Bảo</b><small>bao.pq@quantri.edu.vn</small></div>
+              </div>
+              <hr>
+              <p class="dropdown-label">Xem giao diện vai trò khác</p>
+              <a href="index.html"><i class="i i-graduation-cap"></i>Học sinh · Trang chủ</a>
+              <a href="dang-tai.html"><i class="i i-cloud-upload"></i>Giáo viên · Đăng tài liệu</a>
+              <hr>
+              <a href="dang-nhap.html"><i class="i i-log-out"></i>Đăng xuất</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="admin-hello">
+          <div>
+            <h1>Giao diện sự kiện</h1>
+            <p>Đổi phong cách nền cho toàn trang web vào các dịp lễ. Bấm từng chủ đề để xem trước ngay bên phải.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" type="button" popovertarget="applied-modal"><i class="i i-check"></i>Áp dụng giao diện</button>
+          </div>
+        </div>
+
+        <!-- Các nút radio #pv-... nằm trong .theme-editor; CSS (themes.css) dùng :has() để đổi khung xem trước -->
+        <div class="theme-editor">
+          <div class="theme-options">
+            <label class="radio-card theme-card">
+              <input type="radio" name="theme" id="pv-mac-dinh">
+              <span class="swatch swatch-default"><i class="i i-sun"></i></span>
+              <span><b>Mặc định</b><small>Không trang trí, dùng quanh năm</small></span>
+            </label>
+            <label class="radio-card theme-card">
+              <input type="radio" name="theme" id="pv-giang-sinh" checked>
+              <span class="swatch swatch-xmas"><i class="i i-snowflake"></i></span>
+              <span><b>Giáng sinh <span class="badge badge-success">Đang bật</span></b><small>Tuyết rơi, quả châu lắc lư, dây đèn nhấp nháy · 01/12 – 31/12</small></span>
+            </label>
+            <label class="radio-card theme-card">
+              <input type="radio" name="theme" id="pv-tet">
+              <span class="swatch swatch-tet"><i class="i i-sparkles"></i></span>
+              <span><b>Tết Nguyên Đán</b><small>Hoa mai, hoa đào rơi, lì xì và đèn lồng · mùng 1 Tết là 06/02/2027</small></span>
+            </label>
+            <label class="radio-card theme-card">
+              <input type="radio" name="theme" id="pv-trung-thu">
+              <span class="swatch swatch-moon"><i class="i i-moon"></i></span>
+              <span><b>Trung thu</b><small>Trăng rằm, đèn ông sao, đèn lồng đung đưa · 15/8 âm lịch</small></span>
+            </label>
+
+            <div class="card settings-card">
+              <section class="form-section">
+                <h2><span class="num"><i class="i i-calendar"></i></span>Lịch tự động</h2>
+                <div class="form-row">
+                  <div class="field"><label class="label" for="from">Bắt đầu</label><input class="input" id="from" type="date" value="2026-12-01"></div>
+                  <div class="field"><label class="label" for="to">Kết thúc</label><input class="input" id="to" type="date" value="2026-12-31"></div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="switch-track"></span>Tự động bật lại mỗi năm</label>
+              </section>
+
+              <section class="form-section">
+                <h2><span class="num"><i class="i i-wind"></i></span>Hiệu ứng chuyển động</h2>
+                <div class="range-field"><div><span>Độ lắc lư của đồ trang trí</span><span>Nhẹ</span></div><input type="range" min="0" max="10" value="4" aria-label="Độ lắc lư"></div>
+                <div class="range-field"><div><span>Mật độ tuyết / hoa rơi</span><span>Vừa</span></div><input type="range" min="0" max="10" value="6" aria-label="Mật độ tuyết hoặc hoa rơi"></div>
+                <label class="switch"><input type="checkbox" checked><span class="switch-track"></span>Tắt hiệu ứng khi người dùng bật "giảm chuyển động"</label>
+              </section>
+
+              <section class="form-section">
+                <h2><span class="num"><i class="i i-music"></i></span>Âm thanh nền</h2>
+                <label class="switch"><input type="checkbox" checked><span class="switch-track"></span>Hiện nút "Nhạc nền" cho người dùng</label>
+                <div class="audio-row"><b><i class="i i-snowflake"></i>Giáng sinh · Jingle Bells (bản chuông)</b><audio controls loop preload="none" src="assets/audio/giang-sinh.wav"></audio></div>
+                <div class="audio-row"><b><i class="i i-sparkles"></i>Tết · Xuân về rộn ràng</b><audio controls loop preload="none" src="assets/audio/tet.wav"></audio></div>
+                <div class="audio-row"><b><i class="i i-moon"></i>Trung thu · Đêm hội trăng rằm</b><audio controls loop preload="none" src="assets/audio/trung-thu.wav"></audio></div>
+                <div class="range-field"><div><span>Âm lượng mặc định</span><span>40%</span></div><input type="range" min="0" max="100" value="40" aria-label="Âm lượng"></div>
+              </section>
+            </div>
+          </div>
+
+          <!-- ========== Khung xem trước ========== -->
+          <div class="preview-wrap">
+            <div class="preview-bar">
+              <b><i class="i i-eye"></i>Xem trước</b>
+              <div class="device-toggle">
+                <label><input type="radio" name="device" id="dv-desktop" checked><i class="i i-monitor"></i>Máy tính</label>
+                <label><input type="radio" name="device" id="dv-mobile"><i class="i i-smartphone"></i>Điện thoại</label>
+              </div>
+            </div>
+
+            <div class="browser">
+              <div class="browser-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="browser-url">khotailieu.edu.vn</span></div>
+              <div class="theme-preview">
+                <div class="event-decor" aria-hidden="true">
+                  <div class="decor decor-giang-sinh">
+                    <span class="snow"></span>
+                    <span class="snow snow-2"></span>
+                    <span class="hang ornament o1"><i></i></span>
+                    <span class="hang ornament o2"><i></i></span>
+                    <span class="hang ornament o3"><i></i></span>
+                    <span class="hang ornament o4"><i></i></span>
+                  </div>
+                  <div class="decor decor-trung-thu">
+                    <span class="moon"></span>
+                    <span class="stars"></span>
+                    <span class="hang lantern l1"><i></i></span>
+                    <span class="hang lantern l2"><i></i></span>
+                    <span class="hang lantern l3"><i></i></span>
+                    <span class="hang star-lantern"></span>
+                  </div>
+                  <div class="decor decor-tet">
+                    <span class="petals"></span>
+                    <span class="petals petals-2"></span>
+                    <span class="hang lixi x1"></span>
+                    <span class="hang lixi x2"></span>
+                    <span class="hang lantern t1"><i></i></span>
+                    <span class="hang lantern t2"><i></i></span>
+                  </div>
+                </div>
+
+                <div class="pv-header">
+                  <span class="brand-mark"><i class="i i-library-big"></i></span>
+                  Kho Tài Liệu
+                  <span class="pv-nav"><span></span><span></span><span></span><span></span></span>
+                </div>
+                <div class="event-banner">
+                  <div class="event-banner-inner">
+                    <p class="eb-text eb-giang-sinh"><i class="i i-gift"></i><span><b>Giáng sinh an lành!</b> Bộ đề ôn tập HK I miễn phí đến 25/12.</span></p>
+                    <p class="eb-text eb-trung-thu"><i class="i i-moon"></i><span><b>Trung thu đoàn viên!</b> Rước đèn cùng phòng thí nghiệm ảo.</span></p>
+                    <p class="eb-text eb-tet"><i class="i i-sparkles"></i><span><b>Chúc mừng năm mới 2027!</b> Lì xì 50 lượt hỏi AI.</span></p>
+                    <span class="eb-music"><i class="i i-music"></i>Nhạc nền</span>
+                  </div>
+                </div>
+                <div class="pv-body">
+                  <div class="pv-hero">
+                    <b>Học thông minh hơn với <span>kho tài liệu</span> &amp; bài giảng</b>
+                    <div class="pv-line"></div>
+                    <div class="pv-line short"></div>
+                    <span class="pv-btn"></span>
+                  </div>
+                  <div class="pv-count">
+                    Còn trước kỳ thi THPTQG 2027
+                    <div><span>201</span><span>17</span><span>20</span><span>16</span></div>
+                  </div>
+                  <div class="pv-cards"><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+            <p class="preview-note">Đồ trang trí nằm phía sau nội dung nên không che chữ, và chỉ lắc lư nhẹ để không gây mất tập trung.</p>
+          </div>
+        </div>
+
+        <!-- Hộp xác nhận đã áp dụng -->
+        <div id="applied-modal" class="modal" popover>
+          <div class="modal-head">
+            <h3><i class="i i-palette"></i>Đã áp dụng giao diện</h3>
+            <button class="icon-btn" type="button" popovertarget="applied-modal" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+          </div>
+          <div class="modal-body">
+            <p>Giao diện sự kiện sẽ hiển thị cho tất cả người dùng từ lần tải trang tiếp theo.</p>
+            <div class="note"><i class="i i-info"></i><p>Bản HTML tĩnh: để đổi chủ đề thật, sửa class trên thẻ <b>&lt;body&gt;</b> của các trang thành <b>theme-giang-sinh</b>, <b>theme-tet</b> hoặc <b>theme-trung-thu</b>.</p></div>
+          </div>
+          <div class="modal-foot">
+            <a class="btn" href="index.html"><i class="i i-external-link"></i>Xem trang chủ</a>
+            <button class="btn btn-primary" type="button" popovertarget="applied-modal" popovertargetaction="hide">Xong</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

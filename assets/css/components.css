@@ -603,6 +603,14 @@
   text-transform: uppercase;
 }
 
+/* Ảnh đại diện Google khi đã đăng nhập (assets/js/api.js) */
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .avatar-xs { --size: 26px; }
 .avatar-sm { --size: 32px; }
 .avatar-lg { --size: 56px; }

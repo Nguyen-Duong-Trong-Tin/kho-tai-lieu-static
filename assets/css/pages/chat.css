@@ -769,3 +769,69 @@
     max-width: 92%;
   }
 }
+
+/* ---------- Trả lời thật từ AI (assets/js/tro-ly-ai.js) ---------- */
+.turn.user .turn-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.turn-body.md > * + * {
+  margin-top: 10px;
+}
+
+.turn-body.md ul {
+  display: grid;
+  gap: 6px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.turn-body.md code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--primary-50);
+  font-size: .92em;
+}
+
+.turn-body.md pre {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 13px;
+  overflow-x: auto;
+}
+
+.turn-body.md pre code {
+  padding: 0;
+  background: none;
+}
+
+.turn-body.md table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.turn-body.md th,
+.turn-body.md td {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.turn-body.md th {
+  background: var(--primary-50);
+}
+
+.turn.bot .turn-body.is-error {
+  border-color: #fecaca;
+  background: var(--danger-bg);
+  color: #991b1b;
+}
+
+.ai-input .btn:disabled {
+  opacity: .55;
+  cursor: wait;
+}

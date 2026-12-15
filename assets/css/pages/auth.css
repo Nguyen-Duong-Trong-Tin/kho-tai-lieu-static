@@ -310,3 +310,28 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Thông báo đăng nhập Google (assets/js/dang-nhap.js) */
+.auth-alert {
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--primary-50);
+  color: var(--primary-800);
+  font-size: 14px;
+}
+
+.auth-alert a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.auth-alert.is-success {
+  background: var(--success-bg);
+  color: #166534;
+}
+
+.auth-alert.is-error {
+  background: var(--danger-bg);
+  color: #991b1b;
+}

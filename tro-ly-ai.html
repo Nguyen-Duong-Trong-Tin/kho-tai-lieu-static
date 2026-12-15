@@ -110,7 +110,7 @@
       <div class="ai-app">
         <!-- ========== Lịch sử trò chuyện ========== -->
         <aside class="ai-side">
-          <a class="btn btn-primary btn-block" href="tro-ly-ai.html"><i class="i i-plus"></i>Cuộc trò chuyện mới</a>
+          <a class="btn btn-primary btn-block" id="ai-new" href="tro-ly-ai.html"><i class="i i-plus"></i>Cuộc trò chuyện mới</a>
           <div class="input-icon">
             <i class="i i-search"></i>
             <input class="input" type="search" placeholder="Tìm cuộc trò chuyện..." aria-label="Tìm cuộc trò chuyện">
@@ -141,18 +141,19 @@
               <small><span class="live-dot"></span>Trả lời dựa trên tài liệu và bài giảng đã duyệt</small>
             </div>
             <div class="chat-head-actions">
-              <button class="icon-btn" type="button" data-tooltip="Xuất cuộc trò chuyện"><i class="i i-download"></i></button>
-              <button class="icon-btn" type="button" data-tooltip="Xóa cuộc trò chuyện"><i class="i i-trash-2"></i></button>
+              <button class="icon-btn" id="ai-export" type="button" data-tooltip="Xuất cuộc trò chuyện"><i class="i i-download"></i></button>
+              <button class="icon-btn" id="ai-clear" type="button" data-tooltip="Xóa cuộc trò chuyện"><i class="i i-trash-2"></i></button>
             </div>
           </header>
 
           <div class="ai-modes" role="radiogroup" aria-label="Chế độ">
-            <label class="chip"><input type="radio" name="ai-mode" checked><i class="i i-lightbulb"></i>Giải thích khái niệm</label>
-            <label class="chip"><input type="radio" name="ai-mode"><i class="i i-wand-sparkles"></i>Giải bài tập</label>
-            <label class="chip"><input type="radio" name="ai-mode"><i class="i i-file-text"></i>Tóm tắt tài liệu</label>
-            <label class="chip"><input type="radio" name="ai-mode"><i class="i i-list-checks"></i>Tạo đề trắc nghiệm</label>
+            <label class="chip"><input type="radio" name="ai-mode" value="explain" checked><i class="i i-lightbulb"></i>Giải thích khái niệm</label>
+            <label class="chip"><input type="radio" name="ai-mode" value="solve"><i class="i i-wand-sparkles"></i>Giải bài tập</label>
+            <label class="chip"><input type="radio" name="ai-mode" value="summarize"><i class="i i-file-text"></i>Tóm tắt tài liệu</label>
+            <label class="chip"><input type="radio" name="ai-mode" value="quiz"><i class="i i-list-checks"></i>Tạo đề trắc nghiệm</label>
           </div>
 
+          <!-- Hội thoại mẫu bên dưới chỉ là bản thiết kế: assets/js/tro-ly-ai.js thay bằng hội thoại thật với AI -->
           <div class="ai-thread">
             <div class="turn user">
               <span class="avatar avatar-sm av-3">MK</span>
@@ -249,5 +250,7 @@
       </div>
     </div>
   </main>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/tro-ly-ai.js"></script>
 </body>
 </html>

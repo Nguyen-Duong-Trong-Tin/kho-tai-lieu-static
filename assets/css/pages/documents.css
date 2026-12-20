@@ -26,6 +26,23 @@
   border-bottom: 0;
 }
 
+/* Cột lọc dài hơn màn hình: cuộn bên trong cột, nút "Áp dụng bộ lọc" luôn nằm ở đáy */
+@media (min-width: 1101px) {
+  .filters {
+    max-height: calc(100vh - var(--header-h) - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-bottom: 84px;
+  }
+
+  .filters .filter-group:last-child {
+    position: sticky;
+    bottom: 0;
+    background: var(--surface);
+    box-shadow: 0 -1px 0 var(--border);
+  }
+}
+
 .filter-group h3 {
   margin-bottom: 12px;
   color: var(--muted);
@@ -158,6 +175,82 @@
   width: 210px;
   height: auto;
   min-height: 150px;
+}
+
+/* Phần ẩn bằng thuộc tính hidden (thắng display của class) */
+.lib-layout [hidden] {
+  display: none !important;
+}
+
+/* Đang tải lại: làm mờ kết quả cũ */
+.doc-grid.is-loading {
+  opacity: .5;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+
+/* Đang tải / lỗi / không có kết quả */
+.lib-state {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 48px 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text-2);
+  text-align: center;
+}
+
+.lib-state > .i {
+  width: 40px;
+  height: 40px;
+  color: var(--primary-500);
+}
+
+.lib-state.is-error > .i {
+  color: var(--danger);
+}
+
+.lib-state b {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.lib-state p {
+  max-width: 420px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.lib-state .state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Bài "Chỉ mình tôi" (trang ?mine=1) */
+.doc-thumb .doc-private {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.active-filters button.chip {
+  cursor: pointer;
+}
+
+.pagination a[aria-disabled='true'] {
+  opacity: .45;
+  pointer-events: none;
+}
+
+.pagination a.ellipsis {
+  border-color: transparent;
+  background: none;
 }
 
 /* ===================== Chi tiết tài liệu ===================== */

@@ -119,8 +119,9 @@
       <div class="page-head">
         <div>
           <nav class="breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><i class="i i-chevron-right"></i><span>Tài liệu</span></nav>
-          <h1 class="page-title">Kho tài liệu</h1>
-          <p class="page-desc">Đề thi, chuyên đề và tóm tắt lý thuyết đã được quản trị viên kiểm duyệt. Chấm xanh cho biết tài liệu đang có người xem.</p>
+          <!-- ?mine=1: assets/js/tai-lieu.js đổi thành "Bài đăng của tôi" -->
+          <h1 class="page-title" id="page-title">Kho tài liệu</h1>
+          <p class="page-desc" id="page-desc">Đề thi, chuyên đề và tóm tắt lý thuyết do giáo viên đăng. Lọc theo môn, lớp, loại tài liệu hoặc tìm theo tên.</p>
         </div>
         <div class="page-actions">
           <a class="btn" href="dang-tai.html"><i class="i i-cloud-upload"></i>Đăng tài liệu (giáo viên)</a>
@@ -129,211 +130,116 @@
 
       <div class="lib-layout">
         <!-- ========== Bộ lọc ========== -->
+        <!-- value của từng ô = giá trị gửi lên GET /posts (docs/public-api.md của social-media).
+             Ô tìm kiếm và Sắp xếp áp dụng ngay; các ô còn lại áp dụng khi bấm "Áp dụng bộ lọc" -->
         <aside class="card filters" aria-label="Bộ lọc">
           <div class="filter-group">
             <div class="input-icon">
               <i class="i i-search"></i>
-              <input class="input" type="search" placeholder="Tìm trong kho..." aria-label="Tìm tài liệu">
+              <input class="input" type="search" id="filter-q" maxlength="100" placeholder="Tìm trong kho..." aria-label="Tìm tài liệu">
             </div>
           </div>
           <div class="filter-group">
             <h3>Môn học</h3>
             <div class="filter-list">
-              <label class="check"><input type="checkbox"> Toán <span class="count-pill">2.140</span></label>
-              <label class="check"><input type="checkbox"> Vật lí <span class="count-pill">1.560</span></label>
-              <label class="check"><input type="checkbox"> Hóa học <span class="count-pill">1.430</span></label>
-              <label class="check"><input type="checkbox"> Sinh học <span class="count-pill">980</span></label>
-              <label class="check"><input type="checkbox"> Ngữ văn <span class="count-pill">1.720</span></label>
-              <label class="check"><input type="checkbox"> Tiếng Anh <span class="count-pill">1.890</span></label>
-              <label class="check"><input type="checkbox"> Lịch sử <span class="count-pill">860</span></label>
-              <label class="check"><input type="checkbox"> Địa lí <span class="count-pill">790</span></label>
+              <label class="check"><input type="checkbox" name="subject" value="toan"> Toán</label>
+              <label class="check"><input type="checkbox" name="subject" value="ly"> Vật lí</label>
+              <label class="check"><input type="checkbox" name="subject" value="hoa"> Hóa học</label>
+              <label class="check"><input type="checkbox" name="subject" value="sinh"> Sinh học</label>
+              <label class="check"><input type="checkbox" name="subject" value="van"> Ngữ văn</label>
+              <label class="check"><input type="checkbox" name="subject" value="anh"> Tiếng Anh</label>
+              <label class="check"><input type="checkbox" name="subject" value="su"> Lịch sử</label>
+              <label class="check"><input type="checkbox" name="subject" value="dia"> Địa lí</label>
+              <label class="check"><input type="checkbox" name="subject" value="gdcd"> GDCD</label>
+              <label class="check"><input type="checkbox" name="subject" value="tin"> Tin học</label>
+              <label class="check"><input type="checkbox" name="subject" value="khac"> Khác</label>
             </div>
           </div>
           <div class="filter-group">
             <h3>Lớp</h3>
             <div class="chip-row">
-              <label class="chip"><input type="checkbox">Lớp 10</label>
-              <label class="chip"><input type="checkbox">Lớp 11</label>
-              <label class="chip"><input type="checkbox" checked>Lớp 12</label>
+              <label class="chip"><input type="checkbox" name="grade" value="10">Lớp 10</label>
+              <label class="chip"><input type="checkbox" name="grade" value="11">Lớp 11</label>
+              <label class="chip"><input type="checkbox" name="grade" value="12">Lớp 12</label>
             </div>
           </div>
           <div class="filter-group">
             <h3>Loại tài liệu</h3>
             <div class="filter-list">
-              <label class="check"><input type="checkbox" checked> Đề thi thử</label>
-              <label class="check"><input type="checkbox" checked> Chuyên đề</label>
-              <label class="check"><input type="checkbox" checked> Tóm tắt lý thuyết</label>
-              <label class="check"><input type="checkbox"> Sơ đồ tư duy</label>
+              <label class="check"><input type="checkbox" name="docType" value="de-thi"> Đề thi thử</label>
+              <label class="check"><input type="checkbox" name="docType" value="chuyen-de"> Chuyên đề</label>
+              <label class="check"><input type="checkbox" name="docType" value="ly-thuyet"> Tóm tắt lý thuyết</label>
+              <label class="check"><input type="checkbox" name="docType" value="so-do-tu-duy"> Sơ đồ tư duy</label>
+              <label class="check"><input type="checkbox" name="docType" value="khac"> Khác</label>
             </div>
           </div>
           <div class="filter-group">
             <h3>Định dạng</h3>
+            <!-- Một ô có thể ứng với nhiều đuôi tệp (cách nhau dấu phẩy) -->
             <div class="chip-row">
-              <label class="chip"><input type="checkbox" checked>PDF</label>
-              <label class="chip"><input type="checkbox" checked>DOCX</label>
-              <label class="chip"><input type="checkbox">PPTX</label>
+              <label class="chip"><input type="checkbox" name="ext" value="pdf">PDF</label>
+              <label class="chip"><input type="checkbox" name="ext" value="doc,docx">DOCX</label>
+              <label class="chip"><input type="checkbox" name="ext" value="ppt,pptx">PPTX</label>
+              <label class="chip"><input type="checkbox" name="ext" value="xls,xlsx">XLSX</label>
+              <label class="chip"><input type="checkbox" name="ext" value="jpg,jpeg,png,webp">Ảnh</label>
             </div>
           </div>
           <div class="filter-group">
             <div class="filter-list">
-              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span>Có đáp án / lời giải</label>
-              <label class="switch"><input type="checkbox"><span class="switch-track"></span>Đang có người xem</label>
+              <label class="switch"><input type="checkbox" name="hasAnswer" value="1"><span class="switch-track"></span>Có đáp án / lời giải</label>
+              <!-- Chưa có backend: ẩn, không xóa -->
+              <label class="switch" hidden><input type="checkbox"><span class="switch-track"></span>Đang có người xem</label>
             </div>
           </div>
           <div class="filter-group">
-            <button class="btn btn-primary btn-block" type="button"><i class="i i-funnel"></i>Áp dụng bộ lọc</button>
+            <button class="btn btn-primary btn-block" type="button" id="apply-filters"><i class="i i-funnel"></i>Áp dụng bộ lọc</button>
           </div>
         </aside>
 
         <!-- ========== Kết quả ========== -->
-        <section class="lib-results">
+        <section class="lib-results" id="lib-results">
           <div class="results-bar">
-            <p class="results-count">Tìm thấy <b>8.416</b> tài liệu lớp 12</p>
+            <p class="results-count" id="results-count" aria-live="polite">Đang tải...</p>
             <div class="results-tools">
               <div class="view-toggle" aria-label="Kiểu hiển thị">
                 <label data-tooltip="Dạng lưới"><input type="radio" name="view" id="view-grid" checked><i class="i i-layout-grid"></i></label>
                 <label data-tooltip="Dạng danh sách"><input type="radio" name="view" id="view-list"><i class="i i-list"></i></label>
               </div>
-              <select class="select" aria-label="Sắp xếp">
-                <option>Phổ biến nhất</option>
-                <option>Mới nhất</option>
-                <option>Tải nhiều nhất</option>
-                <option>Đánh giá cao</option>
+              <select class="select" id="sort" aria-label="Sắp xếp">
+                <option value="newest">Mới nhất</option>
+                <option value="views">Phổ biến nhất</option>
+                <option value="downloads">Tải nhiều nhất</option>
+                <!-- Chưa có backend: ẩn, không xóa -->
+                <option value="rating" hidden disabled>Đánh giá cao</option>
               </select>
             </div>
           </div>
 
-          <div class="active-filters">
-            <span class="chip active">Lớp 12 <i class="i i-x"></i></span>
-            <span class="chip active">Có đáp án <i class="i i-x"></i></span>
-            <span class="chip active">PDF, DOCX <i class="i i-x"></i></span>
-            <a class="chip" href="tai-lieu.html"><i class="i i-rotate-ccw"></i>Xóa tất cả</a>
-          </div>
+          <!-- Bộ lọc đang áp dụng: assets/js/tai-lieu.js tạo chip, bấm X để bỏ -->
+          <div class="active-filters" id="active-filters" hidden></div>
 
-          <div class="doc-grid">
-            <article class="doc-card">
-              <a class="doc-thumb sub-toan" href="chi-tiet-tai-lieu.html">
-                <span class="doc-type">PDF</span>
-                <span class="live-badge"><span class="live-dot"></span>12 đang xem</span>
-                <span class="paper-mini"><i class="i i-calculator"></i></span>
-              </a>
-              <div class="doc-body">
-                <div class="doc-meta-top"><span class="subject sub-toan">Toán</span>Lớp 12 · 8 trang</div>
-                <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Đề thi thử tốt nghiệp THPT 2027 môn Toán – Lần 1 (có đáp án)</a></h3>
-                <p class="doc-author"><span class="avatar avatar-xs av-1">NN</span>Thầy Nguyễn Hoàng Nam</p>
-                <div class="doc-stats"><span><i class="i i-eye"></i>12,4k</span><span><i class="i i-download"></i>3,1k</span><span><i class="i i-star"></i>4,9</span></div>
-              </div>
-            </article>
-            <article class="doc-card">
-              <a class="doc-thumb sub-ly" href="chi-tiet-tai-lieu.html">
-                <span class="doc-type">PDF</span>
-                <span class="live-badge"><span class="live-dot"></span>5 đang xem</span>
-                <span class="paper-mini"><i class="i i-atom"></i></span>
-              </a>
-              <div class="doc-body">
-                <div class="doc-meta-top"><span class="subject sub-ly">Vật lí</span>Lớp 12 · 6 trang</div>
-                <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Tổng hợp công thức Con lắc lò xo &amp; Dao động điều hòa</a></h3>
-                <p class="doc-author"><span class="avatar avatar-xs av-4">TH</span>Cô Trần Thu Hà</p>
-                <div class="doc-stats"><span><i class="i i-eye"></i>8,9k</span><span><i class="i i-download"></i>2,4k</span><span><i class="i i-star"></i>4,8</span></div>
-              </div>
-            </article>
-            <article class="doc-card">
-              <a class="doc-thumb sub-hoa" href="chi-tiet-tai-lieu.html">
-                <span class="doc-type">DOCX</span>
-                <span class="paper-mini"><i class="i i-flask-conical"></i></span>
-              </a>
-              <div class="doc-body">
-                <div class="doc-meta-top"><span class="subject sub-hoa">Hóa học</span>Lớp 12 · 14 trang</div>
-                <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Chuyên đề Este – Lipit: lý thuyết &amp; 60 bài tập có lời giải</a></h3>
-                <p class="doc-author"><span class="avatar avatar-xs av-3">LP</span>Cô Lê Mai Phương</p>
-                <div class="doc-stats"><span><i class="i i-eye"></i>6,2k</span><span><i class="i i-download"></i>1,9k</span><span><i class="i i-star"></i>4,7</span></div>
-              </div>
-            </article>
-            <article class="doc-card">
-              <a class="doc-thumb sub-van" href="chi-tiet-tai-lieu.html">
-                <span class="doc-type">PDF</span>
-                <span class="live-badge"><span class="live-dot"></span>3 đang xem</span>
-                <span class="paper-mini"><i class="i i-feather"></i></span>
-              </a>
-              <div class="doc-body">
-                <div class="doc-meta-top"><span class="subject sub-van">Ngữ văn</span>Lớp 12 · 22 trang</div>
-                <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Bộ 50 đề đọc hiểu &amp; nghị luận xã hội 200 chữ</a></h3>
-                <p class="doc-author"><span class="avatar avatar-xs av-7">ĐQ</span>Thầy Đỗ Minh Quân</p>
-                <div class="doc-stats"><span><i class="i i-eye"></i>5,7k</span><span><i class="i i-download"></i>2,2k</span><span><i class="i i-star"></i>4,9</span></div>
-              </div>
-            </article>
-            <article class="doc-card">
-              <a class="doc-thumb sub-anh" href="chi-tiet-tai-lieu.html">
-                <span class="doc-type">PDF</span>
-                <span class="paper-mini"><i class="i i-languages"></i></span>
-              </a>
-              <div class="doc-body">
-                <div class="doc-meta-top"><span class="subject sub-anh">Tiếng Anh</span>Lớp 12 · 30 trang</div>
-                <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">1000 từ vựng thường gặp trong đề thi THPTQG</a></h3>
-                <p class="doc-author"><span class="avatar avatar-xs av-5">PT</span>Cô Phạm Thanh Tâm</p>
-                <div class="doc-stats"><span><i class="i i-eye"></i>9,8k</span><span><i class="i i-download"></i>4,0k</span><span><i class="i i-star"></i>4,8</span></div>
-              </div>
-            </article>
-            <article class="doc-card">
-              <a class="doc-thumb sub-su" href="chi-tiet-tai-lieu.html">
-                <span class="doc-type">PPTX</span>
-                <span class="paper-mini"><i class="i i-landmark"></i></span>
-              </a>
-              <div class="doc-body">
-                <div class="doc-meta-top"><span class="subject sub-su">Lịch sử</span>Lớp 12 · 18 trang</div>
-                <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Sơ đồ tư duy Lịch sử Việt Nam giai đoạn 1945 – 1975</a></h3>
-                <p class="doc-author"><span class="avatar avatar-xs av-2">HS</span>Thầy Hoàng Văn Sơn</p>
-                <div class="doc-stats"><span><i class="i i-eye"></i>3,4k</span><span><i class="i i-download"></i>1,1k</span><span><i class="i i-star"></i>4,6</span></div>
-              </div>
-            </article>
-            <article class="doc-card">
-              <a class="doc-thumb sub-sinh" href="chi-tiet-tai-lieu.html">
-                <span class="doc-type">PDF</span>
-                <span class="live-badge"><span class="live-dot"></span>2 đang xem</span>
-                <span class="paper-mini"><i class="i i-leaf"></i></span>
-              </a>
-              <div class="doc-body">
-                <div class="doc-meta-top"><span class="subject sub-sinh">Sinh học</span>Lớp 12 · 12 trang</div>
-                <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Quy luật di truyền Menđen – lý thuyết &amp; bài tập</a></h3>
-                <p class="doc-author"><span class="avatar avatar-xs av-6">VL</span>Thầy Vũ Đức Long</p>
-                <div class="doc-stats"><span><i class="i i-eye"></i>4,1k</span><span><i class="i i-download"></i>1,5k</span><span><i class="i i-star"></i>4,7</span></div>
-              </div>
-            </article>
-            <article class="doc-card">
-              <a class="doc-thumb sub-dia" href="chi-tiet-tai-lieu.html">
-                <span class="doc-type">PDF</span>
-                <span class="paper-mini"><i class="i i-globe"></i></span>
-              </a>
-              <div class="doc-body">
-                <div class="doc-meta-top"><span class="subject sub-dia">Địa lí</span>Lớp 12 · 16 trang</div>
-                <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Kỹ năng đọc Atlat Địa lí &amp; nhận xét biểu đồ</a></h3>
-                <p class="doc-author"><span class="avatar avatar-xs av-8">NT</span>Cô Ngô Thu Trang</p>
-                <div class="doc-stats"><span><i class="i i-eye"></i>3,9k</span><span><i class="i i-download"></i>1,3k</span><span><i class="i i-star"></i>4,8</span></div>
-              </div>
-            </article>
-            <article class="doc-card">
-              <a class="doc-thumb sub-toan" href="chi-tiet-tai-lieu.html">
-                <span class="doc-type">DOCX</span>
-                <span class="paper-mini"><i class="i i-calculator"></i></span>
-              </a>
-              <div class="doc-body">
-                <div class="doc-meta-top"><span class="subject sub-toan">Toán</span>Lớp 12 · 10 trang</div>
-                <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Đề kiểm tra giữa kì I Toán 12 (4 đề kèm đáp án)</a></h3>
-                <p class="doc-author"><span class="avatar avatar-xs av-1">NN</span>Thầy Nguyễn Hoàng Nam</p>
-                <div class="doc-stats"><span><i class="i i-eye"></i>2,8k</span><span><i class="i i-download"></i>900</span><span><i class="i i-star"></i>4,5</span></div>
-              </div>
-            </article>
-          </div>
+          <!-- Đang tải / lỗi / không có kết quả -->
+          <div class="lib-state" id="lib-state" role="status" hidden></div>
 
-          <nav class="pagination" aria-label="Phân trang">
-            <a href="#" aria-label="Trang trước"><i class="i i-chevron-left"></i></a>
-            <a href="#" aria-current="page">1</a>
-            <a href="#">2</a>
-            <a href="#">3</a>
-            <a href="#">…</a>
-            <a href="#">936</a>
-            <a href="#" aria-label="Trang sau"><i class="i i-chevron-right"></i></a>
-          </nav>
+          <div class="doc-grid" id="doc-grid"></div>
+
+          <!-- Thẻ mẫu: assets/js/tai-lieu.js nhân bản cho từng tài liệu -->
+          <template id="doc-card-template">
+            <article class="doc-card">
+              <a class="doc-thumb" href="chi-tiet-tai-lieu.html">
+                <span class="doc-type"></span>
+                <span class="paper-mini"><i class="i i-file-text"></i></span>
+              </a>
+              <div class="doc-body">
+                <div class="doc-meta-top"><span class="subject"></span><span class="doc-meta-text"></span></div>
+                <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html"></a></h3>
+                <p class="doc-author"><span class="avatar avatar-xs av-1"></span><span class="doc-author-name"></span></p>
+                <div class="doc-stats"><span data-tooltip="Lượt xem"><i class="i i-eye"></i><span class="doc-views"></span></span><span data-tooltip="Lượt tải"><i class="i i-download"></i><span class="doc-downloads"></span></span></div>
+              </div>
+            </article>
+          </template>
+
+          <nav class="pagination" id="pagination" aria-label="Phân trang" hidden></nav>
         </section>
       </div>
     </div>
@@ -419,5 +325,7 @@
   </div>
   <!-- Hiện tài khoản Google đã đăng nhập trên thanh đầu trang -->
   <script src="assets/js/api.js"></script>
+  <!-- Danh sách tài liệu: bộ lọc, tìm kiếm, sắp xếp, phân trang (GET /posts) -->
+  <script src="assets/js/tai-lieu.js"></script>
 </body>
 </html>

@@ -1,7 +1,9 @@
 /*
  * Trang đăng tài liệu & video (dang-tai.html).
- * Phần tải tệp: chọn loại, kéo thả, tải thẳng lên kho có %, hủy tệp, dung lượng đã dùng.
- * Trạng thái giữ trong object state (bước FE-3 dùng khi bấm Đăng).
+ * - Tải tệp: chọn loại, kéo thả, tải thẳng lên kho có %, hủy tệp, dung lượng đã dùng.
+ *   Trạng thái tệp giữ trong object state.
+ * - Đăng: thông tin bài (tiêu đề, môn, lớp, thẻ...), quyền xem, nút Đăng / Lưu nháp,
+ *   các bước trên stepper, card "Bài đăng của tôi".
  * Cần assets/js/api.js nạp trước.
  */
 (function () {
@@ -10,6 +12,9 @@
   if (!KTL.requireLogin()) return;
 
   var MAX_ATTACHMENTS = 3;
+  var MAX_TAGS = 10;
+  var MAX_TAG_LENGTH = 30;
+  var MAX_TITLE_LENGTH = 200;
 
   // Tên dễ đọc cho nhóm định dạng (chữ gợi ý trên thẻ chọn loại)
   var FORMAT_GROUPS = {
@@ -31,6 +36,30 @@
     attachments: [],
     durationSec: null,
     config: null,
+  };
+
+  // Các ô thông tin, quyền xem, nút đăng
+  var fields = {
+    title: document.getElementById("up-title"),
+    description: document.getElementById("up-desc"),
+    subject: document.getElementById("up-subject"),
+    grade: document.getElementById("up-grade"),
+    docType: document.getElementById("up-doctype"),
+    hasAnswer: document.getElementById("up-has-answer"),
+    tagBox: document.getElementById("tag-box"),
+    tagInput: document.getElementById("up-tag"),
+    tagError: document.getElementById("tag-error"),
+    attachPick: document.getElementById("attach-pick"),
+    attachSelect: document.getElementById("up-attach"),
+    accessPublic: document.getElementById("access-public"),
+    accessPrivate: document.getElementById("access-private"),
+    allowDownload: document.getElementById("allow-download"),
+    publish: document.getElementById("publish"),
+    draft: document.getElementById("save-draft"),
+    status: document.getElementById("publish-status"),
+    stepper: document.getElementById("stepper"),
+    myPosts: document.getElementById("my-posts"),
+    modal: document.getElementById("sent-modal"),
   };
 
   var zones = {
@@ -142,6 +171,18 @@
     document.getElementById("attach-limit").textContent = "(không bắt buộc, tối đa " + MAX_ATTACHMENTS + " tệp)";
     zones.attach.input.accept = acceptOf(f.attachment);
     updateMainAccept();
+
+    fillOptions(fields.subject, config.subjects);
+    fillOptions(fields.grade, config.grades);
+    fillOptions(fields.docType, config.docTypes);
+  }
+
+  // Thêm <option> sau dòng đầu ("Chọn môn" / "Không chọn")
+  function fillOptions(select, options) {
+    while (select.options.length > 1) select.remove(1);
+    (options || []).forEach(function (option) {
+      select.add(new Option(option.label, String(option.value)));
+    });
   }
 
   function updateMainAccept() {
@@ -278,10 +319,11 @@
     fireChange();
   }
 
-  function addItem(file, purpose, zone) {
+  // Tạo dòng cho tệp. Người gọi ghi tệp vào state trước rồi mới startUpload,
+  // để mọi lần cập nhật (nút Đăng, tiêu đề...) đều thấy tệp này
+  function newItem(file, purpose, zone) {
     var item = { file: file, purpose: purpose, zone: zone, status: "preparing", row: el("div", "upload-item") };
     zone.list.appendChild(item.row);
-    startUpload(item);
     return item;
   }
 
@@ -295,8 +337,8 @@
     }
     if (item.status === "done" && item.key) {
       return KTL.cancelUpload(item.key).then(refreshUsage, function (error) {
-        // Tệp đã dùng cho bài (409) thì thôi; lỗi khác thì báo cho người dùng biết
-        if (error.status !== 409) showError(item.zone, "Không xóa được tệp \"" + item.file.name + "\" trên máy chủ: " + errorMessage(error));
+        // Tệp đã dùng cho bài (409) hoặc server đã xóa (404) thì thôi; lỗi khác thì báo cho người dùng biết
+        if (error.status !== 409 && error.status !== 404) showError(item.zone, "Không xóa được tệp \"" + item.file.name + "\" trên máy chủ: " + errorMessage(error));
       });
     }
     return Promise.resolve();
@@ -379,9 +421,9 @@
     if (state.main) discard(state.main);
 
     state.durationSec = null;
-    state.main = addItem(file, purpose, zone);
+    var item = state.main = newItem(file, purpose, zone);
+    startUpload(item);
     if (purpose === "video") {
-      var item = state.main;
       readDuration(file).then(function (seconds) {
         if (state.main === item) state.durationSec = seconds;
       });
@@ -400,7 +442,9 @@
       if (problem) return showError(zone, problem);
     }
     for (var j = 0; j < files.length; j++) {
-      state.attachments.push(addItem(files[j], "attachment", zone));
+      var item = newItem(files[j], "attachment", zone);
+      state.attachments.push(item);
+      startUpload(item);
     }
   }
 
@@ -448,28 +492,367 @@
     fireChange();
   }
 
-  /* ---------- Thông báo thay đổi cho phần còn lại của trang (FE-3) ---------- */
+  /* ---------- Trạng thái tệp ---------- */
+
+  function allItems() {
+    return (state.main ? [state.main] : []).concat(state.attachments);
+  }
 
   function isBusy() {
-    return [state.main].concat(state.attachments).some(function (item) {
-      return item && (item.status === "preparing" || item.status === "uploading");
+    return allItems().some(function (item) {
+      return item.status === "preparing" || item.status === "uploading";
     });
   }
 
+  // Tệp đổi trạng thái (chọn, tải xong, lỗi, xóa): cập nhật tiêu đề, ô tài liệu kèm, stepper, nút đăng
   function fireChange() {
+    postError = "";
+    syncTitle();
+    renderAttachPick();
+    refreshForm();
     form.dispatchEvent(new CustomEvent("upload-change", { detail: state }));
   }
 
   // Còn tệp đang tải hoặc đã tải mà chưa đăng: rời trang thì hỏi lại
   window.addEventListener("beforeunload", function (event) {
-    if (isBusy() || state.main || state.attachments.length) {
+    if (allItems().length) {
       event.preventDefault();
       event.returnValue = "";
     }
   });
 
-  // Chưa làm phần Đăng (FE-3): chặn Enter gửi form làm tải lại trang
-  form.addEventListener("submit", function (event) { event.preventDefault(); });
+  /* ---------- Tiêu đề ---------- */
+
+  // true = tiêu đề đang là tên tệp tự điền (người dùng chưa gõ gì), đổi tệp thì đổi theo
+  var titleIsAuto = true;
+
+  // "de_thi_thu (ban 2).pdf" → "de thi thu (ban 2)"
+  function titleFromFileName(name) {
+    var dot = name.lastIndexOf(".");
+    var base = dot > 0 ? name.slice(0, dot) : name;
+    return base.replace(/_/g, " ").replace(/\s+/g, " ").trim().slice(0, MAX_TITLE_LENGTH);
+  }
+
+  function syncTitle() {
+    if (!titleIsAuto) return;
+    fields.title.value = state.main ? titleFromFileName(state.main.file.name) : "";
+  }
+
+  /* ---------- Thẻ ---------- */
+
+  var tags = [];
+
+  function showTagError(message) {
+    fields.tagError.textContent = message || "";
+    fields.tagError.hidden = !message;
+  }
+
+  // Giống server: bỏ khoảng trắng thừa, viết thường, không trùng
+  function addTags(text) {
+    var problem = "";
+    String(text || "").split(",").forEach(function (part) {
+      var tag = part.trim().toLowerCase().replace(/\s+/g, " ");
+      if (!tag || tags.indexOf(tag) >= 0) return;
+      if (tag.length > MAX_TAG_LENGTH) { problem = "Mỗi thẻ tối đa " + MAX_TAG_LENGTH + " ký tự."; return; }
+      if (tags.length >= MAX_TAGS) { problem = "Tối đa " + MAX_TAGS + " thẻ."; return; }
+      tags.push(tag);
+    });
+    showTagError(problem);
+    renderTags();
+  }
+
+  function removeTag(tag) {
+    tags = tags.filter(function (other) { return other !== tag; });
+    showTagError("");
+    renderTags();
+    fields.tagInput.focus();
+  }
+
+  function renderTags() {
+    Array.prototype.slice.call(fields.tagBox.querySelectorAll(".tag")).forEach(function (chip) { chip.remove(); });
+    tags.forEach(function (tag) {
+      var chip = el("span", "tag", tag);
+      var remove = el("button");
+      remove.type = "button";
+      remove.setAttribute("aria-label", "Xóa thẻ " + tag);
+      remove.appendChild(icon("x"));
+      remove.addEventListener("click", function () { removeTag(tag); });
+      chip.appendChild(remove);
+      fields.tagBox.insertBefore(chip, fields.tagInput);
+    });
+    fields.tagInput.placeholder = tags.length >= MAX_TAGS ? "Đã đủ " + MAX_TAGS + " thẻ" : tags.length ? "Thêm thẻ..." : "VD: thptqg";
+  }
+
+  // Thẻ đang gõ dở (chưa bấm Enter) cũng được tính
+  function commitTagInput() {
+    if (fields.tagInput.value.trim()) addTags(fields.tagInput.value);
+    fields.tagInput.value = "";
+  }
+
+  fields.tagInput.addEventListener("keydown", function (event) {
+    if (event.isComposing) return; // đang gõ dấu bằng bộ gõ
+    if (event.key === "Enter" || event.key === ",") {
+      event.preventDefault();
+      commitTagInput();
+    } else if (event.key === "Backspace" && !fields.tagInput.value && tags.length) {
+      removeTag(tags[tags.length - 1]);
+    }
+  });
+  // Dán "a, b, c" thì tách thành nhiều thẻ, phần sau dấu phẩy cuối giữ lại để gõ tiếp
+  fields.tagInput.addEventListener("input", function () {
+    var value = fields.tagInput.value;
+    var last = value.lastIndexOf(",");
+    if (last < 0) return;
+    addTags(value.slice(0, last));
+    fields.tagInput.value = value.slice(last + 1).trimStart();
+  });
+  fields.tagInput.addEventListener("blur", commitTagInput);
+  fields.tagBox.addEventListener("click", function (event) {
+    if (event.target === fields.tagBox) fields.tagInput.focus();
+  });
+
+  /* ---------- Tài liệu hiển thị kèm video ---------- */
+
+  // Liệt kê tài liệu kèm đã tải xong; giữ lựa chọn cũ nếu tệp đó vẫn còn
+  function renderAttachPick() {
+    var select = fields.attachSelect;
+    var selected = select.value;
+    var ready = state.attachments.filter(function (item) { return item.status === "done"; });
+    select.replaceChildren();
+    ready.forEach(function (item) {
+      select.add(new Option(item.file.name + " (vừa tải lên)", item.key));
+    });
+    if (ready.some(function (item) { return item.key === selected; })) select.value = selected;
+    fields.attachPick.hidden = state.kind !== "video" || !ready.length;
+  }
+
+  /* ---------- Stepper, nút đăng ---------- */
+
+  var posting = false;
+  var postError = "";
+  var configFailed = false;
+
+  function missingInfo() {
+    var missing = [];
+    if (!fields.title.value.trim()) missing.push("tiêu đề");
+    if (!fields.subject.value) missing.push("môn");
+    return missing;
+  }
+
+  // Lý do chưa đăng được; "" = đăng được
+  function blocker() {
+    if (!state.config) return configFailed ? "Chưa tải được cấu hình, hãy tải lại trang." : "Đang tải...";
+    if (!state.main) return "Chọn " + (state.kind === "video" ? "video" : "tài liệu") + " để đăng.";
+    if (isBusy()) return "Đợi tệp tải lên xong...";
+    if (allItems().some(function (item) { return item.status === "error"; })) {
+      return "Có tệp tải lên bị lỗi: bấm Thử lại hoặc xóa tệp đó.";
+    }
+    var missing = missingInfo();
+    if (missing.length) return "Còn thiếu: " + missing.join(", ") + ".";
+    return "";
+  }
+
+  function filesReady() {
+    return allItems().length > 0 && allItems().every(function (item) { return item.status === "done"; });
+  }
+
+  // 1 Chọn loại → 2 Tải tệp lên → 3 Thông tin → 4 Đăng. Bước xong có dấu tích, bước đầu tiên chưa xong là bước hiện tại.
+  function updateStepper() {
+    var done = [Boolean(state.main), filesReady()];
+    done.push(done[1] && !missingInfo().length, false);
+    var current = done.indexOf(false);
+    Array.prototype.forEach.call(fields.stepper.children, function (step, index) {
+      step.classList.toggle("done", done[index]);
+      step.classList.toggle("current", index === current);
+      var badge = step.querySelector("span");
+      if (done[index]) badge.replaceChildren(icon("check"));
+      else badge.textContent = String(index + 1);
+    });
+  }
+
+  function refreshForm() {
+    var reason = posting ? "Đang đăng..." : blocker();
+    fields.publish.disabled = fields.draft.disabled = Boolean(reason);
+    var message = posting ? reason : postError || reason;
+    fields.status.textContent = message;
+    fields.status.classList.toggle("is-error", !posting && Boolean(postError));
+    updateStepper();
+  }
+
+  // Sửa bất kỳ ô nào: bỏ lỗi đăng cũ, tính lại nút / stepper
+  function onFieldChange(event) {
+    if (event.target === fields.title) titleIsAuto = !fields.title.value.trim();
+    postError = "";
+    refreshForm();
+  }
+
+  /* ---------- Đăng bài ---------- */
+
+  function visibility() {
+    return fields.accessPrivate.checked ? "private" : "public";
+  }
+
+  // Body cho POST /posts (docs/public-api.md của social-media)
+  function buildBody(visibilityValue) {
+    var body = {
+      kind: state.kind,
+      title: fields.title.value.trim(),
+      description: fields.description.value.trim(),
+      subject: fields.subject.value,
+      grade: fields.grade.value ? Number(fields.grade.value) : null,
+      tags: tags.slice(),
+      visibility: visibilityValue,
+      allowDownload: fields.allowDownload.checked,
+      file: { key: state.main.key, name: state.main.file.name },
+    };
+    if (state.kind === "document") {
+      body.docType = fields.docType.value || null;
+      body.hasAnswer = fields.hasAnswer.checked;
+    } else {
+      // Tài liệu chọn ở ô "Tài liệu hiển thị kèm video" đứng đầu
+      var first = fields.attachSelect.value;
+      body.attachments = state.attachments
+        .slice()
+        .sort(function (a, b) { return (b.key === first) - (a.key === first); })
+        .map(function (item) { return { key: item.key, name: item.file.name }; });
+      body.durationSec = state.durationSec;
+    }
+    return body;
+  }
+
+  // Lỗi khi đăng → câu tiếng Việt, 400 thì nêu trường sai
+  function postErrorMessage(error) {
+    var message = (error && error.message) || "";
+    if (error.status === 401) return "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại rồi tải tệp lên lần nữa.";
+    if (error.status === 400) {
+      if (/^title/.test(message)) return "Tiêu đề phải từ 1 đến " + MAX_TITLE_LENGTH + " ký tự.";
+      if (/^description/.test(message)) return "Mô tả tối đa 5000 ký tự.";
+      if (/^subject/.test(message)) return "Hãy chọn môn.";
+      if (/^grade/.test(message)) return "Lớp không hợp lệ, hãy chọn lại.";
+      if (/^docType/.test(message)) return "Loại tài liệu không hợp lệ, hãy chọn lại.";
+      if (/^tags must have/.test(message)) return "Tối đa " + MAX_TAGS + " thẻ.";
+      if (/^each tag/.test(message)) return "Mỗi thẻ tối đa " + MAX_TAG_LENGTH + " ký tự.";
+      if (/upload again|only be used once/i.test(message)) {
+        return "Có tệp không còn dùng được (hết hạn hoặc đã đăng ở bài khác). Hãy xóa tệp đó rồi tải lên lại.";
+      }
+      return "Thông tin chưa đúng: " + message;
+    }
+    return errorMessage(error);
+  }
+
+  function submit(visibilityValue, isDraft) {
+    commitTagInput();
+    if (posting || blocker()) return refreshForm();
+    if (!KTL.requireLogin()) return; // hết phiên: sang trang đăng nhập
+
+    posting = true;
+    postError = "";
+    refreshForm();
+    KTL.request("/posts", { method: "POST", body: buildBody(visibilityValue) })
+      .then(function (post) {
+        posting = false;
+        onPosted(post, isDraft);
+      }, function (error) {
+        posting = false;
+        postError = postErrorMessage(error);
+        refreshForm();
+      });
+  }
+
+  // Tệp đã thuộc bài đăng: bỏ khỏi trang, không xóa trên kho
+  function forgetFiles() {
+    allItems().forEach(function (item) {
+      item.removed = true;
+      item.row.remove();
+    });
+    state.main = null;
+    state.attachments = [];
+    state.durationSec = null;
+  }
+
+  function resetForm() {
+    forgetFiles();
+    titleIsAuto = true;
+    fields.title.value = "";
+    fields.description.value = "";
+    fields.subject.value = "";
+    fields.grade.value = "";
+    fields.docType.value = "";
+    fields.hasAnswer.checked = false;
+    tags = [];
+    fields.tagInput.value = "";
+    showTagError("");
+    renderTags();
+    fields.accessPublic.checked = true;
+    fields.allowDownload.checked = true;
+    showError(zones.main, "");
+    showError(zones.attach, "");
+    fireChange();
+  }
+
+  function detailUrl(post) {
+    return (post.kind === "video" ? "xem-bai-giang.html" : "chi-tiet-tai-lieu.html") + "?id=" + encodeURIComponent(post.id);
+  }
+
+  function onPosted(post, isDraft) {
+    var isPrivate = post.visibility === "private";
+    document.getElementById("sent-title").textContent = isDraft ? "Đã lưu nháp!" : "Đã đăng!";
+    document.getElementById("sent-text").textContent = isPrivate
+      ? "\"" + post.title + "\" được lưu ở chế độ Chỉ mình tôi, người khác không thấy."
+      : "\"" + post.title + "\" đã hiện trong kho " + (post.kind === "video" ? "bài giảng" : "tài liệu") + ", học sinh xem được ngay.";
+    document.getElementById("sent-view").href = detailUrl(post);
+    resetForm();
+    fields.modal.showPopover();
+    loadMyPosts();
+  }
+
+  /* ---------- Bài đăng của tôi ---------- */
+
+  function postRow(post) {
+    var row = el("div", "post-row");
+    var badge = el("span", post.visibility === "private" ? "badge" : "badge badge-success");
+    badge.appendChild(icon(post.visibility === "private" ? "lock" : "globe"));
+    badge.appendChild(document.createTextNode(post.visibility === "private" ? "Chỉ mình tôi" : "Công khai"));
+    row.appendChild(badge);
+
+    var title = el("b");
+    var link = el("a", "", post.title);
+    link.href = detailUrl(post);
+    title.appendChild(link);
+    row.appendChild(title);
+
+    var views = (post.stats && post.stats.views) || 0;
+    row.appendChild(el("small", "text-muted", [
+      post.kind === "video" ? "Video" : "Tài liệu",
+      KTL.formatNumber(views) + " lượt xem",
+      KTL.timeAgo(post.createdAt),
+    ].filter(Boolean).join(" · ")));
+    return row;
+  }
+
+  function messageRow(text) {
+    var row = el("div", "post-row");
+    row.appendChild(el("small", "text-muted", text));
+    return row;
+  }
+
+  function loadMyPosts() {
+    KTL.request("/posts", { query: { mine: 1, limit: 5 } })
+      .then(function (data) {
+        var items = (data && data.items) || [];
+        fields.myPosts.replaceChildren();
+        if (!items.length) return fields.myPosts.appendChild(messageRow("Bạn chưa có bài đăng nào."));
+        items.forEach(function (post) { fields.myPosts.appendChild(postRow(post)); });
+      })
+      .catch(function (error) {
+        var row = messageRow("Không tải được bài đăng: " + errorMessage(error) + " ");
+        var retry = el("button", "link-more", "Thử lại");
+        retry.type = "button";
+        retry.addEventListener("click", loadMyPosts);
+        row.appendChild(retry);
+        fields.myPosts.replaceChildren(row);
+      });
+  }
 
   /* ---------- Khởi động ---------- */
 
@@ -479,6 +862,21 @@
   typeVideo.addEventListener("change", onTypeChange);
   setZonesEnabled(false);
 
+  form.addEventListener("input", onFieldChange);
+  form.addEventListener("change", onFieldChange);
+  fields.publish.addEventListener("click", function () { submit(visibility(), false); });
+  fields.draft.addEventListener("click", function () { submit("private", true); });
+  // Enter trong ô nhập không gửi form (tải lại trang)
+  form.addEventListener("submit", function (event) { event.preventDefault(); });
+  // Đóng hộp "Đã đăng!" (nút "Đăng bài khác") → lên đầu trang để đăng tiếp
+  fields.modal.addEventListener("toggle", function (event) {
+    if (event.newState === "closed") window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  renderTags();
+  refreshForm();
+  loadMyPosts();
+
   KTL.getUploadConfig()
     .then(function (config) {
       if (!config.storageConfigured) throw Object.assign(new Error("storage"), { status: 503 });
@@ -486,12 +884,15 @@
       applyConfig(config);
       setZonesEnabled(true);
       refreshUsage();
+      refreshForm();
     })
     .catch(function (error) {
+      configFailed = true;
       showError(zones.main, "Chưa tải được cấu hình đăng tệp: " + errorMessage(error) + " Hãy tải lại trang.");
+      refreshForm();
     });
 
-  // Cho FE-3 và để kiểm tra trên Console
+  // Để kiểm tra trên Console
   KTL.uploadState = state;
   KTL.uploadIsBusy = isBusy;
 })();

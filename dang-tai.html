@@ -120,15 +120,16 @@
         <div>
           <nav class="breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><i class="i i-chevron-right"></i><span>Khu vực giáo viên</span></nav>
           <h1 class="page-title">Đăng tài liệu &amp; bài giảng</h1>
-          <p class="page-desc">Bài đăng sẽ được quản trị viên duyệt trước khi học sinh nhìn thấy. Bạn có thể chọn ai được xem và ai được cùng chỉnh sửa.</p>
+          <p class="page-desc">Tải tệp lên, điền thông tin rồi bấm Đăng: bài hiện ngay trong kho. Chọn "Chỉ mình tôi" hoặc bấm "Lưu nháp" nếu chưa muốn ai xem.</p>
         </div>
       </div>
 
-      <ol class="stepper">
-        <li class="step-item done"><span><i class="i i-check"></i></span>Chọn loại</li>
-        <li class="step-item done"><span><i class="i i-check"></i></span>Tải tệp lên</li>
-        <li class="step-item current"><span>3</span>Thông tin &amp; phân quyền</li>
-        <li class="step-item"><span>4</span>Gửi duyệt</li>
+      <!-- Bước hiện tại: assets/js/dang-tai.js đổi class done / current theo tiến trình -->
+      <ol class="stepper" id="stepper">
+        <li class="step-item current"><span>1</span>Chọn loại</li>
+        <li class="step-item"><span>2</span>Tải tệp lên</li>
+        <li class="step-item"><span>3</span>Thông tin</li>
+        <li class="step-item"><span>4</span>Đăng</li>
       </ol>
 
       <div class="upload-layout">
@@ -182,40 +183,47 @@
 
           <section class="form-section">
             <h2><span class="num">3</span>Thông tin</h2>
+            <!-- Danh sách môn, lớp, loại tài liệu: assets/js/dang-tai.js điền theo GET /uploads/config -->
             <div class="field">
               <label class="label" for="up-title">Tiêu đề</label>
-              <input class="input" id="up-title" value="Sóng cơ – Giao thoa sóng (Bài 8)">
+              <input class="input" id="up-title" maxlength="200" placeholder="VD: Sóng cơ – Giao thoa sóng (Bài 8)" autocomplete="off">
             </div>
             <div class="field">
-              <label class="label" for="up-desc">Mô tả</label>
-              <textarea class="textarea" id="up-desc">Bài giảng về giao thoa sóng cơ: điều kiện giao thoa, vị trí cực đại – cực tiểu và 5 dạng bài tập thường gặp trong đề thi THPTQG.</textarea>
+              <label class="label" for="up-desc">Mô tả <small class="hint">(không bắt buộc)</small></label>
+              <textarea class="textarea" id="up-desc" maxlength="5000" placeholder="Nội dung chính, phạm vi kiến thức, dạng bài tập..."></textarea>
             </div>
             <div class="form-row">
               <div class="field">
                 <label class="label" for="up-subject">Môn</label>
-                <select class="select" id="up-subject"><option>Vật lí</option><option>Toán</option><option>Hóa học</option></select>
+                <select class="select" id="up-subject"><option value="">Chọn môn</option></select>
               </div>
               <div class="field">
                 <label class="label" for="up-grade">Lớp</label>
-                <select class="select" id="up-grade"><option>Lớp 12</option><option>Lớp 11</option><option>Lớp 10</option></select>
+                <select class="select" id="up-grade"><option value="">Không chọn</option></select>
+              </div>
+            </div>
+            <!-- Chỉ hiện khi đăng tài liệu -->
+            <div class="form-row for-doc">
+              <div class="field">
+                <label class="label" for="up-doctype">Loại tài liệu</label>
+                <select class="select" id="up-doctype"><option value="">Không chọn</option></select>
+              </div>
+              <div class="field">
+                <span class="label">Đáp án</span>
+                <label class="check check-box"><input type="checkbox" id="up-has-answer">Có đáp án / lời giải</label>
               </div>
             </div>
             <div class="field">
-              <span class="label">Thẻ</span>
-              <div class="tag-input">
-                <span class="tag">sóng cơ <i class="i i-x"></i></span>
-                <span class="tag">giao thoa <i class="i i-x"></i></span>
-                <span class="tag">THPTQG <i class="i i-x"></i></span>
-                <input placeholder="Thêm thẻ..." aria-label="Thêm thẻ">
+              <label class="label" for="up-tag">Thẻ <small class="hint" id="tag-limit">(Enter hoặc dấu phẩy để thêm, tối đa 10 thẻ)</small></label>
+              <div class="tag-input" id="tag-box">
+                <input id="up-tag" maxlength="30" placeholder="VD: thptqg" autocomplete="off">
               </div>
+              <p class="upload-error" id="tag-error" role="alert" hidden></p>
             </div>
-            <!-- Chỉ hiện khi đăng video: tài liệu sẽ mở trong cửa sổ nhỏ trên video -->
-            <div class="field for-video">
+            <!-- Chỉ hiện khi đăng video và đã có tài liệu kèm: tài liệu sẽ mở trong cửa sổ nhỏ trên video -->
+            <div class="field for-video" id="attach-pick" hidden>
               <label class="label" for="up-attach">Tài liệu hiển thị kèm video</label>
-              <select class="select" id="up-attach">
-                <option>cong-thuc-song-co.pdf (vừa tải lên)</option>
-                <option>Tổng hợp công thức Con lắc lò xo</option>
-              </select>
+              <select class="select" id="up-attach"></select>
               <span class="hint">Học sinh bấm nút "Tài liệu" trên video để mở tài liệu này trong một cửa sổ nhỏ.</span>
             </div>
           </section>
@@ -226,30 +234,32 @@
               <span class="label">Ai được xem?</span>
               <div class="access-options">
                 <label class="radio-card">
-                  <input type="radio" name="access" checked>
+                  <input type="radio" name="access" id="access-public" value="public" checked>
                   <span class="rc-icon"><i class="i i-globe"></i></span>
-                  <span><b>Tất cả học sinh</b><small>Hiển thị trong kho sau khi được duyệt</small></span>
+                  <span><b>Tất cả học sinh</b><small>Hiện trong kho ngay sau khi đăng</small></span>
                 </label>
-                <label class="radio-card">
-                  <input type="radio" name="access" id="access-class">
+                <!-- Chưa có backend: ẩn, không xóa -->
+                <label class="radio-card" hidden>
+                  <input type="radio" name="access" id="access-class" value="class">
                   <span class="rc-icon"><i class="i i-users"></i></span>
                   <span><b>Chỉ các lớp được chọn</b><small>Phù hợp tài liệu ôn tập nội bộ</small></span>
                 </label>
-                <div class="class-picker">
+                <div class="class-picker" hidden>
                   <label class="chip"><input type="checkbox" checked>12A1</label>
                   <label class="chip"><input type="checkbox" checked>12A3</label>
                   <label class="chip"><input type="checkbox">12A5</label>
                   <label class="chip"><input type="checkbox">11A2</label>
                 </div>
                 <label class="radio-card">
-                  <input type="radio" name="access">
+                  <input type="radio" name="access" id="access-private" value="private">
                   <span class="rc-icon"><i class="i i-lock"></i></span>
-                  <span><b>Chỉ mình tôi</b><small>Lưu nháp, chưa chia sẻ</small></span>
+                  <span><b>Chỉ mình tôi</b><small>Như bản nháp, người khác không thấy</small></span>
                 </label>
               </div>
             </div>
 
-            <div class="field">
+            <!-- Chưa có backend: ẩn, không xóa -->
+            <div class="field" hidden>
               <span class="label">Người được cùng chỉnh sửa</span>
               <div class="people">
                 <div class="person">
@@ -270,51 +280,36 @@
             </div>
 
             <div class="toggle-list">
-              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span>Cho phép học sinh tải xuống</label>
-              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span>Cho phép hỏi đáp dưới bài giảng</label>
+              <label class="switch"><input type="checkbox" id="allow-download" checked><span class="switch-track"></span>Cho phép học sinh tải xuống</label>
+              <!-- Chưa có backend: ẩn, không xóa -->
+              <label class="switch" hidden><input type="checkbox" checked><span class="switch-track"></span>Cho phép hỏi đáp dưới bài giảng</label>
             </div>
           </section>
 
-          <div class="note warning" style="margin: 0 24px 20px">
-            <i class="i i-triangle-alert"></i>
-            <p>Sau khi gửi, bài đăng chuyển sang trạng thái <b>Chờ duyệt</b>. Quản trị viên sẽ kiểm tra nội dung và bản quyền trong vòng 24 giờ.</p>
-          </div>
-
+          <!-- "Lưu nháp" = đăng ở chế độ Chỉ mình tôi. Hai nút bị khóa khi còn tệp đang tải hoặc thiếu tệp / tiêu đề / môn -->
           <div class="form-actions">
-            <button class="btn" type="button"><i class="i i-save"></i>Lưu nháp</button>
-            <button class="btn btn-primary" type="button" popovertarget="sent-modal"><i class="i i-send-horizontal"></i>Gửi duyệt</button>
+            <p class="publish-status" id="publish-status" aria-live="polite"></p>
+            <button class="btn" type="button" id="save-draft" disabled><i class="i i-save"></i>Lưu nháp</button>
+            <button class="btn btn-primary" type="button" id="publish" disabled><i class="i i-send-horizontal"></i>Đăng</button>
           </div>
         </form>
 
         <!-- ========== Cột phải ========== -->
         <aside class="side-stack">
           <div class="card">
-            <div class="card-head"><h2 class="card-title"><i class="i i-route"></i>Quy trình duyệt</h2></div>
+            <div class="card-head"><h2 class="card-title"><i class="i i-route"></i>Cách đăng</h2></div>
             <div class="timeline">
-              <div class="tl-item"><span class="tl-dot"><i class="i i-cloud-upload"></i></span><div><b>Giáo viên đăng</b><small>Tải tệp, điền thông tin, chọn quyền</small></div></div>
-              <div class="tl-item"><span class="tl-dot"><i class="i i-clipboard-check"></i></span><div><b>Quản trị viên duyệt</b><small>Kiểm tra trong vòng 24 giờ</small></div></div>
-              <div class="tl-item"><span class="tl-dot"><i class="i i-graduation-cap"></i></span><div><b>Học sinh xem</b><small>Chỉ xem, không chỉnh sửa được</small></div></div>
+              <div class="tl-item"><span class="tl-dot"><i class="i i-cloud-upload"></i></span><div><b>Tải tệp</b><small>Chọn tài liệu hoặc video, tệp được tải lên ngay</small></div></div>
+              <div class="tl-item"><span class="tl-dot"><i class="i i-pencil"></i></span><div><b>Điền thông tin</b><small>Tiêu đề, môn, lớp, thẻ và ai được xem</small></div></div>
+              <div class="tl-item"><span class="tl-dot"><i class="i i-send-horizontal"></i></span><div><b>Đăng</b><small>Bài hiện ngay, học sinh xem được luôn</small></div></div>
             </div>
           </div>
 
+          <!-- assets/js/dang-tai.js điền từ GET /posts?mine=1&limit=5 -->
           <div class="card" id="bai-dang">
-            <div class="card-head"><h2 class="card-title"><i class="i i-folder-open"></i>Bài đăng của tôi</h2><a class="link-more" href="#bai-dang">Tất cả</a></div>
-            <div class="post-list">
-              <div class="post-row">
-                <span class="badge badge-success"><i class="i i-circle-check"></i>Đã duyệt</span>
-                <b>Con lắc lò xo – Dao động điều hòa (Bài 3)</b>
-                <small class="text-muted">Video · 15.204 lượt xem</small>
-              </div>
-              <div class="post-row">
-                <span class="badge badge-warning"><i class="i i-clock"></i>Chờ duyệt</span>
-                <b>Đề thi thử TN THPT 2027 môn Vật lí – Lần 2</b>
-                <small class="text-muted">Tài liệu · gửi 10 phút trước</small>
-              </div>
-              <div class="post-row">
-                <span class="badge badge-danger"><i class="i i-circle-x"></i>Bị từ chối</span>
-                <b>Bài tập Sóng dừng nâng cao</b>
-                <span class="reject-reason">Lý do: thiếu đáp án phần II, vui lòng bổ sung rồi gửi lại.</span>
-              </div>
+            <div class="card-head"><h2 class="card-title"><i class="i i-folder-open"></i>Bài đăng của tôi</h2><a class="link-more" href="tai-lieu.html?mine=1">Tất cả</a></div>
+            <div class="post-list" id="my-posts" aria-live="polite">
+              <div class="post-row"><small class="text-muted">Đang tải...</small></div>
             </div>
           </div>
 
@@ -326,12 +321,15 @@
       </div>
     </div>
 
-    <!-- Hộp thông báo đã gửi duyệt -->
+    <!-- Hộp thông báo đã đăng (assets/js/dang-tai.js mở sau khi đăng xong) -->
     <div id="sent-modal" class="modal sent-modal" popover>
       <div class="sent-icon"><i class="i i-circle-check"></i></div>
-      <h3>Đã gửi duyệt!</h3>
-      <p>"Sóng cơ – Giao thoa sóng (Bài 8)" đang chờ quản trị viên duyệt. Bạn sẽ nhận thông báo khi có kết quả.</p>
-      <button class="btn btn-primary btn-block" type="button" popovertarget="sent-modal" popovertargetaction="hide">Đã hiểu</button>
+      <h3 id="sent-title">Đã đăng!</h3>
+      <p id="sent-text">Bài của bạn đã được đăng.</p>
+      <div class="sent-actions">
+        <a class="btn btn-primary btn-block" id="sent-view" href="tai-lieu.html?mine=1"><i class="i i-eye"></i>Xem bài đăng</a>
+        <button class="btn btn-block" type="button" popovertarget="sent-modal" popovertargetaction="hide"><i class="i i-plus"></i>Đăng bài khác</button>
+      </div>
     </div>
   </main>
 
@@ -415,7 +413,7 @@
   </div>
   <!-- Hiện tài khoản Google đã đăng nhập trên thanh đầu trang -->
   <script src="assets/js/api.js"></script>
-  <!-- Tải tệp lên kho (kéo thả, thanh %, hủy tệp) -->
+  <!-- Trang đăng: tải tệp (kéo thả, thanh %), thông tin, nút Đăng, bài đăng của tôi -->
   <script src="assets/js/dang-tai.js"></script>
 </body>
 </html>

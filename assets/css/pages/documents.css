@@ -910,6 +910,37 @@
   height: 14px;
 }
 
+/* Nút X xóa thẻ */
+.tag-input .tag button {
+  display: inline-grid;
+  place-items: center;
+  padding: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tag-input .tag button:hover {
+  background: var(--primary-100);
+}
+
+.tag-input:focus-within {
+  border-color: var(--primary-400);
+  box-shadow: var(--ring);
+}
+
+/* Ô "Có đáp án / lời giải" cao bằng ô chọn bên cạnh */
+.upload-form .check-box {
+  min-height: 44px;
+}
+
+/* Phần chưa có backend ẩn bằng thuộc tính hidden (thắng display của class) */
+.upload-layout [hidden] {
+  display: none !important;
+}
+
 .tag-input input {
   flex: 1;
   min-width: 120px;
@@ -943,10 +974,28 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
+  align-items: center;
   gap: 12px;
   padding: 20px 24px;
   background: var(--surface-2);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+/* Vì sao chưa đăng được / lỗi khi đăng (bên trái hai nút) */
+.publish-status {
+  flex: 1 1 220px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.publish-status.is-error {
+  color: var(--danger);
+}
+
+.form-actions .btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
 }
 
 .timeline {
@@ -1026,7 +1075,32 @@
   font-size: 13px;
 }
 
-/* Hộp thông báo đã gửi duyệt */
+.post-row .badge {
+  justify-self: start;
+}
+
+.post-row a {
+  color: inherit;
+}
+
+.post-row a:hover {
+  color: var(--primary-700);
+}
+
+/* Nút "Thử lại" khi không tải được danh sách */
+.post-row button.link-more {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* Hộp thông báo đã đăng */
+.sent-actions {
+  display: grid;
+  gap: 10px;
+}
+
 .sent-modal {
   width: min(420px, calc(100% - 32px));
   padding: 32px 28px 26px;

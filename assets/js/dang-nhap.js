@@ -22,6 +22,19 @@
     statusBox.replaceChildren.apply(statusBox, [].concat(parts));
   }
 
+  // Trang cần quay lại sau khi đăng nhập (KTL.requireLogin lưu trong sessionStorage).
+  // Chỉ nhận trang cùng origin, không phải chính trang đăng nhập. Đọc xong thì xóa.
+  function takeReturnTo() {
+    var raw = sessionStorage.getItem(KTL.RETURN_TO_KEY);
+    sessionStorage.removeItem(KTL.RETURN_TO_KEY);
+    if (!raw) return null;
+    try {
+      var url = new URL(raw, location.href);
+      if (url.origin === location.origin && !/\/dang-nhap\.html$/.test(url.pathname)) return url.href;
+    } catch (e) { /* URL hỏng thì bỏ qua */ }
+    return null;
+  }
+
   // Nút Google: đi qua backend rồi quay lại đúng trang này.
   if (location.protocol === "file:") {
     googleBtn.addEventListener("click", function (event) {
@@ -50,8 +63,9 @@
     KTL.request("/auth/me", { token: token })
       .then(function (user) {
         KTL.saveSession(token, user);
-        show("success", "Xin chào " + user.name + "! Đang chuyển về trang chủ...");
-        setTimeout(function () { location.replace("index.html"); }, 800);
+        var target = takeReturnTo();
+        show("success", "Xin chào " + user.name + "! " + (target ? "Đang quay lại trang trước..." : "Đang chuyển về trang chủ..."));
+        setTimeout(function () { location.replace(target || "index.html"); }, 800);
       })
       .catch(function (err) {
         show("error", "Không xác thực được tài khoản: " + err.message);

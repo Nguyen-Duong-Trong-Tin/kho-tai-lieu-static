@@ -10,8 +10,12 @@
 
   var DEFAULT_API_BASE = "https://social-media-taupe-pi.vercel.app/v1/public";
   var API_BASE = localStorage.getItem("ktl.apiBase") || DEFAULT_API_BASE;
+  // Tên app gửi kèm mọi request (header X-App-Name): backend tách dữ liệu theo tên này
+  var APP_NAME = "kho-tai-lieu-static";
   var TOKEN_KEY = "ktl.token";
   var USER_KEY = "ktl.user";
+  var RETURN_TO_KEY = "ktl.returnTo";
+  var UPLOAD_CONFIG_KEY = "ktl.uploadConfig";
 
   function decodeJwt(token) {
     try {
@@ -55,30 +59,242 @@
     localStorage.setItem(USER_KEY, JSON.stringify(user));
   }
 
+  function httpError(message, status) {
+    var error = new Error(message);
+    error.status = status;
+    return error;
+  }
+
+  // Object → "?a=1&b=x,y". Bỏ giá trị rỗng / null / undefined; mảng nối bằng dấu phẩy.
+  function toQueryString(query) {
+    var params = new URLSearchParams();
+    Object.keys(query || {}).forEach(function (name) {
+      var value = query[name];
+      if (Array.isArray(value)) value = value.filter(function (item) { return item !== "" && item != null; }).join(",");
+      if (value === "" || value == null) return;
+      params.append(name, String(value));
+    });
+    var text = params.toString();
+    return text ? "?" + text : "";
+  }
+
   // Gọi API, trả về phần "data". Lỗi thì ném Error có thêm .status.
-  // options: { method, body, token } (token mặc định lấy từ phiên đăng nhập)
+  // options: { method, body, query, token } (token mặc định lấy từ phiên đăng nhập)
   function request(path, options) {
     options = options || {};
-    var headers = { Accept: "application/json" };
+    var headers = { Accept: "application/json", "X-App-Name": APP_NAME };
     if (options.body !== undefined) headers["Content-Type"] = "application/json";
 
     var token = options.token || getToken();
     if (token) headers.Authorization = "Bearer " + token;
 
-    return fetch(API_BASE + path, {
+    return fetch(API_BASE + path + toQueryString(options.query), {
       method: options.method || "GET",
       headers: headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (json) {
         if (!res.ok || json.status === false) {
-          var error = new Error(json.message || "HTTP " + res.status);
-          error.status = res.status;
-          throw error;
+          // Token hết hạn hoặc sai: xóa phiên đăng nhập để trang hiện lại nút Đăng nhập
+          if (res.status === 401 && token && !options.token) logout();
+          throw httpError(json.message || "HTTP " + res.status, res.status);
         }
         return json.data;
       });
     });
+  }
+
+  // Chưa đăng nhập thì nhớ trang hiện tại rồi chuyển sang trang đăng nhập; đăng nhập xong quay lại đây.
+  function requireLogin() {
+    if (getUser()) return true;
+    sessionStorage.setItem(RETURN_TO_KEY, location.href);
+    location.href = "dang-nhap.html";
+    return false;
+  }
+
+  /* ---------- Tài liệu & video ---------- */
+
+  // Giới hạn, định dạng, danh sách môn / loại tài liệu / lớp. Lưu trong sessionStorage cho cả phiên.
+  function getUploadConfig() {
+    var cacheKey = UPLOAD_CONFIG_KEY + ":" + API_BASE;
+    try {
+      var cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+      if (cached) return Promise.resolve(cached);
+    } catch (e) { /* cache hỏng thì lấy lại */ }
+
+    return request("/uploads/config").then(function (config) {
+      if (config && config.storageConfigured) sessionStorage.setItem(cacheKey, JSON.stringify(config));
+      return config;
+    });
+  }
+
+  // Xóa tệp đã tải lên nhưng chưa đăng (nút X, Hủy), trả lại dung lượng
+  function cancelUpload(key) {
+    return request("/uploads", { method: "DELETE", body: { key: key } });
+  }
+
+  function abortError() {
+    var error = new Error("Đã hủy tải lên");
+    error.name = "AbortError";
+    return error;
+  }
+
+  // Tải 1 tệp lên kho: xin URL ký sẵn rồi PUT thẳng tới kho bằng XMLHttpRequest để có %.
+  // onProgress nhận { loaded, total, percent, etaSeconds }.
+  // Trả về { promise, abort }: promise trả { key, name, size }; abort() hủy và trả lại dung lượng
+  // (promise khi đó bị reject với error.name = "AbortError").
+  function uploadFile(file, purpose, onProgress) {
+    var xhr = null;
+    var aborted = false;
+    var key = null;
+
+    function report(loaded, total, etaSeconds) {
+      if (!onProgress) return;
+      onProgress({
+        loaded: loaded,
+        total: total,
+        percent: total ? Math.min(100, Math.floor((loaded / total) * 100)) : 0,
+        etaSeconds: etaSeconds,
+      });
+    }
+
+    var promise = request("/uploads/sign", {
+      method: "POST",
+      body: { purpose: purpose, fileName: file.name, size: file.size },
+    })
+      .then(function (sign) {
+        key = sign.key;
+        if (aborted) throw abortError();
+
+        return new Promise(function (resolve, reject) {
+          var startedAt = Date.now();
+          xhr = new XMLHttpRequest();
+          xhr.open(sign.method || "PUT", sign.uploadUrl);
+          // Phải gửi đúng header server trả về (Content-Type đã ký vào URL), sai thì kho trả 403
+          Object.keys(sign.headers || {}).forEach(function (name) {
+            xhr.setRequestHeader(name, sign.headers[name]);
+          });
+          xhr.upload.onprogress = function (event) {
+            var total = event.lengthComputable ? event.total : file.size;
+            var elapsed = (Date.now() - startedAt) / 1000;
+            var speed = elapsed > 0 ? event.loaded / elapsed : 0;
+            report(event.loaded, total, speed > 0 && elapsed >= 1 ? Math.ceil((total - event.loaded) / speed) : null);
+          };
+          xhr.onload = function () {
+            if (xhr.status >= 200 && xhr.status < 300) return resolve();
+            reject(httpError("Không tải được tệp lên kho lưu trữ (HTTP " + xhr.status + ")", xhr.status));
+          };
+          xhr.onerror = function () { reject(new Error("Mất kết nối khi tải tệp lên. Vui lòng thử lại.")); };
+          xhr.onabort = function () { reject(abortError()); };
+          xhr.send(file);
+        });
+      })
+      .then(
+        function () {
+          report(file.size, file.size, 0);
+          return { key: key, name: file.name, size: file.size };
+        },
+        function (error) {
+          // Đã xin URL nhưng không tải lên xong: xóa bản ghi để không chiếm dung lượng
+          if (key) cancelUpload(key).catch(function () {});
+          throw error;
+        }
+      );
+
+    return {
+      promise: promise,
+      abort: function () {
+        aborted = true;
+        if (xhr) xhr.abort();
+      },
+    };
+  }
+
+  // Tải xuống tệp chính hoặc tài liệu kèm thứ attachmentIndex (đếm từ 0).
+  // Kho B2 trả đúng Content-Disposition kèm tên gốc (docs PLAN mục 3.4, "Kết quả kiểm chứng B2"),
+  // nên chỉ cần mở url là trình duyệt lưu tệp với tên tiếng Việt. Trả về { url, fileName, size }.
+  function download(postId, attachmentIndex) {
+    var query = attachmentIndex == null ? undefined : { attachment: attachmentIndex };
+    return request("/posts/" + encodeURIComponent(postId) + "/download", { method: "POST", query: query })
+      .then(function (data) {
+        var link = document.createElement("a");
+        link.href = data.url;
+        link.rel = "noopener";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        return data;
+      });
+  }
+
+  /* ---------- Định dạng hiển thị ---------- */
+
+  // Số thập phân kiểu Việt: 1.4 → "1,4"; bỏ ",0"
+  function decimal(value) {
+    return String(Math.round(value * 10) / 10).replace(".", ",");
+  }
+
+  // 880640 → "860 KB", 1503238553 → "1,4 GB"
+  function formatBytes(bytes) {
+    var units = ["B", "KB", "MB", "GB", "TB"];
+    var value = Number(bytes) || 0;
+    var unit = 0;
+    while (value >= 1024 && unit < units.length - 1) {
+      value /= 1024;
+      unit++;
+    }
+    return (unit === 0 || value >= 10 ? String(Math.round(value)) : decimal(value)) + " " + units[unit];
+  }
+
+  // Giây → "45:10" hoặc "1:02:05"
+  function formatDuration(seconds) {
+    if (seconds == null || isNaN(seconds)) return "";
+    var total = Math.max(0, Math.round(seconds));
+    var h = Math.floor(total / 3600);
+    var m = Math.floor((total % 3600) / 60);
+    var s = total % 60;
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    return h ? h + ":" + pad(m) + ":" + pad(s) : m + ":" + pad(s);
+  }
+
+  // 999 → "999", 12400 → "12,4k", 2500000 → "2,5tr"
+  function formatNumber(number) {
+    var value = Number(number) || 0;
+    if (value < 1000) return String(Math.round(value));
+    if (value < 1000000) return decimal(value / 1000) + "k";
+    return decimal(value / 1000000) + "tr";
+  }
+
+  // "Vừa xong", "5 phút trước", "3 giờ trước", "Hôm qua", "3 ngày trước", "2 tuần trước", rồi ngày "05/10/2026"
+  function timeAgo(date) {
+    var time = new Date(date);
+    if (isNaN(time)) return "";
+    var seconds = (Date.now() - time.getTime()) / 1000;
+    if (seconds < 60) return "Vừa xong";
+    if (seconds < 3600) return Math.floor(seconds / 60) + " phút trước";
+    if (seconds < 86400) return Math.floor(seconds / 3600) + " giờ trước";
+
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var day = new Date(time);
+    day.setHours(0, 0, 0, 0);
+    var days = Math.round((today - day) / 86400000);
+    if (days <= 1) return "Hôm qua";
+    if (days < 7) return days + " ngày trước";
+    if (days < 30) return Math.floor(days / 7) + " tuần trước";
+    return time.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+  }
+
+  // Ô nhãn định dạng tệp: <span class="file-icon docx">DOCX</span>. Màu theo CSS có sẵn:
+  // mặc định (PDF và các loại khác), docx (Word), mp4 (video).
+  function fileIcon(ext) {
+    var name = String(ext || "").toLowerCase();
+    var span = document.createElement("span");
+    span.className = "file-icon";
+    if (name === "doc" || name === "docx") span.classList.add("docx");
+    if (name === "mp4" || name === "webm") span.classList.add("mp4");
+    span.textContent = name ? name.toUpperCase() : "TỆP";
+    return span;
   }
 
   function googleLoginUrl(redirect) {
@@ -136,14 +352,26 @@
 
   window.KTL = {
     API_BASE: API_BASE,
+    APP_NAME: APP_NAME,
+    RETURN_TO_KEY: RETURN_TO_KEY,
     request: request,
     getToken: getToken,
     getUser: getUser,
     saveSession: saveSession,
     logout: logout,
+    requireLogin: requireLogin,
     googleLoginUrl: googleLoginUrl,
     initials: initials,
     fillAvatar: fillAvatar,
+    getUploadConfig: getUploadConfig,
+    uploadFile: uploadFile,
+    cancelUpload: cancelUpload,
+    download: download,
+    formatBytes: formatBytes,
+    formatDuration: formatDuration,
+    formatNumber: formatNumber,
+    timeAgo: timeAgo,
+    fileIcon: fileIcon,
   };
 
   if (document.readyState === "loading") {

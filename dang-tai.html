@@ -137,49 +137,46 @@
           <section class="form-section">
             <h2><span class="num">1</span>Loại nội dung</h2>
             <div class="type-cards">
+              <!-- Định dạng và dung lượng tối đa: assets/js/dang-tai.js điền theo GET /uploads/config -->
               <label class="radio-card">
-                <input type="radio" name="upload-type" id="type-doc">
+                <input type="radio" name="upload-type" id="type-doc" value="document" checked>
                 <span class="rc-icon"><i class="i i-file-text"></i></span>
-                <span><b>Tài liệu</b><small>PDF, Word, PowerPoint · tối đa 50 MB</small></span>
+                <span><b>Tài liệu</b><small id="type-doc-hint">PDF, Word, PowerPoint, Excel, ảnh</small></span>
               </label>
               <label class="radio-card">
-                <input type="radio" name="upload-type" id="type-video" checked>
+                <input type="radio" name="upload-type" id="type-video" value="video">
                 <span class="rc-icon"><i class="i i-video"></i></span>
-                <span><b>Video bài giảng</b><small>MP4 · tối đa 2 GB, kèm tài liệu</small></span>
+                <span><b>Video bài giảng</b><small id="type-video-hint">MP4, WebM, kèm tài liệu</small></span>
               </label>
             </div>
           </section>
 
           <section class="form-section">
             <h2><span class="num">2</span>Tệp tải lên</h2>
-            <!-- Thẻ <label> bao input file: bấm vào vùng này là mở hộp chọn tệp của máy -->
-            <label class="dropzone">
-              <input type="file">
+            <!-- Thẻ <label> bao input file: bấm vào vùng này là mở hộp chọn tệp của máy, kéo thả tệp vào cũng được.
+                 Chọn xong là tải lên ngay (assets/js/dang-tai.js) -->
+            <label class="dropzone" id="main-dropzone">
+              <input type="file" id="main-file">
               <span class="dz-icon"><i class="i i-cloud-upload"></i></span>
               <b class="for-doc">Kéo thả tài liệu vào đây hoặc <u>chọn tệp</u></b>
               <b class="for-video">Kéo thả video bài giảng vào đây hoặc <u>chọn tệp</u></b>
-              <small class="for-doc">Hỗ trợ PDF, DOCX, PPTX</small>
-              <small class="for-video">Hỗ trợ MP4, độ phân giải tối thiểu 720p</small>
+              <small class="for-doc" id="doc-formats">Hỗ trợ PDF, Word, PowerPoint, Excel, ảnh</small>
+              <small class="for-video" id="video-formats">Hỗ trợ MP4, WebM</small>
             </label>
-            <div class="upload-list">
-              <div class="upload-item for-video">
-                <span class="file-icon mp4">MP4</span>
-                <div>
-                  <b>song-co-giao-thoa-song.mp4</b>
-                  <small>1,4 GB · đang tải lên 64% · còn khoảng 2 phút</small>
-                  <div class="progress"><span style="--value: 64%"></span></div>
-                </div>
-                <button class="icon-btn" type="button" aria-label="Hủy"><i class="i i-x"></i></button>
-              </div>
-              <div class="upload-item">
-                <span class="file-icon">PDF</span>
-                <div>
-                  <b>cong-thuc-song-co.pdf</b>
-                  <small>860 KB · đã tải lên</small>
-                  <div class="progress success"><span style="--value: 100%"></span></div>
-                </div>
-                <i class="i i-circle-check" style="color: var(--success)"></i>
-              </div>
+            <p class="upload-error" id="main-error" role="alert" hidden></p>
+            <p class="hint upload-usage" id="upload-usage" hidden></p>
+            <div class="upload-list" id="main-list"></div>
+
+            <!-- Chỉ hiện khi đăng video: tối đa 3 tài liệu kèm -->
+            <div class="attach-zone for-video">
+              <span class="label">Tài liệu kèm video <small class="hint" id="attach-limit">(không bắt buộc)</small></span>
+              <label class="dropzone dropzone-sm" id="attach-dropzone">
+                <input type="file" id="attach-file" multiple>
+                <b><i class="i i-paperclip"></i> Kéo thả tài liệu kèm vào đây hoặc <u>chọn tệp</u></b>
+                <small id="attach-formats">PDF, Word, PowerPoint, Excel, ảnh</small>
+              </label>
+              <p class="upload-error" id="attach-error" role="alert" hidden></p>
+              <div class="upload-list" id="attach-list"></div>
             </div>
           </section>
 
@@ -418,5 +415,7 @@
   </div>
   <!-- Hiện tài khoản Google đã đăng nhập trên thanh đầu trang -->
   <script src="assets/js/api.js"></script>
+  <!-- Tải tệp lên kho (kéo thả, thanh %, hủy tệp) -->
+  <script src="assets/js/dang-tai.js"></script>
 </body>
 </html>

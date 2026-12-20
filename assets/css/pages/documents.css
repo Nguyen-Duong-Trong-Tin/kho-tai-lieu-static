@@ -831,6 +831,57 @@
   margin-top: 6px;
 }
 
+/* Trạng thái do assets/js/dang-tai.js gắn vào */
+.dropzone.is-dragover {
+  border-color: var(--primary-500);
+  background: var(--primary-50);
+}
+
+.dropzone.is-disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.upload-list:empty {
+  display: none;
+}
+
+.upload-item.is-error {
+  border-color: var(--danger-bg);
+}
+
+.upload-item.is-error small {
+  color: var(--danger);
+}
+
+.upload-item .done-icon {
+  color: var(--success);
+}
+
+.upload-error {
+  margin: -8px 0 0;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.upload-usage {
+  margin: -8px 0 0;
+}
+
+/* Ô kéo thả nhỏ cho tài liệu kèm video */
+.attach-zone {
+  gap: 10px;
+}
+
+.dropzone.dropzone-sm {
+  gap: 4px;
+  padding: 16px;
+}
+
+.dropzone-sm b {
+  font-size: 14px;
+}
+
 .tag-input {
   display: flex;
   flex-wrap: wrap;

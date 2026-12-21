@@ -627,21 +627,6 @@
     return request("/progress", { method: "DELETE" });
   }
 
-  // Tạm thời (tới TD-4): danh sách đồng bộ cho trang còn gọi list(). Khách: localStorage;
-  // đã đăng nhập: bản trong máy (hàng chờ + bộ nhớ tạm). Trang mới dùng fetchList().
-  function listProgress() {
-    var userId = sessionUserId();
-    if (!userId) return guestEntries();
-    var byId = {};
-    Object.keys(remembered).forEach(function (id) { if (remembered[id]) byId[id] = remembered[id]; });
-    var outbox = readOutbox(userId);
-    Object.keys(outbox).forEach(function (id) { byId[id] = newest(outbox[id], byId[id]); });
-    return Object.keys(byId)
-      .filter(function (id) { return isProgressValue(byId[id]); })
-      .map(function (id) { return Object.assign({ id: id }, byId[id]); })
-      .sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
-  }
-
   // Người dùng bấm "Đăng xuất": gửi nốt hàng chờ khi token còn dùng được (keepalive, kịp cả khi trang chuyển đi),
   // rồi xóa token, hàng chờ của tài khoản và tiến độ khách: máy dùng chung không lộ lịch sử người trước.
   // (Hết phiên thì chỉ gọi logout(): hàng chờ giữ theo userId để lần sau đăng nhập lại gửi tiếp.)
@@ -852,7 +837,6 @@
       remove: removeProgress,
       clear: clearProgress,
       mergeGuest: mergeGuest,
-      list: listProgress, // tạm thời, TD-4 bỏ
       ratio: progressRatio,
       isWatched: isWatched,
     },

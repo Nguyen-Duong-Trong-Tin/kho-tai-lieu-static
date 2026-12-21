@@ -1,7 +1,8 @@
 /*
  * Danh sách bài giảng (bai-giang.html): GET /posts?kind=video kèm lọc môn, tìm kiếm, sắp xếp, phân trang.
  * Bộ lọc ghi lên URL (?subject=ly&q=...&sort=views&page=2) nên tải lại trang hay gửi link vẫn giữ nguyên.
- * "Tiếp tục xem" và thanh đã xem trên thẻ: tiến độ lưu trên trình duyệt này (KTL.progress, api.js).
+ * "Tiếp tục xem" và thanh đã xem trên thẻ: tiến độ xem (KTL.progress, api.js) trên tài khoản khi đã đăng nhập
+ * (myProgress của từng bài, GET /progress), trong trình duyệt khi là khách.
  * Cần assets/js/api.js nạp trước.
  */
 (function () {
@@ -11,9 +12,8 @@
   var SEARCH_DELAY_MS = 400;
   var MAX_SEARCH_LENGTH = 100;
   var SORTS = ["newest", "views"];
-  var MAX_CONTINUE = 6;
-  // "Tiếp tục xem": đã xem hơn 5% và chưa tới 95%
-  var CONTINUE_MIN_RATIO = 0.05;
+  // "Tiếp tục xem": video đã xem hơn 5% và chưa tới 95% (status "watching"), mới nhất trước
+  var MAX_CONTINUE = 8;
 
   var els = {
     search: document.getElementById("lecture-q"),
@@ -211,6 +211,10 @@
   function render(items, pagination) {
     els.results.removeAttribute("aria-busy");
     els.grid.classList.remove("is-loading");
+    // Tiến độ trên tài khoản của từng bài vào bộ nhớ tạm trước khi vẽ thanh đã xem
+    items.forEach(function (post) {
+      KTL.progress.remember(post.id, post.myProgress, { title: post.title, subject: post.subject });
+    });
     els.grid.replaceChildren.apply(els.grid, items.map(card));
 
     var total = pagination.total || 0;
@@ -287,12 +291,20 @@
 
   /* ---------- Tiếp tục xem ---------- */
 
-  function renderContinue() {
-    var items = KTL.progress.list().filter(function (item) {
-      var ratio = KTL.progress.ratio(item);
-      return ratio > CONTINUE_MIN_RATIO && ratio < KTL.progress.WATCHED_RATIO;
-    }).slice(0, MAX_CONTINUE);
+  var continueRequest = 0;
 
+  // Đã đăng nhập: GET /progress?status=watching; khách: lọc trong trình duyệt. Lỗi thì ẩn khối,
+  // không ảnh hưởng danh sách bên dưới.
+  function renderContinue() {
+    var id = ++continueRequest;
+    KTL.progress.fetchList({ status: "watching", limit: MAX_CONTINUE }).then(function (data) {
+      if (id === continueRequest) drawContinue((data && data.items) || []);
+    }, function () {
+      if (id === continueRequest) els.continueSection.hidden = true;
+    });
+  }
+
+  function drawContinue(items) {
     els.continueRow.replaceChildren.apply(els.continueRow, items.map(function (item) {
       var node = els.continueTemplate.content.firstElementChild.cloneNode(true);
       var url = watchUrl(item.id);
@@ -303,6 +315,7 @@
       thumb.href = url;
       thumb.classList.add("sub-" + (item.subject || "khac"));
       thumb.setAttribute("aria-label", "Xem tiếp " + title);
+      addThumbnail(thumb, item.thumbnailUrl);
       setBar(thumb.querySelector(".watch-progress > span"), ratio);
 
       node.querySelector("h3").textContent = title;

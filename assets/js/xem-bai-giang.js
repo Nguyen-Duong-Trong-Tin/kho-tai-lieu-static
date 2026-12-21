@@ -1,8 +1,10 @@
 /*
  * Xem bài giảng (xem-bai-giang.html?id=<id>): GET /posts/:id rồi phát video và điền thông tin.
  * - <video controls preload="metadata" playsinline>: src = fileUrl (link ký sẵn, hạn 6 giờ), poster = thumbnailUrl.
- * - Nhớ phút đã xem (KTL.progress, api.js): lưu mỗi 5 giây, khi tạm dừng và khi rời trang.
- *   Mở lại thì tua tới chỗ cũ, hiện "Đang xem tiếp từ 12:34" kèm nút "Xem từ đầu". Xem quá 95% = đã xem xong.
+ * - Nhớ phút đã xem (KTL.progress, api.js): đã đăng nhập thì lưu trên tài khoản (xem tiếp ở máy khác được),
+ *   khách thì lưu trong trình duyệt. Ghi mỗi 5 giây; gửi lên server tối đa 1 lần / phút, và ngay khi tạm dừng,
+ *   xem hết, chuyển tab, rời trang. Mở lại thì tua tới chỗ cũ (bản mới nhất giữa máy này và server), hiện
+ *   "Đang xem tiếp từ 12:34" kèm nút "Xem từ đầu". Xem quá 95% = đã xem xong.
  * - Video báo lỗi (thường do link hết hạn): lấy link mới bằng GET /posts/:id rồi tua về chỗ cũ, thử 1 lần.
  * - Tài liệu kèm: nút "Tài liệu" mở cửa sổ nhỏ #pip-doc; luật xem trước giống chi-tiet-tai-lieu.js.
  * - Đếm lượt xem 1 lần mỗi phiên; tải video / tài liệu kèm bằng KTL.download khi được phép.
@@ -22,6 +24,8 @@
   var SAVE_EVERY_MS = 5000;
   // Dừng trước giây thứ 5 thì lần sau xem từ đầu
   var MIN_RESUME_SEC = 5;
+  // Lệch dưới mức này so với lần ghi trước thì coi như vị trí không đổi
+  var POSITION_EPSILON_SEC = 0.2;
   var TOAST_MS = 10000;
   var PLAYLIST_LIMIT = 8;
   var VIEWED_KEY = "ktl.viewed.";
@@ -208,6 +212,8 @@
           return;
         }
         post = data;
+        // Tiến độ trên tài khoản (myProgress) vào bộ nhớ tạm trước khi dựng trình phát
+        KTL.progress.remember(post.id, post.myProgress, { title: post.title, subject: post.subject });
         els.state.hidden = true;
         els.body.hidden = false;
         setupPlayer();
@@ -234,12 +240,18 @@
   var recovered = false; // đã thử lấy link mới 1 lần
   var recovering = false;
   var toastTimer = null;
+  // Vị trí đã ghi gần nhất (hoặc chỗ vừa tua tới khi mở trang). Chỉ ghi khi vị trí đổi so với đây:
+  // tab đang dừng mà rời trang / chuyển tab thì không ghi lại với giờ mới, để không đè bản mới hơn
+  // vừa xem tiếp ở máy khác.
+  var savedPosition = 0;
 
   function setupPlayer() {
     var saved = KTL.progress.get(post.id);
+    savedPosition = 0;
     if (saved && saved.t >= MIN_RESUME_SEC && KTL.progress.ratio(saved) < KTL.progress.WATCHED_RATIO) {
       seekOnLoad = saved.t;
       toastOnSeek = true;
+      savedPosition = saved.t;
     }
     if (post.thumbnailUrl) video.poster = post.thumbnailUrl;
     video.src = post.fileUrl;
@@ -258,6 +270,8 @@
     var time = ended === true ? total : video.currentTime || 0;
     // Chưa xem gì, hoặc vừa mở và chưa tua tới chỗ cũ: không ghi đè tiến độ đã lưu
     if (!total || time < 1) return;
+    // Vị trí không đổi từ lần ghi trước (đang dừng, chỉ lệch chút do tua): giữ bản cũ, không đóng giờ mới
+    if (ended !== true && Math.abs(time - savedPosition) < POSITION_EPSILON_SEC) return;
     var old = KTL.progress.get(post.id);
     var watched = time / total >= KTL.progress.WATCHED_RATIO;
     KTL.progress.save(post.id, {
@@ -269,6 +283,7 @@
       done: watched || Boolean(old && old.done),
     });
     lastSaveAt = Date.now();
+    savedPosition = watched ? total : time;
     renderProgress();
   }
 
@@ -289,7 +304,10 @@
       var target = Math.min(seekOnLoad, Math.max(0, duration() - 1));
       video.currentTime = target;
       lastTime = target;
-      if (toastOnSeek) showResumeToast(target);
+      if (toastOnSeek) {
+        savedPosition = target;
+        showResumeToast(target);
+      }
     }
     seekOnLoad = 0;
     toastOnSeek = false;
@@ -305,18 +323,26 @@
     wasPlaying = true;
     els.playerError.hidden = true;
   });
+  // Tạm dừng, xem hết, chuyển tab, khóa máy (điện thoại): lưu và gửi lên tài khoản ngay
+  // (khách: flush không làm gì). Rời trang: gửi keepalive để request không bị hủy khi tab đóng.
   video.addEventListener("pause", function () {
     if (!video.ended) wasPlaying = false;
     saveProgress();
+    KTL.progress.flush();
   });
   video.addEventListener("ended", function () {
     wasPlaying = false;
     saveProgress(true);
+    KTL.progress.flush();
   });
-  // Rời trang, chuyển tab, khóa máy (điện thoại): lưu ngay
-  window.addEventListener("pagehide", function () { saveProgress(); });
+  window.addEventListener("pagehide", function () {
+    saveProgress();
+    KTL.progress.flush({ keepalive: true });
+  });
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden") saveProgress();
+    if (document.visibilityState !== "hidden") return;
+    saveProgress();
+    KTL.progress.flush();
   });
 
   els.resumeRestart.addEventListener("click", function () {
@@ -342,6 +368,7 @@
         post.fileUrl = fresh.fileUrl;
         post.thumbnailUrl = fresh.thumbnailUrl;
         post.attachments = fresh.attachments; // link tài liệu kèm cũng ký lại
+        KTL.progress.remember(post.id, fresh.myProgress, { title: post.title, subject: post.subject });
         seekOnLoad = at;
         video.src = fresh.fileUrl;
         video.load();
@@ -668,6 +695,10 @@
     }).then(function (data) {
       if (subject !== playlistSubject) return;
       playlistItems = (data && data.items) || [];
+      // Dấu đang xem / đã xem theo tiến độ trên tài khoản (khách: trong trình duyệt)
+      playlistItems.forEach(function (item) {
+        KTL.progress.remember(item.id, item.myProgress, { title: item.title, subject: item.subject });
+      });
       renderPlaylist();
     }, function () {
       els.playlistCard.hidden = true; // lỗi thì chỉ ẩn khối, không báo lỗi
@@ -733,7 +764,8 @@
       // Ngừng lưu tiến độ trước khi rời trang (pagehide sẽ ghi lại bài vừa xóa vào "Tiếp tục xem")
       post = null;
       video.pause();
-      KTL.progress.remove(deleted.id);
+      // Đã đăng nhập thì gọi DELETE /progress/:id (server cũng đã tự xóa khi xóa bài): lỗi thì bỏ qua
+      KTL.progress.remove(deleted.id).catch(function () {});
     },
   });
 

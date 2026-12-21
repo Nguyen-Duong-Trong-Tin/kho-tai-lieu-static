@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/themes.css">
   <link rel="stylesheet" href="assets/css/pages/documents.css">
+  <link rel="stylesheet" href="assets/css/hoi-dap.css">
 </head>
 <!-- Chủ đề sự kiện: theme-giang-sinh | theme-trung-thu | theme-tet (bỏ class = mặc định) -->
 <body class="theme-giang-sinh">
@@ -194,6 +195,9 @@
           <!-- Bấm thẻ = tìm trong kho theo thẻ đó -->
           <div class="doc-tags" id="doc-tags" hidden></div>
         </section>
+
+        <!-- Hỏi đáp theo bài đăng (assets/js/hoi-dap.js), hiện khi đã tải bài -->
+        <section class="qa-card" id="qa-card" hidden></section>
         </div>
 
         <!-- ========== Cột phải ========== -->
@@ -423,6 +427,7 @@
           </div>
         </div>
         <label class="switch"><input type="checkbox" id="edit-allow-download"><span class="switch-track"></span>Cho phép học sinh tải xuống</label>
+        <label class="switch"><input type="checkbox" id="edit-allow-questions"><span class="switch-track"></span>Cho phép hỏi đáp dưới tài liệu</label>
       </div>
       <div class="modal-foot">
         <p class="publish-status" id="edit-status" aria-live="polite"></p>
@@ -514,6 +519,8 @@
   <script src="assets/js/api.js"></script>
   <!-- Hộp Sửa và nút Xóa của chủ bài (dùng chung với xem-bai-giang.html) -->
   <script src="assets/js/sua-bai.js"></script>
+  <!-- Khối hỏi đáp dùng chung (realtime tự nạp khi cần) -->
+  <script src="assets/js/hoi-dap.js"></script>
   <!-- Chi tiết tài liệu: xem trước, tải xuống, đếm lượt xem (GET /posts/:id) -->
   <script src="assets/js/chi-tiet-tai-lieu.js"></script>
 </body>

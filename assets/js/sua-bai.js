@@ -107,6 +107,7 @@
       accessPublic: byId("edit-access-public"),
       accessPrivate: byId("edit-access-private"),
       allowDownload: byId("edit-allow-download"),
+      allowQuestions: byId("edit-allow-questions"), // có thể không có
       status: byId("edit-status"),
       save: byId("edit-save"),
     };
@@ -158,6 +159,7 @@
       renderEditTags();
       (post.visibility === "private" ? edit.accessPrivate : edit.accessPublic).checked = true;
       edit.allowDownload.checked = Boolean(post.allowDownload);
+      if (edit.allowQuestions) edit.allowQuestions.checked = post.allowQuestions !== false;
     }
 
     function setSaving(busy) {
@@ -279,6 +281,7 @@
         visibility: edit.accessPrivate.checked ? "private" : "public",
         allowDownload: edit.allowDownload.checked,
       };
+      if (edit.allowQuestions) values.allowQuestions = edit.allowQuestions.checked;
       if (hasDocFields(post)) {
         values.docType = edit.docType.value || null;
         values.hasAnswer = edit.hasAnswer.checked;
@@ -297,6 +300,7 @@
         tags: (post.tags || []).slice(),
         visibility: post.visibility,
         allowDownload: Boolean(post.allowDownload),
+        allowQuestions: post.allowQuestions !== false, // bài cũ không có trường này = bật
       };
       var patch = {};
       Object.keys(values).forEach(function (name) {

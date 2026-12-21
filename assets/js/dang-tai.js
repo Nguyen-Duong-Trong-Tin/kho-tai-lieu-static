@@ -54,6 +54,7 @@
     accessPublic: document.getElementById("access-public"),
     accessPrivate: document.getElementById("access-private"),
     allowDownload: document.getElementById("allow-download"),
+    allowQuestions: document.getElementById("allow-questions"),
     publish: document.getElementById("publish"),
     draft: document.getElementById("save-draft"),
     status: document.getElementById("publish-status"),
@@ -727,6 +728,7 @@
       tags: tags.slice(),
       visibility: visibilityValue,
       allowDownload: fields.allowDownload.checked,
+      allowQuestions: fields.allowQuestions.checked,
       file: { key: state.main.key, name: state.main.file.name },
     };
     if (state.kind === "document") {
@@ -809,6 +811,7 @@
     renderTags();
     fields.accessPublic.checked = true;
     fields.allowDownload.checked = true;
+    fields.allowQuestions.checked = true;
     showError(zones.main, "");
     showError(zones.attach, "");
     fireChange();

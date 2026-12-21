@@ -207,6 +207,7 @@
         renderInfo();
         countView();
         loadRelated();
+        mountQa();
       },
       function (error) {
         if (error.status === 404) return showNotFound();
@@ -640,6 +641,17 @@
 
   els.shareLink.addEventListener("focus", function () { els.shareLink.select(); });
 
+  /* ---------- Hỏi đáp (assets/js/hoi-dap.js) ---------- */
+
+  var qa = null;
+
+  function mountQa() {
+    if (qa || !KTL.qa) return;
+    var card = byId("qa-card");
+    card.hidden = false;
+    qa = KTL.qa.mount(card, { postId: post.id, title: "Hỏi đáp về tài liệu" });
+  }
+
   /* ---------- Sửa, xóa (chủ bài): assets/js/sua-bai.js ---------- */
 
   KTL.postEditor.setup({
@@ -651,6 +663,7 @@
       post = updated;
       renderInfo();
       loadRelated(); // đổi môn thì tải lại tài liệu tương tự
+      if (qa) qa.refresh(); // bật / tắt hỏi đáp
     },
   });
 

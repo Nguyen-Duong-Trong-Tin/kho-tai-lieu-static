@@ -222,6 +222,7 @@
         renderProgress();
         countView();
         loadPlaylist();
+        mountQa();
       },
       function (error) {
         if (error.status === 404) return showNotFound();
@@ -746,6 +747,25 @@
     els.playlistCard.hidden = !playlistItems.length;
   }
 
+  /* ---------- Hỏi đáp (assets/js/hoi-dap.js) ---------- */
+
+  var qa = null;
+  var qaTabs = byId("qa-tabs");
+  var qaTabText = byId("qa-tab-text");
+
+  function mountQa() {
+    if (qa || !KTL.qa) return;
+    qaTabs.hidden = false;
+    qa = KTL.qa.mount(byId("qa-panel"), {
+      postId: post.id,
+      title: "Hỏi đáp về bài giảng",
+      showCount: false, // số tin hiện trên tab
+      onCount: function (count) {
+        qaTabText.textContent = count ? "Hỏi đáp (" + count + ")" : "Hỏi đáp";
+      },
+    });
+  }
+
   /* ---------- Sửa, xóa (chủ bài): assets/js/sua-bai.js ---------- */
 
   KTL.postEditor.setup({
@@ -759,11 +779,13 @@
       renderInfo();
       renderAttachments();
       loadPlaylist(); // đổi môn thì tải lại video cùng môn
+      if (qa) qa.refresh(); // bật / tắt hỏi đáp
     },
     onDeleted: function (deleted) {
       // Ngừng lưu tiến độ trước khi rời trang (pagehide sẽ ghi lại bài vừa xóa vào "Tiếp tục xem")
       post = null;
       video.pause();
+      if (qa) qa.destroy();
       // Đã đăng nhập thì gọi DELETE /progress/:id (server cũng đã tự xóa khi xóa bài): lỗi thì bỏ qua
       KTL.progress.remove(deleted.id).catch(function () {});
     },

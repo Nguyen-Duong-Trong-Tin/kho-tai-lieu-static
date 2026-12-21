@@ -1,0 +1,570 @@
+/* =========================================================
+   hoi-dap.css — khối hỏi đáp theo bài đăng (assets/js/hoi-dap.js)
+   Dùng ở xem-bai-giang.html, chi-tiet-tai-lieu.html, tin-nhan.html.
+   Bong bóng tin giống khung chat của tin-nhan.html (chat.css), viết lại trong .qa
+   để không phụ thuộc chat.css.
+   ========================================================= */
+
+.qa {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* tin-nhan.html: khối hỏi đáp chiếm hết cột giữa */
+.qa.qa-fill {
+  flex: 1;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.qa-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.qa-head-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.qa-head-text b {
+  font-size: 15px;
+}
+
+.qa-presence {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.qa-typing {
+  color: var(--primary-600);
+  font-style: italic;
+}
+
+.qa-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.qa-head-actions .btn.is-on {
+  border-color: var(--primary-300);
+  background: var(--primary-50);
+  color: var(--primary-700);
+}
+
+/* Tin ghim */
+.qa-pinned {
+  display: grid;
+  gap: 4px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--warning-bg);
+}
+
+.qa-pinned-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.qa-pinned-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qa-pinned-item .i {
+  color: var(--warning);
+}
+
+/* Danh sách tin */
+.qa-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.qa-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 460px;
+  max-height: 62vh;
+  padding: 18px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(99, 102, 241, .08) 1px, transparent 0) 0 0 / 22px 22px,
+    #fbfbfe;
+}
+
+.qa-fill .qa-messages {
+  flex: 1;
+  height: auto;
+  max-height: none;
+}
+
+.qa-older {
+  align-self: center;
+}
+
+.qa-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: auto;
+  padding: 24px 12px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.qa-state .i {
+  font-size: 28px;
+  color: var(--primary-300);
+}
+
+.qa-state.is-error .i {
+  color: var(--danger);
+}
+
+.qa .day-sep {
+  align-self: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.qa .msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 86%;
+}
+
+.qa .msg-body {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.qa .msg-name {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.qa .msg-name .badge {
+  height: 18px;
+  margin-left: 4px;
+  padding: 0 6px;
+  font-size: 10.5px;
+}
+
+.qa .msg-bubble {
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px 18px 18px 6px;
+  background: var(--surface);
+  font-size: 14.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.qa .msg-bubble a {
+  color: var(--primary-600);
+  text-decoration: underline;
+}
+
+.qa .msg.me {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+}
+
+.qa .msg.me .msg-body {
+  justify-items: end;
+}
+
+.qa .msg.me .msg-bubble {
+  border: 0;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--gradient-primary);
+  color: #fff;
+}
+
+.qa .msg.me .msg-bubble a {
+  color: #fff;
+}
+
+.qa .msg.is-deleted .msg-bubble {
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.qa .msg.is-pending .msg-bubble {
+  opacity: .65;
+}
+
+.qa .msg.is-failed .msg-bubble {
+  outline: 2px solid var(--danger);
+}
+
+.qa .msg.is-flash .msg-bubble {
+  animation: qa-flash 1.6s ease;
+}
+
+@keyframes qa-flash {
+  0%, 40% { box-shadow: 0 0 0 4px var(--warning-bg), 0 0 0 6px var(--warning); }
+  100% { box-shadow: none; }
+}
+
+/* Trích tin được trả lời */
+.qa-quote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 0;
+  border-left: 3px solid var(--primary-300);
+  border-radius: 8px;
+  background: var(--primary-50);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.qa-quote span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qa-quote.is-deleted {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Giờ, ghim, cảm xúc, menu */
+.qa-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.qa .msg.me .qa-meta {
+  justify-content: flex-end;
+}
+
+.qa-pin-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.qa-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.qa-chip {
+  min-height: 26px;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.qa-chip.mine {
+  border-color: var(--primary-300);
+  background: var(--primary-50);
+  color: var(--primary-700);
+  font-weight: 700;
+}
+
+.qa-chip:disabled {
+  cursor: default;
+}
+
+/* Menu tin và bảng cảm xúc: mở ngay dưới tin (không bị khung cuộn cắt) */
+.qa-tool {
+  position: static;
+}
+
+.qa-tool > summary {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--muted);
+  list-style: none;
+  cursor: pointer;
+}
+
+.qa-tool > summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa-tool > summary:hover,
+.qa-tool[open] > summary {
+  background: var(--surface-2);
+  color: var(--primary-700);
+}
+
+.qa-tool[open] {
+  display: flex;
+  flex-basis: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.qa .msg.me .qa-tool[open] {
+  align-items: flex-end;
+}
+
+.qa-tool-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.qa-tool-panel button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.qa-tool-panel button:hover {
+  background: var(--primary-50);
+  color: var(--primary-700);
+}
+
+.qa-tool-panel button.is-danger {
+  color: var(--danger);
+}
+
+.qa-emoji-panel button {
+  font-size: 18px;
+}
+
+.qa-failed-actions {
+  display: inline-flex;
+  gap: 6px;
+  color: var(--danger);
+}
+
+.qa-failed-actions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary-600);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Nút "Có tin mới" */
+.qa-new {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  box-shadow: var(--shadow);
+}
+
+/* Ô soạn tin */
+.qa-reply-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--primary-50);
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.qa-reply-bar span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qa-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.qa-composer textarea {
+  flex: 1;
+  min-height: 44px;
+  max-height: 140px;
+  padding: 10px 14px;
+  overflow-y: hidden;
+  border-radius: 14px;
+  background: var(--surface-2);
+  /* 16px: iPhone không tự phóng to khi bấm vào ô */
+  font-size: 16px;
+  line-height: 1.4;
+  resize: none;
+}
+
+.qa-count {
+  align-self: center;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.qa-count.is-over {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.qa-locked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 14px;
+  text-align: center;
+}
+
+.qa-note {
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--warning-bg);
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.qa-flash {
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.qa-flash.is-info {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.qa-flash button {
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Trang xem bài giảng: chỉ còn tab Hỏi đáp (Chương, Ghi chú chưa có backend) */
+.watch-tabs .tabs-nav label[hidden],
+.watch-tabs .tab-panel[hidden] {
+  display: none;
+}
+
+.watch-tabs .qa {
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .qa .msg {
+    max-width: 94%;
+  }
+
+  .qa-messages {
+    height: 420px;
+    max-height: 70vh;
+    padding: 14px 10px;
+  }
+
+  .qa-head,
+  .qa-composer,
+  .qa-reply-bar {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+}

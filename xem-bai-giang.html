@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="assets/css/themes.css">
   <link rel="stylesheet" href="assets/css/pages/lectures.css">
   <link rel="stylesheet" href="assets/css/pages/documents.css">
+  <link rel="stylesheet" href="assets/css/hoi-dap.css">
 </head>
 <!-- Chủ đề sự kiện: theme-giang-sinh | theme-trung-thu | theme-tet (bỏ class = mặc định) -->
 <body class="theme-giang-sinh">
@@ -231,15 +232,16 @@
               <div class="watch-tags" id="watch-tags" hidden></div>
             </div>
 
-            <!-- Chương, ghi chú, hỏi đáp: chưa có backend, ẩn, không xóa -->
-            <div class="tabs watch-tabs" hidden>
+            <!-- Hỏi đáp theo bài đăng (assets/js/hoi-dap.js), hiện khi đã tải bài.
+                 Chương, ghi chú: chưa có backend, ẩn, không xóa -->
+            <div class="tabs watch-tabs" id="qa-tabs" hidden>
               <div class="tabs-nav">
-                <label><input type="radio" name="watch-tab" checked><i class="i i-list-checks"></i>Nội dung bài học</label>
-                <label><input type="radio" name="watch-tab"><i class="i i-notebook-pen"></i>Ghi chú của tôi</label>
-                <label><input type="radio" name="watch-tab"><i class="i i-message-circle"></i>Hỏi đáp (18)</label>
+                <label hidden><input type="radio" name="watch-tab"><i class="i i-list-checks"></i>Nội dung bài học</label>
+                <label hidden><input type="radio" name="watch-tab"><i class="i i-notebook-pen"></i>Ghi chú của tôi</label>
+                <label><input type="radio" name="watch-tab" checked><i class="i i-message-circle"></i><span id="qa-tab-text">Hỏi đáp</span></label>
               </div>
               <div class="tab-panels">
-                <div class="tab-panel">
+                <div class="tab-panel" hidden>
                   <div class="chapter-list">
                     <div class="chapter done"><span class="time">00:00</span><div><b>Mở đầu &amp; mục tiêu bài học</b><small>Ôn lại dao động điều hòa</small></div><i class="i i-circle-check state"></i></div>
                     <div class="chapter done"><span class="time">04:12</span><div><b>Cấu tạo con lắc lò xo</b><small>Lò xo nhẹ, độ cứng k; vật nặng khối lượng m</small></div><i class="i i-circle-check state"></i></div>
@@ -250,28 +252,11 @@
                     <div class="chapter"><span class="time">42:00</span><div><b>Tổng kết</b><small>Sơ đồ tư duy cả bài</small></div><i class="i i-circle state"></i></div>
                   </div>
                 </div>
-                <div class="tab-panel">
+                <div class="tab-panel" hidden>
                   <div class="note-item"><span class="chapter-time"><span class="badge badge-warning">09:45</span></span><p>ma = −kx ⇒ x'' + ω²x = 0 với ω = √(k/m). Nhớ dấu trừ: lực đàn hồi luôn hướng về vị trí cân bằng.</p></div>
                   <div class="note-item"><span class="chapter-time"><span class="badge badge-warning">12:34</span></span><p>Chu kì T = 2π√(m/k) <b>không phụ thuộc biên độ A</b>, câu lý thuyết hay hỏi!</p></div>
                 </div>
-                <div class="tab-panel">
-                  <div class="qa-item">
-                    <span class="avatar avatar-sm av-4">NA</span>
-                    <div>
-                      <b>Nguyễn Ngọc Anh</b> <small>· 2 giờ trước · phút 12:50</small>
-                      <p>Cô ơi, nếu treo con lắc thẳng đứng thì chu kì có đổi không ạ?</p>
-                      <div class="qa-reply"><b>Cô Trần Thu Hà:</b> Không đổi em nhé, vẫn là T = 2π√(m/k). Chỉ có vị trí cân bằng dịch xuống một đoạn Δl₀ = mg/k.</div>
-                    </div>
-                  </div>
-                  <div class="qa-item">
-                    <span class="avatar avatar-sm av-5">LT</span>
-                    <div>
-                      <b>Lê Trịnh</b> <small>· Hôm qua · phút 33:40</small>
-                      <p>Bài tập 4 sao mình ra 0,314 s mà đáp án ghi 0,1π s ạ?</p>
-                      <div class="qa-reply"><b>Cô Trần Thu Hà:</b> Hai kết quả là một đấy em: 0,1π ≈ 0,314 s.</div>
-                    </div>
-                  </div>
-                </div>
+                <div class="tab-panel" id="qa-panel"></div>
               </div>
             </div>
           </div>
@@ -413,6 +398,7 @@
           </div>
         </div>
         <label class="switch"><input type="checkbox" id="edit-allow-download"><span class="switch-track"></span>Cho phép học sinh tải video và tài liệu kèm</label>
+        <label class="switch"><input type="checkbox" id="edit-allow-questions"><span class="switch-track"></span>Cho phép hỏi đáp dưới bài giảng</label>
       </div>
       <div class="modal-foot">
         <p class="publish-status" id="edit-status" aria-live="polite"></p>
@@ -504,6 +490,8 @@
   <script src="assets/js/api.js"></script>
   <!-- Hộp Sửa và nút Xóa của chủ bài (dùng chung với chi-tiet-tai-lieu.html) -->
   <script src="assets/js/sua-bai.js"></script>
+  <!-- Khối hỏi đáp dùng chung (realtime tự nạp khi cần) -->
+  <script src="assets/js/hoi-dap.js"></script>
   <!-- Xem bài giảng: trình phát, nhớ phút đã xem, tài liệu kèm, video cùng môn (GET /posts/:id) -->
   <script src="assets/js/xem-bai-giang.js"></script>
 </body>

@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/themes.css">
   <link rel="stylesheet" href="assets/css/pages/lectures.css">
+  <!-- Khối đang tải / lỗi / không có kết quả (.lib-state), phân trang: dùng chung với trang tài liệu -->
+  <link rel="stylesheet" href="assets/css/pages/documents.css">
 </head>
 <!-- Chủ đề sự kiện: theme-giang-sinh | theme-trung-thu | theme-tet (bỏ class = mặc định) -->
 <body class="theme-giang-sinh">
@@ -114,214 +116,104 @@
     </div>
   </div>
 
-  <main class="page">
+  <!-- Danh sách bài giảng: assets/js/bai-giang.js lấy GET /posts?kind=video. Bộ lọc ghi lên URL (?subject=ly&q=...&sort=views) -->
+  <main class="page lecture-page">
     <div class="container">
       <div class="page-head">
         <div>
           <nav class="breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><i class="i i-chevron-right"></i><span>Bài giảng</span></nav>
           <h1 class="page-title">Video bài giảng</h1>
-          <p class="page-desc">Bài giảng do giáo viên đăng và đã được quản trị viên duyệt. Hệ thống nhớ phút bạn đang xem ở từng video.</p>
+          <p class="page-desc">Bài giảng do giáo viên đăng. Hệ thống nhớ phút bạn đang xem ở từng video (lưu trên trình duyệt này).</p>
         </div>
         <div class="lecture-tools">
           <div class="input-icon">
             <i class="i i-search"></i>
-            <input class="input" type="search" placeholder="Tìm bài giảng..." aria-label="Tìm bài giảng">
+            <input class="input" type="search" id="lecture-q" maxlength="100" placeholder="Tìm bài giảng..." aria-label="Tìm bài giảng">
           </div>
-          <select class="select" aria-label="Sắp xếp">
-            <option>Mới nhất</option>
-            <option>Xem nhiều nhất</option>
-            <option>Ngắn nhất</option>
+          <select class="select" id="lecture-sort" aria-label="Sắp xếp">
+            <option value="newest">Mới nhất</option>
+            <option value="views">Xem nhiều nhất</option>
+            <!-- Chưa có backend: ẩn, không xóa -->
+            <option value="shortest" hidden disabled>Ngắn nhất</option>
           </select>
         </div>
       </div>
 
-      <!-- ========== Đang xem dở ========== -->
-      <section>
+      <!-- ========== Đang xem dở (localStorage "ktl.progress.<id>"), không có thì ẩn ========== -->
+      <section id="continue-section" hidden>
         <div class="section-head">
           <div>
             <h2 class="section-title"><i class="i i-history"></i>Tiếp tục xem</h2>
             <p class="section-sub">Đã lưu vị trí bạn dừng lại ở mỗi video.</p>
           </div>
-          <a class="link-more" href="ca-nhan.html#lich-su-xem">Lịch sử xem <i class="i i-arrow-right"></i></a>
+          <!-- Trang lịch sử xem chưa làm (MR-4): ẩn, không xóa -->
+          <a class="link-more" href="ca-nhan.html#lich-su-xem" hidden>Lịch sử xem <i class="i i-arrow-right"></i></a>
         </div>
-        <div class="continue-row">
+        <div class="continue-row" id="continue-row"></div>
+
+        <!-- Thẻ mẫu: assets/js/bai-giang.js nhân bản cho từng video xem dở -->
+        <template id="continue-template">
           <article class="continue-card">
-            <a class="video-thumb sub-ly" href="xem-bai-giang.html" aria-label="Xem tiếp Con lắc lò xo">
+            <a class="video-thumb" href="xem-bai-giang.html">
               <span class="play"><i class="i i-play"></i></span>
-              <span class="watch-progress"><span style="--value: 27.8%"></span></span>
+              <span class="watch-progress"><span></span></span>
             </a>
             <div>
-              <h3>Con lắc lò xo – Dao động điều hòa</h3>
-              <p>Dừng ở <b>12:34</b> / 45:10 · còn 33 phút</p>
-              <div class="progress accent"><span style="--value: 27.8%"></span></div>
+              <h3></h3>
+              <p>Dừng ở <b class="continue-at"></b> / <span class="continue-total"></span><span class="continue-left"></span></p>
+              <div class="progress accent"><span></span></div>
               <a class="btn btn-sm btn-soft" href="xem-bai-giang.html"><i class="i i-play"></i>Xem tiếp</a>
             </div>
           </article>
-          <article class="continue-card">
-            <a class="video-thumb sub-toan" href="xem-bai-giang.html" aria-label="Xem tiếp Hàm số mũ và logarit">
-              <span class="play"><i class="i i-play"></i></span>
-              <span class="watch-progress"><span style="--value: 73.5%"></span></span>
-            </a>
-            <div>
-              <h3>Hàm số mũ &amp; logarit – Dạng bài thường gặp</h3>
-              <p>Dừng ở <b>38:20</b> / 52:08 · còn 14 phút</p>
-              <div class="progress accent"><span style="--value: 73.5%"></span></div>
-              <a class="btn btn-sm btn-soft" href="xem-bai-giang.html"><i class="i i-play"></i>Xem tiếp</a>
-            </div>
-          </article>
-          <article class="continue-card">
-            <a class="video-thumb sub-hoa" href="xem-bai-giang.html" aria-label="Xem tiếp Este">
-              <span class="play"><i class="i i-play"></i></span>
-              <span class="watch-progress"><span style="--value: 16.4%"></span></span>
-            </a>
-            <div>
-              <h3>Este: phản ứng thủy phân</h3>
-              <p>Dừng ở <b>05:12</b> / 31:45 · còn 27 phút</p>
-              <div class="progress accent"><span style="--value: 16.4%"></span></div>
-              <a class="btn btn-sm btn-soft" href="xem-bai-giang.html"><i class="i i-play"></i>Xem tiếp</a>
-            </div>
-          </article>
-        </div>
+        </template>
       </section>
 
       <!-- ========== Tất cả bài giảng ========== -->
-      <section class="section">
+      <section class="section" id="lecture-results">
         <div class="section-head">
           <h2 class="section-title"><i class="i i-circle-play"></i>Tất cả bài giảng</h2>
+          <p class="results-count" id="results-count" aria-live="polite">Đang tải...</p>
         </div>
+        <!-- value = môn gửi lên GET /posts (rỗng = tất cả) -->
         <div class="subject-filter" role="radiogroup" aria-label="Lọc theo môn">
-          <label class="chip"><input type="radio" name="lecture-subject" checked>Tất cả</label>
-          <label class="chip"><input type="radio" name="lecture-subject">Toán</label>
-          <label class="chip"><input type="radio" name="lecture-subject">Vật lí</label>
-          <label class="chip"><input type="radio" name="lecture-subject">Hóa học</label>
-          <label class="chip"><input type="radio" name="lecture-subject">Sinh học</label>
-          <label class="chip"><input type="radio" name="lecture-subject">Ngữ văn</label>
-          <label class="chip"><input type="radio" name="lecture-subject">Tiếng Anh</label>
-          <label class="chip"><input type="radio" name="lecture-subject">Lịch sử</label>
+          <label class="chip"><input type="radio" name="lecture-subject" value="" checked>Tất cả</label>
+          <label class="chip"><input type="radio" name="lecture-subject" value="toan">Toán</label>
+          <label class="chip"><input type="radio" name="lecture-subject" value="ly">Vật lí</label>
+          <label class="chip"><input type="radio" name="lecture-subject" value="hoa">Hóa học</label>
+          <label class="chip"><input type="radio" name="lecture-subject" value="sinh">Sinh học</label>
+          <label class="chip"><input type="radio" name="lecture-subject" value="van">Ngữ văn</label>
+          <label class="chip"><input type="radio" name="lecture-subject" value="anh">Tiếng Anh</label>
+          <label class="chip"><input type="radio" name="lecture-subject" value="su">Lịch sử</label>
+          <label class="chip"><input type="radio" name="lecture-subject" value="dia">Địa lí</label>
+          <label class="chip"><input type="radio" name="lecture-subject" value="gdcd">GDCD</label>
+          <label class="chip"><input type="radio" name="lecture-subject" value="tin">Tin học</label>
+          <label class="chip"><input type="radio" name="lecture-subject" value="khac">Khác</label>
         </div>
 
-        <div class="video-grid">
-          <article class="video-card">
-            <a class="video-thumb sub-ly" href="xem-bai-giang.html">
-              <span class="badge badge-dark vt-subject">Vật lí 12</span>
-              <span class="vt-formula">T = 2π√(m/k)</span>
-              <span class="play"><i class="i i-play"></i></span>
-              <span class="vt-title">Con lắc lò xo</span>
-              <span class="badge badge-dark duration">45:10</span>
-              <span class="watch-progress"><span style="--value: 27.8%"></span></span>
-            </a>
-            <div>
-              <h3 class="video-title"><a href="xem-bai-giang.html">Con lắc lò xo – Dao động điều hòa (Bài 3)</a></h3>
-              <p class="video-meta"><span class="avatar avatar-xs av-4">TH</span>Cô Trần Thu Hà · 15,2k lượt xem</p>
-              <span class="video-resume"><i class="i i-history"></i>Đã xem tới 12:34</span>
-            </div>
-          </article>
-          <article class="video-card">
-            <a class="video-thumb sub-toan" href="xem-bai-giang.html">
-              <span class="badge badge-dark vt-subject">Toán 12</span>
-              <span class="vt-formula">log<sub>a</sub>(xy)</span>
-              <span class="play"><i class="i i-play"></i></span>
-              <span class="vt-title">Hàm số mũ &amp; logarit</span>
-              <span class="badge badge-dark duration">52:08</span>
-              <span class="watch-progress"><span style="--value: 73.5%"></span></span>
-            </a>
-            <div>
-              <h3 class="video-title"><a href="xem-bai-giang.html">Hàm số mũ &amp; logarit – Dạng bài thường gặp</a></h3>
-              <p class="video-meta"><span class="avatar avatar-xs av-1">NN</span>Thầy Nguyễn Hoàng Nam · 21,8k lượt xem</p>
-              <span class="video-resume"><i class="i i-history"></i>Đã xem tới 38:20</span>
-            </div>
-          </article>
-          <article class="video-card">
-            <a class="video-thumb sub-ly" href="xem-bai-giang.html">
-              <span class="badge badge-dark vt-subject">Vật lí 12 · Mới</span>
-              <span class="vt-formula">λ = v / f</span>
-              <span class="play"><i class="i i-play"></i></span>
-              <span class="vt-title">Sóng cơ – Giao thoa sóng</span>
-              <span class="badge badge-dark duration">50:40</span>
-            </a>
-            <div>
-              <h3 class="video-title"><a href="xem-bai-giang.html">Sóng cơ – Giao thoa sóng (Bài 8)</a></h3>
-              <p class="video-meta"><span class="avatar avatar-xs av-4">TH</span>Cô Trần Thu Hà · 2,1k lượt xem</p>
-            </div>
-          </article>
-          <article class="video-card">
-            <a class="video-thumb sub-hoa" href="xem-bai-giang.html">
-              <span class="badge badge-dark vt-subject">Hóa 12</span>
-              <span class="vt-formula">RCOOR'</span>
-              <span class="play"><i class="i i-play"></i></span>
-              <span class="vt-title">Phản ứng thủy phân este</span>
-              <span class="badge badge-dark duration">31:45</span>
-              <span class="watch-progress"><span style="--value: 16.4%"></span></span>
-            </a>
-            <div>
-              <h3 class="video-title"><a href="xem-bai-giang.html">Este: phản ứng thủy phân trong môi trường axit và kiềm</a></h3>
-              <p class="video-meta"><span class="avatar avatar-xs av-3">LP</span>Cô Lê Mai Phương · 9,4k lượt xem</p>
-              <span class="video-resume"><i class="i i-history"></i>Đã xem tới 05:12</span>
-            </div>
-          </article>
-          <article class="video-card">
-            <a class="video-thumb sub-anh" href="xem-bai-giang.html">
-              <span class="badge badge-dark vt-subject">Tiếng Anh</span>
-              <span class="vt-formula">have + V3</span>
-              <span class="play"><i class="i i-play"></i></span>
-              <span class="vt-title">Thì hiện tại hoàn thành</span>
-              <span class="badge badge-dark duration">28:30</span>
-            </a>
-            <div>
-              <h3 class="video-title"><a href="xem-bai-giang.html">Thì hiện tại hoàn thành &amp; các dấu hiệu nhận biết</a></h3>
-              <p class="video-meta"><span class="avatar avatar-xs av-5">PT</span>Cô Phạm Thanh Tâm · 12,1k lượt xem</p>
-            </div>
-          </article>
-          <article class="video-card">
-            <a class="video-thumb sub-sinh" href="xem-bai-giang.html">
-              <span class="badge badge-dark vt-subject">Sinh 12</span>
-              <span class="vt-formula">AaBb × AaBb</span>
-              <span class="play"><i class="i i-play"></i></span>
-              <span class="vt-title">Quy luật phân li độc lập</span>
-              <span class="badge badge-dark duration">47:22</span>
-            </a>
-            <div>
-              <h3 class="video-title"><a href="xem-bai-giang.html">Quy luật phân li độc lập của Menđen</a></h3>
-              <p class="video-meta"><span class="avatar avatar-xs av-6">VL</span>Thầy Vũ Đức Long · 8,7k lượt xem</p>
-            </div>
-          </article>
-          <article class="video-card">
-            <a class="video-thumb sub-van" href="xem-bai-giang.html">
-              <span class="badge badge-dark vt-subject">Ngữ văn 12</span>
-              <span class="vt-formula">≈ 200 chữ</span>
-              <span class="play"><i class="i i-play"></i></span>
-              <span class="vt-title">Nghị luận xã hội</span>
-              <span class="badge badge-dark duration">40:05</span>
-            </a>
-            <div>
-              <h3 class="video-title"><a href="xem-bai-giang.html">Kỹ năng viết đoạn nghị luận xã hội 200 chữ</a></h3>
-              <p class="video-meta"><span class="avatar avatar-xs av-7">ĐQ</span>Thầy Đỗ Minh Quân · 11,3k lượt xem</p>
-            </div>
-          </article>
-          <article class="video-card">
-            <a class="video-thumb sub-su" href="xem-bai-giang.html">
-              <span class="badge badge-dark vt-subject">Lịch sử 12</span>
-              <span class="vt-formula">1954</span>
-              <span class="play"><i class="i i-play"></i></span>
-              <span class="vt-title">Chiến dịch Điện Biên Phủ</span>
-              <span class="badge badge-dark duration">35:12</span>
-            </a>
-            <div>
-              <h3 class="video-title"><a href="xem-bai-giang.html">Chiến dịch Điện Biên Phủ 1954 – Diễn biến &amp; ý nghĩa</a></h3>
-              <p class="video-meta"><span class="avatar avatar-xs av-2">HS</span>Thầy Hoàng Văn Sơn · 6,5k lượt xem</p>
-            </div>
-          </article>
-        </div>
+        <!-- Đang tải / lỗi / không có kết quả -->
+        <div class="lib-state" id="lecture-state" role="status" hidden></div>
 
-        <nav class="pagination" aria-label="Phân trang">
-          <a href="#" aria-label="Trang trước"><i class="i i-chevron-left"></i></a>
-          <a href="#" aria-current="page">1</a>
-          <a href="#">2</a>
-          <a href="#">3</a>
-          <a href="#">…</a>
-          <a href="#">400</a>
-          <a href="#" aria-label="Trang sau"><i class="i i-chevron-right"></i></a>
-        </nav>
+        <div class="video-grid" id="video-grid"></div>
+
+        <!-- Thẻ mẫu: assets/js/bai-giang.js nhân bản cho từng video -->
+        <template id="video-card-template">
+          <article class="video-card">
+            <a class="video-thumb" href="xem-bai-giang.html">
+              <span class="badge badge-dark vt-subject"></span>
+              <span class="play"><i class="i i-play"></i></span>
+              <span class="vt-title"></span>
+              <span class="badge badge-dark duration"></span>
+              <span class="watch-progress"><span></span></span>
+            </a>
+            <div>
+              <h3 class="video-title"><a href="xem-bai-giang.html"></a></h3>
+              <p class="video-meta"><span class="avatar avatar-xs av-1"></span><span class="video-meta-text"></span></p>
+              <span class="video-resume"><i class="i i-history"></i><span class="video-resume-text"></span></span>
+            </div>
+          </article>
+        </template>
+
+        <nav class="pagination" id="pagination" aria-label="Phân trang" hidden></nav>
       </section>
     </div>
   </main>
@@ -406,5 +298,7 @@
   </div>
   <!-- Hiện tài khoản Google đã đăng nhập trên thanh đầu trang -->
   <script src="assets/js/api.js"></script>
+  <!-- Danh sách bài giảng, "Tiếp tục xem" (GET /posts?kind=video, localStorage) -->
+  <script src="assets/js/bai-giang.js"></script>
 </body>
 </html>

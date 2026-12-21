@@ -227,6 +227,54 @@
       });
   }
 
+  /* ---------- Tiến độ xem video (lưu trên trình duyệt này) ----------
+     localStorage "ktl.progress.<id>" = { t: giây đã xem, d: thời lượng, title, subject, updatedAt, done }
+     done = đã từng xem quá 95% (giữ nguyên khi xem lại từ đầu). */
+
+  var PROGRESS_KEY = "ktl.progress.";
+  var WATCHED_RATIO = 0.95;
+
+  function getProgress(id) {
+    try {
+      var value = JSON.parse(localStorage.getItem(PROGRESS_KEY + id) || "null");
+      if (value && typeof value.t === "number" && value.d > 0) return value;
+    } catch (e) { /* dữ liệu hỏng thì coi như chưa xem */ }
+    return null;
+  }
+
+  function saveProgress(id, value) {
+    try {
+      localStorage.setItem(PROGRESS_KEY + id, JSON.stringify(value));
+    } catch (e) { /* bộ nhớ trình duyệt đầy: bỏ qua */ }
+  }
+
+  function removeProgress(id) {
+    localStorage.removeItem(PROGRESS_KEY + id);
+  }
+
+  // Mọi video đã lưu tiến độ, mới nhất trước: [{ id, t, d, title, subject, updatedAt, done }]
+  function listProgress() {
+    var items = [];
+    for (var index = 0; index < localStorage.length; index++) {
+      var key = localStorage.key(index);
+      if (!key || key.indexOf(PROGRESS_KEY) !== 0) continue;
+      var id = key.slice(PROGRESS_KEY.length);
+      var value = getProgress(id);
+      if (value) items.push(Object.assign({ id: id }, value));
+    }
+    return items.sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+  }
+
+  // Phần đã xem, từ 0 tới 1
+  function progressRatio(value) {
+    return value && value.d > 0 ? Math.max(0, Math.min(1, value.t / value.d)) : 0;
+  }
+
+  // Đã xem hết: từng xem quá 95%
+  function isWatched(value) {
+    return Boolean(value && (value.done || progressRatio(value) >= WATCHED_RATIO));
+  }
+
   /* ---------- Định dạng hiển thị ---------- */
 
   // Số thập phân kiểu Việt: 1.4 → "1,4"; bỏ ",0"
@@ -372,6 +420,15 @@
     formatNumber: formatNumber,
     timeAgo: timeAgo,
     fileIcon: fileIcon,
+    progress: {
+      WATCHED_RATIO: WATCHED_RATIO,
+      get: getProgress,
+      save: saveProgress,
+      remove: removeProgress,
+      list: listProgress,
+      ratio: progressRatio,
+      isWatched: isWatched,
+    },
   };
 
   if (document.readyState === "loading") {

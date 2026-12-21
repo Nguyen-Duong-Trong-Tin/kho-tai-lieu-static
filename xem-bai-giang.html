@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Con lắc lò xo – Dao động điều hòa · Kho Tài Liệu</title>
+  <!-- assets/js/xem-bai-giang.js đổi thành tiêu đề bài giảng -->
+  <title>Xem bài giảng · Kho Tài Liệu</title>
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/icons.css">
@@ -115,20 +116,27 @@
     </div>
   </div>
 
-  <main class="page">
+  <!-- ?id=<id>: assets/js/xem-bai-giang.js lấy bài từ GET /posts/:id rồi điền vào các ô có id bên dưới -->
+  <main class="page watch-page">
     <div class="container">
       <nav class="breadcrumb" aria-label="Đường dẫn">
         <a href="index.html">Trang chủ</a><i class="i i-chevron-right"></i>
         <a href="bai-giang.html">Bài giảng</a><i class="i i-chevron-right"></i>
-        <a href="bai-giang.html">Vật lí 12</a><i class="i i-chevron-right"></i>
-        <span>Con lắc lò xo</span>
+        <a href="bai-giang.html" id="crumb-subject" hidden></a><i class="i i-chevron-right" id="crumb-subject-sep" hidden></i>
+        <span id="crumb-title">Xem bài giảng</span>
       </nav>
 
-      <div class="watch-layout" style="margin-top: 16px">
+      <!-- Đang tải / không tìm thấy / lỗi -->
+      <div class="lib-state watch-state" id="watch-state" role="status">
+        <i class="i i-circle-play"></i><b>Đang tải bài giảng...</b>
+      </div>
+
+      <div class="watch-layout" id="watch-body" style="margin-top: 16px" hidden>
         <section>
-          <!-- ========== Trình phát video (giả lập) ========== -->
-          <div class="player">
-            <div class="player-screen">
+          <!-- ========== Trình phát video ========== -->
+          <div class="player is-real">
+            <!-- Khung hình và camera giả lập: đã thay bằng <video> thật, ẩn đi -->
+            <div class="player-screen" hidden>
               <div>
                 <p class="slide-kicker">Chương 1 · Dao động cơ</p>
                 <h2 class="slide-title">Bài 3. Con lắc lò xo</h2>
@@ -146,18 +154,24 @@
               </svg>
             </div>
 
-            <span class="teacher-cam"><span class="rec-dot"></span><span class="avatar avatar-xs av-4">TH</span>Cô Trần Thu Hà</span>
+            <span class="teacher-cam" hidden><span class="rec-dot"></span><span class="avatar avatar-xs av-4">TH</span>Cô Trần Thu Hà</span>
 
-            <!-- Hệ thống nhớ phút đã xem của riêng học sinh này -->
-            <div class="resume-toast">
+            <video class="player-video" id="player-video" controls preload="metadata" playsinline></video>
+
+            <!-- Không phát được video (thử lấy link mới 1 lần vẫn lỗi) -->
+            <div class="player-error" id="player-error" role="alert" hidden></div>
+
+            <!-- Hệ thống nhớ phút đã xem trên trình duyệt này (localStorage "ktl.progress.<id>") -->
+            <div class="resume-toast" id="resume-toast" hidden>
               <i class="i i-history"></i>
-              <span>Lần trước bạn dừng ở <b>12:34</b></span>
-              <a class="btn btn-sm btn-primary" href="#">Xem tiếp</a>
-              <a class="btn btn-sm btn-ghost" href="#">Từ đầu</a>
+              <span>Đang xem tiếp từ <b id="resume-at"></b></span>
+              <button class="btn btn-sm btn-primary" type="button" id="resume-restart">Xem từ đầu</button>
+              <button class="btn btn-sm btn-ghost" type="button" id="resume-close" aria-label="Đóng"><i class="i i-x"></i></button>
             </div>
 
+            <!-- Thanh điều khiển giả: <video controls> đã có sẵn, ẩn đi; chỉ giữ nút "Tài liệu" (góc trên bên phải) -->
             <div class="player-controls">
-              <div class="timeline-bar" aria-label="Thanh thời gian">
+              <div class="timeline-bar" aria-label="Thanh thời gian" hidden>
                 <span class="buffered"></span>
                 <span class="played"></span>
                 <span class="tick" style="left: 9.3%"></span>
@@ -169,41 +183,55 @@
                 <span class="handle"></span>
               </div>
               <div class="controls-row">
-                <button class="ctrl" type="button" aria-label="Phát"><i class="i i-play"></i></button>
-                <button class="ctrl hide-sm" type="button" aria-label="Lùi 10 giây"><i class="i i-rotate-ccw"></i></button>
-                <button class="ctrl hide-sm" type="button" aria-label="Tiến 10 giây"><i class="i i-rotate-cw"></i></button>
-                <button class="ctrl" type="button" aria-label="Âm lượng"><i class="i i-volume-2"></i></button>
-                <span class="ctrl-time">12:34 / 45:10</span>
-                <span class="ctrl-spacer"></span>
-                <!-- Mở tài liệu trong cửa sổ nhỏ ngay trên video -->
-                <button class="ctrl ctrl-doc" type="button" popovertarget="pip-doc"><i class="i i-picture-in-picture-2"></i>Tài liệu</button>
-                <button class="ctrl hide-sm" type="button">1x</button>
-                <button class="ctrl hide-sm" type="button" aria-label="Phụ đề"><i class="i i-captions"></i></button>
-                <button class="ctrl" type="button" aria-label="Cài đặt"><i class="i i-settings"></i></button>
-                <button class="ctrl" type="button" aria-label="Toàn màn hình"><i class="i i-maximize"></i></button>
+                <button class="ctrl" type="button" aria-label="Phát" hidden><i class="i i-play"></i></button>
+                <button class="ctrl hide-sm" type="button" aria-label="Lùi 10 giây" hidden><i class="i i-rotate-ccw"></i></button>
+                <button class="ctrl hide-sm" type="button" aria-label="Tiến 10 giây" hidden><i class="i i-rotate-cw"></i></button>
+                <button class="ctrl" type="button" aria-label="Âm lượng" hidden><i class="i i-volume-2"></i></button>
+                <span class="ctrl-time" hidden>12:34 / 45:10</span>
+                <span class="ctrl-spacer" hidden></span>
+                <!-- Mở tài liệu kèm trong cửa sổ nhỏ ngay trên video; không có tài liệu kèm thì ẩn -->
+                <button class="ctrl ctrl-doc" type="button" id="doc-toggle" aria-controls="pip-doc" hidden><i class="i i-picture-in-picture-2"></i>Tài liệu</button>
+                <button class="ctrl hide-sm" type="button" hidden>1x</button>
+                <button class="ctrl hide-sm" type="button" aria-label="Phụ đề" hidden><i class="i i-captions"></i></button>
+                <button class="ctrl" type="button" aria-label="Cài đặt" hidden><i class="i i-settings"></i></button>
+                <button class="ctrl" type="button" aria-label="Toàn màn hình" hidden><i class="i i-maximize"></i></button>
               </div>
             </div>
           </div>
 
           <!-- ========== Thông tin bài giảng ========== -->
           <div class="watch-info">
-            <h1>Con lắc lò xo – Dao động điều hòa (Bài 3)</h1>
+            <h1 id="watch-title"></h1>
             <div class="watch-meta">
               <div class="teacher-line">
-                <span class="avatar av-4">TH</span>
-                <div><b>Cô Trần Thu Hà</b><small>Giáo viên Vật lí · 15.204 lượt xem · đăng 05/11/2026</small></div>
-                <span class="badge badge-success"><i class="i i-badge-check"></i>Đã duyệt</span>
+                <span class="avatar av-1" id="owner-avatar"></span>
+                <!-- Môn · lớp · lượt xem · ngày đăng -->
+                <div><b id="owner-name"></b><small id="watch-sub"></small></div>
+                <span class="badge badge-warning" id="private-badge" hidden><i class="i i-lock"></i>Chỉ mình tôi</span>
               </div>
               <div class="watch-actions">
-                <span class="live-badge"><span class="live-dot"></span>24 bạn đang xem</span>
-                <button class="btn btn-sm" type="button"><i class="i i-bookmark"></i>Lưu</button>
-                <button class="btn btn-sm" type="button"><i class="i i-share-2"></i>Chia sẻ</button>
+                <!-- Chưa có backend: ẩn, không xóa -->
+                <span class="live-badge" hidden><span class="live-dot"></span>24 bạn đang xem</span>
+                <button class="btn btn-sm" type="button" hidden><i class="i i-bookmark"></i>Lưu</button>
+                <button class="btn btn-sm" type="button" id="download-video" hidden><i class="i i-download"></i>Tải video</button>
+                <button class="btn btn-sm" type="button" id="share-copy"><i class="i i-share-2"></i>Chia sẻ</button>
+                <!-- Chỉ chủ bài thấy -->
+                <button class="btn btn-sm" type="button" id="edit-open" hidden><i class="i i-pencil"></i>Sửa</button>
+                <button class="btn btn-sm btn-danger" type="button" id="delete-post" hidden><i class="i i-trash-2"></i>Xóa</button>
                 <a class="btn btn-sm btn-soft" href="tro-ly-ai.html"><i class="i i-sparkles"></i>Hỏi AI về bài này</a>
               </div>
             </div>
+            <!-- Đã sao chép liên kết / lỗi khi tải video -->
+            <p class="watch-status" id="watch-status" role="status" hidden></p>
 
-            <!-- Tab chỉ dùng CSS -->
-            <div class="tabs watch-tabs">
+            <!-- Mô tả và thẻ (bấm thẻ = tìm bài giảng theo thẻ đó) -->
+            <div class="watch-desc" id="watch-desc" hidden>
+              <p id="watch-desc-text" hidden></p>
+              <div class="watch-tags" id="watch-tags" hidden></div>
+            </div>
+
+            <!-- Chương, ghi chú, hỏi đáp: chưa có backend, ẩn, không xóa -->
+            <div class="tabs watch-tabs" hidden>
               <div class="tabs-nav">
                 <label><input type="radio" name="watch-tab" checked><i class="i i-list-checks"></i>Nội dung bài học</label>
                 <label><input type="radio" name="watch-tab"><i class="i i-notebook-pen"></i>Ghi chú của tôi</label>
@@ -250,34 +278,42 @@
 
         <!-- ========== Cột phải ========== -->
         <aside class="watch-side">
-          <!-- Tiến độ đã xem (lưu riêng cho từng học sinh, từng video) -->
+          <!-- Tiến độ đã xem (lưu trên trình duyệt này, từng video) -->
           <div class="card">
             <div class="progress-ring-wrap">
-              <div class="progress-ring"><div><b>28%</b><small>đã xem</small></div></div>
+              <div class="progress-ring" id="progress-ring"><div><b id="progress-percent">0%</b><small>đã xem</small></div></div>
               <div>
                 <h3>Tiến độ của bạn</h3>
-                <p>Đã xem tới <b>12:34</b> / 45:10</p>
-                <p>Hoàn thành 3/7 phần nội dung</p>
+                <p id="progress-text">Chưa xem</p>
+                <!-- Chưa có chương: ẩn, không xóa -->
+                <p hidden>Hoàn thành 3/7 phần nội dung</p>
               </div>
             </div>
             <p class="save-note"><i class="i i-cloud-check"></i>Tự động lưu vị trí xem mỗi 5 giây</p>
           </div>
 
-          <!-- Tài liệu đi kèm video -->
-          <div class="card">
+          <!-- Tài liệu đi kèm video, không có thì ẩn -->
+          <div class="card" id="attach-card" hidden>
             <div class="card-head"><h2 class="card-title"><i class="i i-paperclip"></i>Tài liệu kèm bài giảng</h2></div>
-            <div class="attach-doc">
-              <span class="file-icon">PDF</span>
-              <div><b>Tổng hợp công thức Con lắc lò xo</b><small>6 trang · 1,2 MB</small></div>
-            </div>
-            <div class="attach-actions">
-              <button class="btn btn-sm btn-primary" type="button" popovertarget="pip-doc"><i class="i i-picture-in-picture-2"></i>Mở cửa sổ nhỏ</button>
-              <a class="btn btn-sm" href="chi-tiet-tai-lieu.html"><i class="i i-download"></i>Tải xuống</a>
-            </div>
+            <div id="attach-list"></div>
+            <template id="attach-template">
+              <div class="attach-item">
+                <div class="attach-doc">
+                  <span class="file-icon"></span>
+                  <div><b></b><small></small></div>
+                </div>
+                <div class="attach-actions">
+                  <button class="btn btn-sm btn-primary" type="button" data-action="open"><i class="i i-picture-in-picture-2"></i>Mở cửa sổ nhỏ</button>
+                  <button class="btn btn-sm" type="button" data-action="download"><i class="i i-download"></i>Tải xuống</button>
+                </div>
+              </div>
+            </template>
+            <!-- "Người đăng không cho tải xuống" hoặc lỗi khi tải -->
+            <p class="download-status" id="attach-status" role="status" hidden></p>
           </div>
 
-          <!-- Đang xem cùng -->
-          <div class="card">
+          <!-- Đang xem cùng: chưa có backend, ẩn, không xóa -->
+          <div class="card" hidden>
             <div class="watching-now">
               <div>
                 <span class="live-badge"><span class="live-dot"></span>24 bạn đang xem</span>
@@ -292,50 +328,97 @@
             </div>
           </div>
 
-          <!-- Danh sách phát -->
-          <div class="card">
-            <div class="card-head"><h2 class="card-title"><i class="i i-list-video"></i>Chương 1 · Dao động cơ</h2><span class="badge">5 bài</span></div>
-            <div class="playlist">
-              <a class="pl-item" href="xem-bai-giang.html"><span class="pl-no"><i class="i i-circle-check" style="color: var(--success)"></i></span><span class="video-thumb sub-ly"><span class="badge badge-dark duration">38:20</span><span class="watch-progress"><span style="--value: 100%"></span></span></span><span><b>Dao động điều hòa</b><small>Đã xem hết</small></span></a>
-              <a class="pl-item" href="xem-bai-giang.html"><span class="pl-no"><i class="i i-circle-check" style="color: var(--success)"></i></span><span class="video-thumb sub-ly"><span class="badge badge-dark duration">41:05</span><span class="watch-progress"><span style="--value: 100%"></span></span></span><span><b>Con lắc đơn</b><small>Đã xem hết</small></span></a>
-              <a class="pl-item active" href="xem-bai-giang.html"><span class="pl-no">3</span><span class="video-thumb sub-ly"><span class="badge badge-dark duration">45:10</span><span class="watch-progress"><span style="--value: 27.8%"></span></span></span><span><b>Con lắc lò xo</b><small>Đang xem · 12:34</small></span></a>
-              <a class="pl-item" href="xem-bai-giang.html"><span class="pl-no">4</span><span class="video-thumb sub-ly"><span class="badge badge-dark duration">33:48</span></span><span><b>Dao động tắt dần – Cộng hưởng</b><small>Chưa xem</small></span></a>
-              <a class="pl-item" href="xem-bai-giang.html"><span class="pl-no">5</span><span class="video-thumb sub-ly"><span class="badge badge-dark duration">39:30</span></span><span><b>Tổng hợp dao động</b><small>Chưa xem</small></span></a>
-            </div>
+          <!-- Video cùng môn (trừ video đang xem), không có thì ẩn -->
+          <div class="card" id="playlist-card" hidden>
+            <div class="card-head"><h2 class="card-title"><i class="i i-list-video"></i><span id="playlist-title">Cùng môn</span></h2><span class="badge" id="playlist-count"></span></div>
+            <div class="playlist" id="playlist"></div>
+            <template id="playlist-template">
+              <a class="pl-item" href="xem-bai-giang.html"><span class="pl-no"></span><span class="video-thumb"><span class="badge badge-dark duration"></span><span class="watch-progress"><span></span></span></span><span><b></b><small></small></span></a>
+            </template>
           </div>
         </aside>
       </div>
     </div>
 
-    <!-- ========== Cửa sổ nhỏ hiển thị tài liệu trên video ==========
-         popover="manual": không tự đóng khi bấm chỗ khác, kéo góc dưới phải để đổi kích thước -->
+    <!-- ========== Cửa sổ nhỏ hiển thị tài liệu kèm trên video ==========
+         popover="manual": không tự đóng khi bấm chỗ khác, kéo góc dưới phải để đổi kích thước.
+         Tài liệu chỉ nạp khi mở cửa sổ (đỡ tốn lượt tải của kho) -->
     <div id="pip-doc" class="pip-window" popover="manual">
       <div class="pip-head">
         <i class="i i-file-text"></i>
-        <div><b>Tổng hợp công thức Con lắc lò xo</b><small>Trang 2 / 6 · đồng bộ với phút 12:34</small></div>
-        <a class="icon-btn" href="chi-tiet-tai-lieu.html" aria-label="Mở toàn trang"><i class="i i-maximize-2"></i></a>
+        <div><b id="pip-title"></b><small id="pip-meta"></small></div>
+        <a class="icon-btn" id="pip-open" href="#" target="_blank" rel="noopener" aria-label="Mở trong tab mới"><i class="i i-maximize-2"></i></a>
         <button class="icon-btn" type="button" popovertarget="pip-doc" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
       </div>
-      <div class="pip-body">
-        <article class="paper">
-          <p class="paper-title" style="margin-top: 0">Con lắc lò xo</p>
-          <p class="paper-sub">Tóm tắt công thức – Cô Trần Thu Hà</p>
-          <h4>1. Chu kì, tần số</h4>
-          <div class="formula-row"><span>Tần số góc</span><span>ω = √(k/m)</span></div>
-          <div class="formula-row"><span>Chu kì</span><span>T = 2π√(m/k)</span></div>
-          <div class="formula-row"><span>Tần số</span><span>f = (1/2π)·√(k/m)</span></div>
-          <h4>2. Phương trình dao động</h4>
-          <div class="formula-row"><span>Li độ</span><span>x = A cos(ωt + φ)</span></div>
-          <div class="formula-row"><span>Vận tốc cực đại</span><span>v<sub>max</sub> = ωA</span></div>
-          <div class="formula-row"><span>Gia tốc cực đại</span><span>a<sub>max</sub> = ω²A</span></div>
-          <h4>3. Năng lượng</h4>
-          <div class="formula-row"><span>Cơ năng</span><span>W = ½kA²</span></div>
-          <h4>Ví dụ</h4>
-          <p>Con lắc có k = 100 N/m, m = 250 g. Chu kì: T = 2π√(0,25/100) = 0,1π ≈ 0,314 s.</p>
-        </article>
+      <!-- Nhiều tài liệu kèm: chọn tài liệu -->
+      <div class="pip-pick" id="pip-pick-row" hidden>
+        <select class="select" id="pip-pick" aria-label="Chọn tài liệu kèm"></select>
       </div>
-      <div class="pip-foot"><span><i class="i i-grip"></i> Kéo góc để đổi kích thước</span><span>Phút 12:34 ↔ Trang 2</span></div>
+      <p class="viewer-note" id="pip-note" hidden></p>
+      <!-- pdf: <iframe>; ảnh: <img>; Word, PowerPoint, Excel: Office viewer (giống chi-tiet-tai-lieu.html) -->
+      <div class="pip-body" id="pip-body"></div>
+      <div class="pip-foot">
+        <span><i class="i i-grip"></i> Kéo góc để đổi kích thước</span>
+        <button class="btn btn-sm" type="button" id="pip-download" hidden><i class="i i-download"></i>Tải xuống</button>
+      </div>
     </div>
+
+    <!-- ========== Hộp Sửa (chỉ chủ bài): PATCH /posts/:id, code ở assets/js/sua-bai.js ========== -->
+    <!-- Danh sách môn, lớp: điền theo GET /uploads/config -->
+    <form id="edit-modal" class="modal edit-modal" popover novalidate>
+      <div class="modal-head">
+        <h3><i class="i i-pencil"></i>Sửa bài giảng</h3>
+        <button class="icon-btn" type="button" popovertarget="edit-modal" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="label" for="edit-title">Tiêu đề</label>
+          <input class="input" id="edit-title" maxlength="200" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="label" for="edit-desc">Mô tả <small class="hint">(không bắt buộc)</small></label>
+          <textarea class="textarea" id="edit-desc" maxlength="5000"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label class="label" for="edit-subject">Môn</label>
+            <select class="select" id="edit-subject"></select>
+          </div>
+          <div class="field">
+            <label class="label" for="edit-grade">Lớp</label>
+            <select class="select" id="edit-grade"><option value="">Không chọn</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="edit-tag">Thẻ <small class="hint">(Enter hoặc dấu phẩy để thêm, tối đa 10 thẻ)</small></label>
+          <div class="tag-input" id="edit-tag-box">
+            <input id="edit-tag" maxlength="30" placeholder="VD: thptqg" autocomplete="off">
+          </div>
+          <p class="upload-error" id="edit-tag-error" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <span class="label">Ai được xem?</span>
+          <div class="access-options">
+            <label class="radio-card">
+              <input type="radio" name="edit-access" id="edit-access-public" value="public">
+              <span class="rc-icon"><i class="i i-globe"></i></span>
+              <span><b>Tất cả học sinh</b><small>Hiện trong danh sách bài giảng</small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="edit-access" id="edit-access-private" value="private">
+              <span class="rc-icon"><i class="i i-lock"></i></span>
+              <span><b>Chỉ mình tôi</b><small>Người khác không thấy, kể cả khi có liên kết</small></span>
+            </label>
+          </div>
+        </div>
+        <label class="switch"><input type="checkbox" id="edit-allow-download"><span class="switch-track"></span>Cho phép học sinh tải video và tài liệu kèm</label>
+      </div>
+      <div class="modal-foot">
+        <p class="publish-status" id="edit-status" aria-live="polite"></p>
+        <button class="btn" type="button" popovertarget="edit-modal" popovertargetaction="hide">Hủy</button>
+        <button class="btn btn-primary" type="submit" id="edit-save"><i class="i i-save"></i>Lưu thay đổi</button>
+      </div>
+    </form>
   </main>
 
   <footer class="site-footer">
@@ -418,5 +501,9 @@
   </div>
   <!-- Hiện tài khoản Google đã đăng nhập trên thanh đầu trang -->
   <script src="assets/js/api.js"></script>
+  <!-- Hộp Sửa và nút Xóa của chủ bài (dùng chung với chi-tiet-tai-lieu.html) -->
+  <script src="assets/js/sua-bai.js"></script>
+  <!-- Xem bài giảng: trình phát, nhớ phút đã xem, tài liệu kèm, video cùng môn (GET /posts/:id) -->
+  <script src="assets/js/xem-bai-giang.js"></script>
 </body>
 </html>

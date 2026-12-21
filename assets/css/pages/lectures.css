@@ -792,6 +792,203 @@
   font-size: 12px;
 }
 
+/* ===================== Dữ liệu thật (bai-giang.js, xem-bai-giang.js) ===================== */
+
+/* Phần ẩn bằng thuộc tính hidden (thắng display của class) */
+.lecture-page [hidden],
+.watch-page [hidden] {
+  display: none !important;
+}
+
+.lecture-page .section-head .results-count {
+  margin: 0;
+}
+
+.lecture-page .lib-state {
+  margin-bottom: 20px;
+}
+
+.video-grid.is-loading {
+  opacity: .5;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+
+/* Ảnh bìa video (thumbnailUrl) nằm dưới nhãn môn, thời lượng, thanh đã xem */
+.video-thumb > .vt-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tiêu đề dài trên nền màu: tối đa 3 dòng */
+.lecture-page .video-thumb .vt-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+.pl-no .i-circle-check {
+  color: var(--success);
+}
+
+.watch-state {
+  margin: 16px 0 24px;
+}
+
+/* Trình phát thật */
+.player-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  object-fit: contain;
+}
+
+/* Thanh điều khiển giả đã ẩn, chỉ còn nút "Tài liệu" ở góc trên bên phải */
+.player.is-real .player-controls {
+  top: 12px;
+  right: 12px;
+  bottom: auto;
+  left: auto;
+  padding: 0;
+  background: none;
+}
+
+.player.is-real .ctrl-doc {
+  background: rgba(15, 16, 41, .72);
+  backdrop-filter: blur(4px);
+}
+
+.player.is-real .resume-toast {
+  max-width: calc(100% - 150px);
+  flex-wrap: wrap;
+}
+
+.player-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  background: rgba(15, 16, 41, .92);
+  color: #fff;
+  text-align: center;
+}
+
+.player-error > .i {
+  width: 36px;
+  height: 36px;
+  color: var(--accent-300);
+}
+
+.player-error p {
+  max-width: 460px;
+  margin: 0;
+  font-size: 14px;
+  opacity: .85;
+}
+
+.player-error .state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.watch-status {
+  margin: 12px 0 0;
+  color: var(--success);
+  font-size: 13.5px;
+}
+
+.watch-status.is-error {
+  color: var(--danger);
+}
+
+.watch-desc {
+  margin-top: 18px;
+}
+
+.watch-desc p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.watch-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Tài liệu kèm: mỗi tệp một khối, cách nhau đường kẻ */
+.attach-item + .attach-item {
+  border-top: 1px solid var(--border);
+}
+
+.attach-doc > div {
+  min-width: 0;
+}
+
+.attach-doc b {
+  overflow-wrap: anywhere;
+}
+
+/* Cửa sổ nhỏ: khung xem tài liệu chiếm trọn thân cửa sổ */
+.pip-pick {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pip-pick .select {
+  height: 36px;
+  font-size: 13.5px;
+}
+
+.pip-body.has-frame {
+  display: flex;
+  padding: 0;
+}
+
+.pip-body .viewer-frame {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+.pip-body .viewer-image {
+  display: block;
+  margin: 0 auto;
+}
+
+.pip-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px 12px;
+  color: var(--text-2);
+  font-size: 14px;
+  text-align: center;
+}
+
+.pip-empty > .i {
+  width: 32px;
+  height: 32px;
+  color: var(--primary-500);
+}
+
 @media (max-width: 1100px) {
   .watch-layout {
     grid-template-columns: 1fr;
@@ -819,5 +1016,23 @@
 
   .lecture-tools .input-icon {
     width: 100%;
+  }
+}
+
+/* Điện thoại: hộp "Đang xem tiếp" nhỏ lại (bản giả lập ẩn hộp này) */
+@media (max-width: 720px) {
+  .player.is-real .resume-toast {
+    display: flex;
+    top: 8px;
+    left: 8px;
+    gap: 6px;
+    max-width: calc(100% - 120px);
+    padding: 6px 8px;
+    font-size: 12.5px;
+  }
+
+  .player.is-real .player-controls {
+    top: 8px;
+    right: 8px;
   }
 }

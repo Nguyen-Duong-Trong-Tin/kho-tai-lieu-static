@@ -170,35 +170,30 @@
           </div>
         </div>
 
-        <!-- Video đang xem dở: hệ thống nhớ phút đã xem của từng học sinh -->
-        <div class="resume-card">
+        <!-- Video đang xem dở: assets/js/index.js lấy KTL.progress.fetchList({ status: "watching" })
+             (đã đăng nhập: trên tài khoản; khách: trong trình duyệt). Không có video nào thì ẩn cả khối -->
+        <div class="resume-card" id="resume-card" hidden>
           <div class="resume-head">
             <h3><i class="i i-history"></i>Tiếp tục học</h3>
             <a class="link-more" href="ca-nhan.html#lich-su-xem">Tất cả <i class="i i-chevron-right"></i></a>
           </div>
-          <div class="resume-item">
-            <a class="video-thumb sub-ly" href="xem-bai-giang.html" aria-label="Xem tiếp Con lắc lò xo">
-              <span class="play"><i class="i i-play"></i></span>
-              <span class="watch-progress"><span style="--value: 27%"></span></span>
-            </a>
-            <div>
-              <h4>Con lắc lò xo – Dao động điều hòa</h4>
-              <p>Đã xem tới <b>12:34</b> / 45:10</p>
-              <div class="progress accent"><span style="--value: 27%"></span></div>
+          <div class="resume-list" id="resume-list"></div>
+          <!-- Mẫu một video xem dở: index.js nhân bản cho từng video -->
+          <template id="resume-template">
+            <div class="resume-item">
+              <a class="video-thumb" href="xem-bai-giang.html" aria-label="Xem tiếp">
+                <span class="play"><i class="i i-play"></i></span>
+                <span class="watch-progress"><span></span></span>
+              </a>
+              <div>
+                <h4></h4>
+                <p>Đã xem tới <b class="resume-at"></b> / <span class="resume-total"></span></p>
+                <div class="progress accent"><span></span></div>
+              </div>
             </div>
-          </div>
-          <div class="resume-item">
-            <a class="video-thumb sub-toan" href="xem-bai-giang.html" aria-label="Xem tiếp Hàm số mũ và logarit">
-              <span class="play"><i class="i i-play"></i></span>
-              <span class="watch-progress"><span style="--value: 73%"></span></span>
-            </a>
-            <div>
-              <h4>Hàm số mũ &amp; logarit – Dạng bài thường gặp</h4>
-              <p>Đã xem tới <b>38:20</b> / 52:08</p>
-              <div class="progress accent"><span style="--value: 73%"></span></div>
-            </div>
-          </div>
-          <div class="week-goal">
+          </template>
+          <!-- Thời gian học theo tuần chưa có (PLAN-luu-tien-do-xem.md mục 7): ẩn, không xóa -->
+          <div class="week-goal" hidden>
             <span class="goal-ring" style="--p: 47%">47%</span>
             <div>
               <b>Mục tiêu tuần: 142 / 300 phút</b>
@@ -497,5 +492,7 @@
   </div>
   <!-- Hiện tài khoản Google đã đăng nhập trên thanh đầu trang -->
   <script src="assets/js/api.js"></script>
+  <!-- Trang chủ: khối "Tiếp tục học" -->
+  <script src="assets/js/index.js"></script>
 </body>
 </html>

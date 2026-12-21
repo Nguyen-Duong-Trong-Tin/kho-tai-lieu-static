@@ -139,7 +139,8 @@
         </div>
         <div class="profile-stats">
           <div><b>1.286 phút</b><span>Tổng thời gian xem</span></div>
-          <div><b>64</b><span>Bài giảng đã xem</span></div>
+          <!-- assets/js/ca-nhan.js: số video đã xem hết (summary.done) -->
+          <div><b id="stat-watched">–</b><span>Bài giảng đã xem</span></div>
           <div><b>37</b><span>Tài liệu đã tải</span></div>
           <div><b>#27</b><span>Hạng tuần này</span></div>
         </div>
@@ -147,47 +148,41 @@
 
       <div class="profile-layout">
         <div class="profile-col">
-          <!-- ========== Lịch sử xem: lưu phút đã xem của từng video ========== -->
+          <!-- ========== Lịch sử xem: assets/js/ca-nhan.js lấy KTL.progress.fetchList (đã đăng nhập: trên tài khoản,
+               khách: trong trình duyệt), mới xem nhất trước, mỗi lần 10 video ========== -->
           <section class="card" id="lich-su-xem">
             <div class="card-head">
               <h2 class="card-title"><i class="i i-history"></i>Lịch sử xem bài giảng</h2>
-              <span class="badge badge-success"><i class="i i-cloud-check"></i>Tự động lưu vị trí xem</span>
+              <span class="badge badge-success" id="history-badge"><i class="i i-cloud-check"></i>Tự động lưu vị trí xem</span>
             </div>
-            <div class="history-row">
-              <a class="video-thumb sub-ly" href="xem-bai-giang.html" aria-label="Xem tiếp"><span class="play"><i class="i i-play"></i></span><span class="watch-progress"><span style="--value: 27.8%"></span></span></a>
-              <div>
-                <h3>Con lắc lò xo – Dao động điều hòa (Bài 3)</h3>
-                <p class="meta">Vật lí 12 · Cô Trần Thu Hà · xem lần cuối 2 giờ trước</p>
-                <p class="stop-at">Dừng ở <b>12:34</b> / 45:10 (28%)</p>
-              </div>
-              <a class="btn btn-sm btn-primary" href="xem-bai-giang.html"><i class="i i-play"></i>Xem tiếp từ 12:34</a>
+            <!-- Khách: lịch sử chỉ nằm trong trình duyệt này -->
+            <p class="history-guest" id="history-guest" hidden>
+              <i class="i i-info"></i><span>Lịch sử đang lưu trên trình duyệt này.</span>
+              <a href="dang-nhap.html" id="history-login">Đăng nhập để lưu lịch sử trên mọi thiết bị</a>
+            </p>
+            <!-- Đang tải / lỗi / chưa xem bài nào -->
+            <div class="lib-state history-state" id="history-state" role="status">
+              <i class="i i-history"></i><b>Đang tải lịch sử xem...</b>
             </div>
-            <div class="history-row">
-              <a class="video-thumb sub-toan" href="xem-bai-giang.html" aria-label="Xem tiếp"><span class="play"><i class="i i-play"></i></span><span class="watch-progress"><span style="--value: 73.5%"></span></span></a>
-              <div>
-                <h3>Hàm số mũ &amp; logarit – Dạng bài thường gặp</h3>
-                <p class="meta">Toán 12 · Thầy Nguyễn Hoàng Nam · hôm qua</p>
-                <p class="stop-at">Dừng ở <b>38:20</b> / 52:08 (74%)</p>
+            <div id="history-list"></div>
+            <!-- Mẫu một dòng: ca-nhan.js nhân bản cho từng video -->
+            <template id="history-template">
+              <div class="history-row">
+                <a class="video-thumb" href="xem-bai-giang.html" aria-label="Xem tiếp"><span class="play"><i class="i i-play"></i></span><span class="watch-progress"><span></span></span></a>
+                <div>
+                  <h3></h3>
+                  <p class="meta"></p>
+                  <p class="stop-at"></p>
+                </div>
+                <div class="history-actions">
+                  <a class="btn btn-sm btn-primary history-open" href="xem-bai-giang.html"><i class="i i-play"></i>Xem tiếp</a>
+                  <button class="btn btn-sm btn-ghost history-remove" type="button"><i class="i i-x"></i>Xóa khỏi lịch sử</button>
+                </div>
               </div>
-              <a class="btn btn-sm btn-primary" href="xem-bai-giang.html"><i class="i i-play"></i>Xem tiếp từ 38:20</a>
-            </div>
-            <div class="history-row">
-              <a class="video-thumb sub-hoa" href="xem-bai-giang.html" aria-label="Xem tiếp"><span class="play"><i class="i i-play"></i></span><span class="watch-progress"><span style="--value: 16.4%"></span></span></a>
-              <div>
-                <h3>Este: phản ứng thủy phân trong môi trường axit và kiềm</h3>
-                <p class="meta">Hóa 12 · Cô Lê Mai Phương · 3 ngày trước</p>
-                <p class="stop-at">Dừng ở <b>05:12</b> / 31:45 (16%)</p>
-              </div>
-              <a class="btn btn-sm btn-primary" href="xem-bai-giang.html"><i class="i i-play"></i>Xem tiếp từ 05:12</a>
-            </div>
-            <div class="history-row">
-              <a class="video-thumb sub-ly" href="xem-bai-giang.html" aria-label="Xem lại"><span class="play"><i class="i i-play"></i></span><span class="watch-progress"><span style="--value: 100%"></span></span></a>
-              <div>
-                <h3>Con lắc đơn (Bài 2)</h3>
-                <p class="meta">Vật lí 12 · Cô Trần Thu Hà · tuần trước</p>
-                <p class="stop-at"><span class="badge badge-success"><i class="i i-circle-check"></i>Đã xem hết 41:05</span></p>
-              </div>
-              <a class="btn btn-sm" href="xem-bai-giang.html"><i class="i i-rotate-ccw"></i>Xem lại</a>
+            </template>
+            <div class="history-foot" id="history-foot" hidden>
+              <button class="btn btn-sm" type="button" id="history-more" hidden><i class="i i-chevron-down"></i>Xem thêm</button>
+              <button class="btn btn-sm btn-ghost history-clear" type="button" id="history-clear"><i class="i i-trash-2"></i>Xóa toàn bộ lịch sử</button>
             </div>
           </section>
 
@@ -355,5 +350,7 @@
   </div>
   <!-- Hiện tài khoản Google đã đăng nhập trên thanh đầu trang -->
   <script src="assets/js/api.js"></script>
+  <!-- Trang cá nhân: lịch sử xem bài giảng, ô "Bài giảng đã xem" -->
+  <script src="assets/js/ca-nhan.js"></script>
 </body>
 </html>

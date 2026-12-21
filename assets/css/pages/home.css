@@ -814,3 +814,31 @@
     min-width: 0;
   }
 }
+
+/* ---------- "Tiếp tục học" dùng dữ liệu thật (assets/js/index.js) ---------- */
+.resume-card[hidden],
+.resume-card [hidden] {
+  display: none !important;
+}
+
+.resume-list {
+  display: grid;
+  gap: 14px;
+}
+
+/* Ảnh bìa video (thumbnailUrl) nằm dưới nút phát và thanh đã xem */
+.resume-item .video-thumb > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resume-item h4 {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}

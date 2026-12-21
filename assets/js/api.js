@@ -649,6 +649,133 @@
     mergeGuest().then(function () { return flushProgress(); });
   }
 
+  /* ---------- Hỏi đáp theo bài đăng (/chat) ----------
+     API: social-media/docs/public-api.md mục 5. Realtime (Ably) nằm ở assets/js/realtime.js,
+     nạp khi trang cần bằng KTL.loadRealtime(). */
+
+  var CHAT_EMOJIS = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
+  var BADGE_EVERY_MS = 2 * 60 * 1000;
+  var badgeAt = 0;
+  var badgeTimer = null;
+
+  function chatRequest(path, options) {
+    return request("/chat" + path, options);
+  }
+
+  function postPath(postId, rest) {
+    return "/posts/" + encodeURIComponent(postId) + rest;
+  }
+
+  function messagePath(messageId, rest) {
+    return "/messages/" + encodeURIComponent(messageId) + (rest || "");
+  }
+
+  // Số trên biểu tượng "Tin nhắn" ở thanh đầu trang: số phòng có tin chưa đọc (không tính phòng tắt thông báo)
+  function setBadge(count) {
+    document.querySelectorAll('a[href="tin-nhan.html"] .count').forEach(function (badge) {
+      badge.textContent = count > 99 ? "99+" : String(count);
+      badge.style.display = count > 0 ? "" : "none";
+    });
+  }
+
+  // Khách: ẩn số. Lỗi mạng: giữ số cũ.
+  function refreshBadge() {
+    badgeAt = Date.now();
+    if (!getUser()) {
+      setBadge(0);
+      return Promise.resolve(0);
+    }
+    return chatRequest("/unread").then(
+      function (data) {
+        setBadge(data.unreadRooms || 0);
+        return data.unreadRooms || 0;
+      },
+      function () { return null; }
+    );
+  }
+
+  // Mở trang, mỗi 2 phút khi tab đang hiện, và khi quay lại tab sau hơn 2 phút
+  function startBadge() {
+    setBadge(0); // bỏ số mẫu trong HTML trước khi có số thật
+    refreshBadge();
+    clearInterval(badgeTimer);
+    badgeTimer = setInterval(function () {
+      if (document.visibilityState === "visible") refreshBadge();
+    }, BADGE_EVERY_MS);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && Date.now() - badgeAt >= BADGE_EVERY_MS) refreshBadge();
+    });
+  }
+
+  var chat = {
+    EMOJIS: CHAT_EMOJIS,
+    // query: { before, after, limit } → { items, hasMore, pinned, room, me }
+    messages: function (postId, query) {
+      return chatRequest(postPath(postId, "/messages"), { query: query });
+    },
+    send: function (postId, content, replyToId) {
+      return chatRequest(postPath(postId, "/messages"), {
+        method: "POST",
+        body: { content: content, replyToId: replyToId || undefined },
+      });
+    },
+    remove: function (messageId) {
+      return chatRequest(messagePath(messageId), { method: "DELETE" });
+    },
+    react: function (messageId, emoji, on) {
+      return chatRequest(messagePath(messageId, "/reactions"), { method: "PUT", body: { emoji: emoji, on: on } });
+    },
+    pin: function (messageId, pinned) {
+      return chatRequest(messagePath(messageId, "/pin"), { method: "PUT", body: { pinned: pinned } });
+    },
+    blockAuthor: function (messageId, blocked) {
+      return chatRequest(messagePath(messageId, "/block-author"), { method: "PUT", body: { blocked: blocked } });
+    },
+    // input: { following?, muted? }
+    membership: function (postId, input) {
+      return chatRequest(postPath(postId, "/membership"), { method: "PUT", body: input });
+    },
+    read: function (postId) {
+      return chatRequest(postPath(postId, "/read"), { method: "POST", body: {} });
+    },
+    // query: { filter: "all" | "unread" | "mine", page, limit }
+    inbox: function (query) {
+      return chatRequest("/inbox", { query: query });
+    },
+    unread: function () {
+      return chatRequest("/unread");
+    },
+    realtimeToken: function (postId) {
+      return chatRequest("/realtime-token", { method: "POST", body: { postId: postId } });
+    },
+    refreshBadge: refreshBadge,
+  };
+
+  // Nạp 1 file JS (một lần cho mỗi src)
+  var scriptPromises = {};
+  function loadScript(src) {
+    if (!scriptPromises[src]) {
+      scriptPromises[src] = new Promise(function (resolve, reject) {
+        var script = document.createElement("script");
+        script.src = src;
+        script.async = true;
+        script.onload = function () { resolve(); };
+        script.onerror = function () {
+          delete scriptPromises[src];
+          reject(new Error("Không tải được " + src));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return scriptPromises[src];
+  }
+
+  // KTL.realtime (assets/js/realtime.js). SDK Ably chỉ được tải khi thật sự kết nối.
+  function loadRealtime() {
+    if (window.KTL && window.KTL.realtime) return Promise.resolve(window.KTL.realtime);
+    return loadScript("assets/js/realtime.js").then(function () { return window.KTL.realtime; });
+  }
+
   /* ---------- Định dạng hiển thị ---------- */
 
   // Số thập phân kiểu Việt: 1.4 → "1,4"; bỏ ",0"
@@ -776,6 +903,7 @@
       menu.open = false;
       menu.style.display = "none";
       loginButton(menu).style.display = "";
+      setBadge(0); // khách / vừa hết phiên: không có số tin chưa đọc
       return;
     }
     menu.style.display = "";
@@ -827,6 +955,9 @@
     formatNumber: formatNumber,
     timeAgo: timeAgo,
     fileIcon: fileIcon,
+    loadScript: loadScript,
+    loadRealtime: loadRealtime,
+    chat: chat,
     progress: {
       WATCHED_RATIO: WATCHED_RATIO,
       get: getProgress,
@@ -842,10 +973,15 @@
     },
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", renderUserMenu);
-  } else {
+  function onReady() {
     renderUserMenu();
+    startBadge();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", onReady);
+  } else {
+    onReady();
   }
 
   syncProgressOnLoad();

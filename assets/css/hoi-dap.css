@@ -15,6 +15,10 @@
   overflow: hidden;
 }
 
+.qa [hidden] {
+  display: none;
+}
+
 /* tin-nhan.html: khối hỏi đáp chiếm hết cột giữa */
 .qa.qa-fill {
   flex: 1;

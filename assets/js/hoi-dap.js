@@ -3,10 +3,11 @@
  * xem-bai-giang.html, chi-tiet-tai-lieu.html và tin-nhan.html. Cần assets/js/api.js nạp trước,
  * CSS: assets/css/hoi-dap.css.
  *
- * KTL.qa.mount(container, options) → { refresh(), destroy() }
+ * KTL.qa.mount(container, options) → { refresh(), setMembership(data), destroy() }
  *   options: postId (bắt buộc), title ("Hỏi đáp"), showCount (mặc định true: "Hỏi đáp (5)"),
  *            fill (true: chiếm hết chiều cao cột, dùng ở tin-nhan.html),
- *            onCount(n) số tin, onRoom(room), onRead() vừa đánh dấu đã đọc, onFollow(following)
+ *            onCount(n) số tin, onRoom(room), onRead() vừa đánh dấu đã đọc,
+ *            onFollow(following), onMute(muted), onPresence(members), onLastMessage(message)
  *
  * - Tin mới đến ngay qua realtime (assets/js/realtime.js) khi đã đăng nhập; không có realtime (khách,
  *   server chưa bật Ably, mất kết nối) thì hỏi lại server mỗi 10 giây (khách 30 giây) khi khối đang hiện.
@@ -592,6 +593,7 @@
     function renderPresence() {
       if (!state.realtime || !state.realtimeUp || !state.presence.length) {
         presenceEl.hidden = true;
+        if (options.onPresence) options.onPresence([]);
         return;
       }
       var myKey = state.me && state.me.userKey;
@@ -606,6 +608,7 @@
         presenceEl.append(document.createTextNode(" · "), el("span", "qa-typing", names));
       }
       presenceEl.hidden = false;
+      if (options.onPresence) options.onPresence(state.presence.slice());
     }
 
     function setButton(node, text, iconName, on) {
@@ -775,6 +778,7 @@
         replaceItem(tempId, message);
       }
       setCount(state.room.messageCount + 1);
+      if (options.onLastMessage) options.onLastMessage(message);
     }
 
     function retrySend(message) {
@@ -885,6 +889,7 @@
         state.me.muted = data.muted;
         renderActions();
         KTL.chat.refreshBadge();
+        if (options.onMute) options.onMute(data.muted);
       }, flashError);
     }
 
@@ -970,6 +975,7 @@
         if (!lastRealId() && !state.items.length) list.replaceChildren();
         addItem(data);
         setCount(state.room.messageCount + 1);
+        if (options.onLastMessage) options.onLastMessage(data);
         if (!isMine(data)) markReadSoon();
       } else if (name === "message.deleted") {
         applyDeleted(data.id, data.deletedBy);
@@ -1006,6 +1012,7 @@
         if (temp) return settleTemp(temp.id, message);
       }
       addItem(message);
+      if (options.onLastMessage) options.onLastMessage(message);
       if (!isMine(message)) markReadSoon();
     }
 
@@ -1157,6 +1164,12 @@
     return {
       refresh: function () {
         return catchUp();
+      },
+      setMembership: function (data) {
+        if (!state.me || !data) return;
+        if (typeof data.following === "boolean") state.me.following = data.following;
+        if (typeof data.muted === "boolean") state.me.muted = data.muted;
+        renderActions();
       },
       destroy: function () {
         state.destroyed = true;

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/themes.css">
   <link rel="stylesheet" href="assets/css/pages/chat.css">
+  <link rel="stylesheet" href="assets/css/hoi-dap.css">
 </head>
 <!-- Chủ đề sự kiện: theme-giang-sinh | theme-trung-thu | theme-tet (bỏ class = mặc định) -->
 <body class="theme-giang-sinh">
@@ -108,179 +109,66 @@
 
   <main class="app-page">
     <div class="container">
-      <div class="chat-app">
-        <!-- ========== Danh sách hội thoại ========== -->
-        <aside class="conv-col">
+      <div class="chat-app inbox-app" id="inbox-app">
+        <!-- ========== Danh sách phòng hỏi đáp ========== -->
+        <aside class="conv-col" id="conv-col">
           <div class="conv-head">
-            <h1>Tin nhắn <button class="icon-btn" type="button" data-tooltip="Tin nhắn mới"><i class="i i-square-pen"></i></button></h1>
-            <div class="input-icon">
+            <h1>Hỏi đáp</h1>
+            <div class="input-icon" hidden>
               <i class="i i-search"></i>
-              <input class="input" type="search" placeholder="Tìm bạn bè, thầy cô, nhóm..." aria-label="Tìm hội thoại">
+              <input class="input" type="search" placeholder="Tìm hội thoại..." aria-label="Tìm hội thoại">
             </div>
-            <div class="conv-tabs">
-              <label class="chip"><input type="radio" name="conv-tab" checked>Tất cả</label>
-              <label class="chip"><input type="radio" name="conv-tab">Nhóm lớp</label>
-              <label class="chip"><input type="radio" name="conv-tab">Thầy cô</label>
+            <div class="conv-tabs" id="inbox-tabs">
+              <label class="chip"><input type="radio" name="conv-tab" value="all" checked>Tất cả</label>
+              <label class="chip"><input type="radio" name="conv-tab" value="unread">Chưa đọc</label>
+              <label class="chip"><input type="radio" name="conv-tab" value="mine">Bài của tôi</label>
             </div>
           </div>
-          <div class="conv-list">
-            <a class="conv active" href="tin-nhan.html">
-              <span class="avatar group av-6">12A1</span>
-              <div class="conv-body">
-                <div class="conv-top"><b>Lớp 12A1 · Ôn thi Vật lí</b><small>09:41</small></div>
-                <div class="conv-last"><p>Lê Trịnh: Câu 32 đáp án B đúng không?</p></div>
-              </div>
-            </a>
-            <a class="conv unread" href="tin-nhan.html">
-              <span class="avatar av-4">TH<span class="presence"></span></span>
-              <div class="conv-body">
-                <div class="conv-top"><b>Cô Trần Thu Hà</b><small>09:15</small></div>
-                <div class="conv-last"><p>Em xem lại phút 21:50 nhé</p><span class="unread-count">1</span></div>
-              </div>
-            </a>
-            <a class="conv unread" href="tin-nhan.html">
-              <span class="avatar group av-3">HÓA</span>
-              <div class="conv-body">
-                <div class="conv-top"><b>Nhóm học Hóa – Este</b><small>08:50</small></div>
-                <div class="conv-last"><p>Gia Bảo: Ai có đề chuyên đề este không?</p><span class="unread-count">2</span></div>
-              </div>
-            </a>
-            <a class="conv" href="tin-nhan.html">
-              <span class="avatar av-4">NA<span class="presence"></span></span>
-              <div class="conv-body">
-                <div class="conv-top"><b>Nguyễn Ngọc Anh</b><small>Hôm qua</small></div>
-                <div class="conv-last"><p>Mai ôn chung không Khang?</p></div>
-              </div>
-            </a>
-            <a class="conv" href="tin-nhan.html">
-              <span class="avatar av-1">NN</span>
-              <div class="conv-body">
-                <div class="conv-top"><b>Thầy Nguyễn Hoàng Nam</b><small>Hôm qua</small></div>
-                <div class="conv-last"><p>Thầy đã gửi đề kiểm tra giữa kì</p></div>
-              </div>
-            </a>
-            <a class="conv" href="tin-nhan.html">
-              <span class="avatar av-5">LT</span>
-              <div class="conv-body">
-                <div class="conv-top"><b>Lê Trịnh</b><small>T2</small></div>
-                <div class="conv-last"><p>Cảm ơn nha!</p></div>
-              </div>
-            </a>
-            <a class="conv" href="tro-ly-ai.html">
-              <span class="avatar bot-avatar"><i class="i i-bot"></i></span>
-              <div class="conv-body">
-                <div class="conv-top"><b>Trợ lý AI</b><small>T2</small></div>
-                <div class="conv-last"><p>Đây là 10 câu trắc nghiệm về este...</p></div>
-              </div>
-            </a>
+          <div class="conv-list" id="inbox-list" aria-live="polite"></div>
+          <div class="inbox-more" id="inbox-more" hidden>
+            <button class="btn btn-sm" type="button" id="inbox-more-btn">Xem thêm</button>
           </div>
         </aside>
 
-        <!-- ========== Khung trò chuyện ========== -->
-        <section class="chat-main">
-          <header class="chat-head">
-            <span class="avatar group av-6">12A1</span>
-            <div>
-              <b>Lớp 12A1 · Ôn thi Vật lí</b>
-              <small><span class="live-dot"></span>32 thành viên · 5 đang trực tuyến</small>
-            </div>
-            <div class="chat-head-actions">
-              <button class="icon-btn" type="button" data-tooltip="Tìm trong hội thoại"><i class="i i-search"></i></button>
-              <button class="icon-btn" type="button" data-tooltip="Tài liệu đã gửi"><i class="i i-paperclip"></i></button>
-              <button class="icon-btn" type="button" data-tooltip="Thông tin nhóm"><i class="i i-info"></i></button>
-            </div>
-          </header>
-
-          <div class="messages">
-            <span class="day-sep">Hôm nay</span>
-
-            <div class="msg">
-              <span class="avatar avatar-sm av-4">TH</span>
-              <div class="msg-body">
-                <span class="msg-name">Cô Trần Thu Hà <span class="badge badge-primary">Giáo viên</span></span>
-                <div class="msg-bubble">Chào cả lớp! Cô vừa đăng bài giảng <b>Con lắc lò xo</b> và tài liệu công thức đi kèm. Các em xem trước buổi học thứ Năm nhé.</div>
-                <a class="msg-file" href="chi-tiet-tai-lieu.html">
-                  <span class="file-icon">PDF</span>
-                  <span><b>Tổng hợp công thức Con lắc lò xo.pdf</b><small>6 trang · 1,2 MB</small></span>
-                </a>
-                <div class="reactions"><span>👍 12</span><span>❤️ 5</span></div>
-                <span class="msg-time">08:30</span>
-              </div>
-            </div>
-
-            <div class="msg">
-              <span class="avatar avatar-sm av-4">NA</span>
-              <div class="msg-body">
-                <span class="msg-name">Nguyễn Ngọc Anh</span>
-                <div class="msg-bubble">Cô ơi, chu kì có phụ thuộc vào biên độ không ạ?</div>
-                <span class="msg-time">08:42</span>
-              </div>
-            </div>
-
-            <div class="msg">
-              <span class="avatar avatar-sm av-4">TH</span>
-              <div class="msg-body">
-                <span class="msg-name">Cô Trần Thu Hà <span class="badge badge-primary">Giáo viên</span></span>
-                <div class="msg-bubble">Không em nhé, T = 2π√(m/k) chỉ phụ thuộc m và k. Cả lớp xem lại đoạn từ phút <b>12:34</b> trong bài giảng.</div>
-                <span class="msg-time">08:45</span>
-              </div>
-            </div>
-
-            <div class="msg me">
-              <span class="avatar avatar-sm av-3">MK</span>
-              <div class="msg-body">
-                <div class="msg-bubble">Em mở tài liệu ngay trên video để vừa nghe vừa xem công thức, tiện quá cô ạ!</div>
-                <span class="msg-time">09:02 · Đã xem</span>
-              </div>
-            </div>
-
-            <div class="msg">
-              <span class="avatar avatar-sm av-5">LT</span>
-              <div class="msg-body">
-                <span class="msg-name">Lê Trịnh</span>
-                <div class="msg-bubble">Có ai làm xong đề thi thử lần 1 chưa? Câu 32 đáp án B đúng không mọi người?</div>
-                <span class="msg-time">09:41</span>
-              </div>
-            </div>
-
-            <div class="typing-line">
-              <span class="avatar avatar-xs av-4">TH</span>
-              <span class="typing"><span></span><span></span><span></span></span>
-              Cô Thu Hà đang soạn tin...
-            </div>
+        <!-- ========== Khung hỏi đáp ========== -->
+        <section class="chat-main" id="chat-main">
+          <div class="inbox-bar" id="inbox-bar">
+            <button class="icon-btn inbox-back" type="button" id="inbox-back" aria-label="Quay lại danh sách">
+              <i class="i i-arrow-left"></i>
+            </button>
+            <b class="inbox-bar-title" id="inbox-bar-title"></b>
+            <a class="btn btn-sm" id="inbox-bar-open" href="#" target="_self"><i class="i i-external-link"></i>Mở bài</a>
           </div>
-
-          <form class="composer" action="tin-nhan.html">
-            <button class="icon-btn" type="button" aria-label="Đính kèm"><i class="i i-paperclip"></i></button>
-            <button class="icon-btn" type="button" aria-label="Gửi tài liệu"><i class="i i-file-text"></i></button>
-            <input class="input" placeholder="Nhập tin nhắn..." aria-label="Nội dung tin nhắn">
-            <button class="icon-btn" type="button" aria-label="Biểu tượng cảm xúc"><i class="i i-smile"></i></button>
-            <button class="btn btn-primary btn-icon" type="submit" aria-label="Gửi"><i class="i i-send-horizontal"></i></button>
-          </form>
+          <div class="chat-empty" id="chat-empty">
+            <i class="i i-message-circle"></i>
+            <b>Chọn một bài đăng để xem hỏi đáp</b>
+            <span>Câu hỏi và trả lời của các bài bạn theo dõi sẽ hiện ở đây.</span>
+          </div>
+          <div class="qa-mount" id="qa-mount" hidden></div>
         </section>
 
-        <!-- ========== Thông tin nhóm ========== -->
-        <aside class="info-col">
-          <div class="info-hero">
-            <span class="avatar avatar-lg group av-6">12A1</span>
-            <b>Lớp 12A1 · Ôn thi Vật lí</b>
-            <small>Nhóm do Cô Trần Thu Hà tạo</small>
-          </div>
-          <div class="info-section">
-            <h3>Đang trực tuyến (5)</h3>
-            <div class="member"><span class="avatar avatar-sm av-4">TH<span class="presence"></span></span><span>Cô Trần Thu Hà<small>Giáo viên</small></span></div>
-            <div class="member"><span class="avatar avatar-sm av-4">NA<span class="presence"></span></span><span>Nguyễn Ngọc Anh<small>Học sinh</small></span></div>
-            <div class="member"><span class="avatar avatar-sm av-5">LT<span class="presence"></span></span><span>Lê Trịnh<small>Học sinh</small></span></div>
-            <div class="member"><span class="avatar avatar-sm av-6">MT<span class="presence"></span></span><span>Võ Minh Thư<small>Học sinh</small></span></div>
-          </div>
-          <div class="info-section">
-            <h3>Tài liệu đã gửi</h3>
-            <a class="shared-file" href="chi-tiet-tai-lieu.html"><i class="i i-file-text"></i>Công thức Con lắc lò xo.pdf</a>
-            <a class="shared-file" href="chi-tiet-tai-lieu.html"><i class="i i-file-text"></i>Đề thi thử lần 1.pdf</a>
-            <a class="shared-file" href="xem-bai-giang.html"><i class="i i-circle-play"></i>Bài giảng: Con lắc lò xo</a>
-          </div>
-          <div class="info-section">
-            <label class="switch"><input type="checkbox"><span class="switch-track"></span>Tắt thông báo nhóm</label>
+        <!-- ========== Thông tin bài đăng ========== -->
+        <aside class="info-col" id="info-col">
+          <div id="info-content" hidden>
+            <div class="info-hero">
+              <span class="conv-thumb is-lg" id="info-thumb"></span>
+              <b id="info-title"></b>
+              <small id="info-owner"></small>
+              <a class="btn btn-primary btn-sm" id="info-open" href="#"><i class="i i-external-link"></i>Mở bài</a>
+            </div>
+            <div class="info-section">
+              <h3>Thông tin</h3>
+              <div class="info-meta-row"><span>Loại bài</span><b id="info-kind"></b></div>
+              <div class="info-meta-row"><span>Số tin nhắn</span><b id="info-count">0</b></div>
+            </div>
+            <div class="info-section" id="info-presence-section" hidden>
+              <h3 id="info-presence-title">Đang xem (0)</h3>
+              <div id="info-presence-list"></div>
+            </div>
+            <div class="info-section info-actions">
+              <label class="switch"><input type="checkbox" id="info-mute"><span class="switch-track"></span>Tắt thông báo</label>
+              <button class="btn btn-sm btn-danger-outline" type="button" id="info-unfollow"><i class="i i-bell-off"></i>Bỏ theo dõi</button>
+            </div>
           </div>
         </aside>
       </div>
@@ -288,5 +176,9 @@
   </main>
   <!-- Hiện tài khoản Google đã đăng nhập trên thanh đầu trang -->
   <script src="assets/js/api.js"></script>
+  <!-- Khối hỏi đáp dùng chung (realtime tự nạp khi cần) -->
+  <script src="assets/js/hoi-dap.js"></script>
+  <!-- Hộp hỏi đáp ba cột -->
+  <script src="assets/js/tin-nhan.js"></script>
 </body>
 </html>

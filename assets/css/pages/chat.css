@@ -798,6 +798,224 @@
   padding: 12px 14px;
   border-radius: 12px;
   background: #0f172a;
+}
+
+/* ---------- Hộp hỏi đáp thật (tin-nhan.html, assets/js/tin-nhan.js) ---------- */
+.inbox-app [hidden] {
+  display: none;
+}
+
+.inbox-app .conv-col,
+.inbox-app .chat-main {
+  min-width: 0;
+}
+
+.conv-list button.conv,
+.conv-list a.conv {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.conv-thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--c, var(--primary-600));
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.conv-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.conv-thumb.is-lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  font-size: 20px;
+}
+
+.conv-last-icons {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.conv-muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.inbox-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 32px 16px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.inbox-state .i {
+  font-size: 28px;
+  color: var(--primary-300);
+}
+
+.inbox-state b {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.inbox-state-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.inbox-more {
+  display: flex;
+  justify-content: center;
+  padding: 4px 8px 12px;
+}
+
+.inbox-bar {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.inbox-bar-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inbox-back {
+  display: none;
+}
+
+.chat-empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  flex: 1;
+  gap: 8px;
+  padding: 32px 20px;
+  color: var(--muted);
+  font-size: 14.5px;
+  text-align: center;
+}
+
+.chat-empty .i {
+  font-size: 36px;
+  color: var(--primary-300);
+}
+
+.chat-empty b {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.qa-mount {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.info-hero b {
+  overflow-wrap: anywhere;
+}
+
+.info-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 13.5px;
+}
+
+.info-meta-row span {
+  color: var(--muted);
+}
+
+.info-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.info-col .btn-danger-outline {
+  border-color: var(--border);
+  color: var(--danger);
+}
+
+.info-col .btn-danger-outline:hover {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+@media (max-width: 1200px) {
+  .inbox-bar.is-shown {
+    display: flex;
+  }
+}
+
+@media (max-width: 860px) {
+  .inbox-app .conv-col {
+    display: flex;
+    min-height: calc(100vh - var(--header-h) - 44px);
+    border-right: 0;
+  }
+
+  .inbox-app .chat-main {
+    display: none;
+  }
+
+  .inbox-app.has-room .conv-col {
+    display: none;
+  }
+
+  .inbox-app.has-room .chat-main {
+    display: flex;
+    height: calc(100vh - var(--header-h) - 40px);
+    min-height: 480px;
+  }
+
+  .inbox-back {
+    display: inline-grid;
+  }
+
+  .inbox-app .qa-fill .qa-messages {
+    height: auto;
+    max-height: none;
+  }
+}
   color: #e2e8f0;
   font-size: 13px;
   overflow-x: auto;

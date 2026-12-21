@@ -65,7 +65,12 @@
         KTL.saveSession(token, user);
         var target = takeReturnTo();
         show("success", "Xin chào " + user.name + "! " + (target ? "Đang quay lại trang trước..." : "Đang chuyển về trang chủ..."));
-        setTimeout(function () { location.replace(target || "index.html"); }, 800);
+        // Gộp phút đã xem lúc còn là khách lên tài khoản: chờ tối đa 3 giây (chưa xong thì trang sau gộp tiếp),
+        // ít nhất 0,8 giây để kịp đọc lời chào
+        var wait = function (ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); };
+        Promise.all([wait(800), Promise.race([KTL.progress.mergeGuest(), wait(3000)])]).then(function () {
+          location.replace(target || "index.html");
+        });
       })
       .catch(function (err) {
         show("error", "Không xác thực được tài khoản: " + err.message);
@@ -82,7 +87,8 @@
     var logout = document.createElement("a");
     logout.href = "dang-nhap.html";
     logout.textContent = "Đăng xuất";
-    logout.addEventListener("click", function () { KTL.logout(); });
+    // Tự đăng xuất: gửi nốt tiến độ xem rồi dọn khỏi trình duyệt
+    logout.addEventListener("click", function () { KTL.signOut(); });
 
     show("success", ["Bạn đang đăng nhập với " + user.email + ". ", home, " · ", logout]);
   }

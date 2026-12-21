@@ -80,7 +80,8 @@
   }
 
   // Gọi API, trả về phần "data". Lỗi thì ném Error có thêm .status.
-  // options: { method, body, query, token } (token mặc định lấy từ phiên đăng nhập)
+  // options: { method, body, query, token, keepalive } (token mặc định lấy từ phiên đăng nhập;
+  // keepalive: request vẫn gửi xong khi trang đóng / chuyển đi)
   function request(path, options) {
     options = options || {};
     var headers = { Accept: "application/json", "X-App-Name": APP_NAME };
@@ -93,6 +94,7 @@
       method: options.method || "GET",
       headers: headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+      keepalive: Boolean(options.keepalive),
     }).catch(function () {
       // Lỗi mạng: mỗi trình duyệt báo một kiểu ("Failed to fetch", Safari "Load failed"...),
       // đổi thành một câu tiếng Việt chung; error.status để trống như trước
@@ -235,43 +237,22 @@
       });
   }
 
-  /* ---------- Tiến độ xem video (lưu trên trình duyệt này) ----------
-     localStorage "ktl.progress.<id>" = { t: giây đã xem, d: thời lượng, title, subject, updatedAt, done }
-     done = đã từng xem quá 95% (giữ nguyên khi xem lại từ đầu). */
+  /* ---------- Tiến độ xem video (docs/PLAN-luu-tien-do-xem.md của social-media, mục 3.3) ----------
+     Dạng dữ liệu dùng trong trang: { t: giây đã xem, d: thời lượng, title, subject, updatedAt, done }
+     (done = đã từng xem quá 95%, giữ nguyên khi xem lại từ đầu; updatedAt = lúc xem tới t, mili giây).
+     - Khách (chưa đăng nhập): localStorage "ktl.progress.<id>", như trước.
+     - Đã đăng nhập: lưu trên tài khoản (server). Trang nạp bản của server bằng remember(); bản mới chưa gửi
+       nằm trong hàng chờ localStorage "ktl.progressOutbox.<userId>" = { <id>: value }, gửi tối đa 1 lần / 60 giây.
+       Gửi hỏng (mất mạng, server lỗi, hết phiên) thì giữ hàng chờ, gửi lần sau. */
 
   var PROGRESS_KEY = "ktl.progress.";
+  var OUTBOX_KEY = "ktl.progressOutbox.";
   var WATCHED_RATIO = 0.95;
-
-  function getProgress(id) {
-    try {
-      var value = JSON.parse(localStorage.getItem(PROGRESS_KEY + id) || "null");
-      if (value && typeof value.t === "number" && value.d > 0) return value;
-    } catch (e) { /* dữ liệu hỏng thì coi như chưa xem */ }
-    return null;
-  }
-
-  function saveProgress(id, value) {
-    try {
-      localStorage.setItem(PROGRESS_KEY + id, JSON.stringify(value));
-    } catch (e) { /* bộ nhớ trình duyệt đầy: bỏ qua */ }
-  }
-
-  function removeProgress(id) {
-    localStorage.removeItem(PROGRESS_KEY + id);
-  }
-
-  // Mọi video đã lưu tiến độ, mới nhất trước: [{ id, t, d, title, subject, updatedAt, done }]
-  function listProgress() {
-    var items = [];
-    for (var index = 0; index < localStorage.length; index++) {
-      var key = localStorage.key(index);
-      if (!key || key.indexOf(PROGRESS_KEY) !== 0) continue;
-      var id = key.slice(PROGRESS_KEY.length);
-      var value = getProgress(id);
-      if (value) items.push(Object.assign({ id: id }, value));
-    }
-    return items.sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
-  }
+  // "Đang xem dở" = 5% < t/d < 95% (giống "Tiếp tục xem" của bai-giang.js và server)
+  var WATCHING_MIN_RATIO = 0.05;
+  var FLUSH_EVERY_MS = 60 * 1000;
+  // Server nhận tối đa 100 mục mỗi lần PUT /progress
+  var MAX_ITEMS_PER_REQUEST = 100;
 
   // Phần đã xem, từ 0 tới 1
   function progressRatio(value) {
@@ -281,6 +262,406 @@
   // Đã xem hết: từng xem quá 95%
   function isWatched(value) {
     return Boolean(value && (value.done || progressRatio(value) >= WATCHED_RATIO));
+  }
+
+  function isWatching(value) {
+    var ratio = progressRatio(value);
+    return ratio > WATCHING_MIN_RATIO && ratio < WATCHED_RATIO;
+  }
+
+  function isProgressValue(value) {
+    return Boolean(value && typeof value.t === "number" && value.d > 0);
+  }
+
+  // id tài khoản đang đăng nhập (lấy từ token); chưa đăng nhập hoặc hết phiên → null
+  function sessionUserId() {
+    var token = getToken();
+    if (!token) return null;
+    // Token public: { type, user: { id, ... }, sub: id }; thiếu thì lấy từ ktl.user
+    var payload = decodeJwt(token) || {};
+    var user = getUser() || {};
+    return payload.sub || (payload.user && payload.user.id) || user.id || null;
+  }
+
+  function readJson(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "null");
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) { /* bộ nhớ trình duyệt đầy: bỏ qua */ }
+  }
+
+  // Khóa localStorage có tiền tố cho trước
+  function keysWithPrefix(prefix) {
+    var keys = [];
+    for (var index = 0; index < localStorage.length; index++) {
+      var key = localStorage.key(index);
+      if (key && key.indexOf(prefix) === 0) keys.push(key);
+    }
+    return keys;
+  }
+
+  /* Khách: ktl.progress.<id> */
+
+  function readGuest(id) {
+    var value = readJson(PROGRESS_KEY + id);
+    return isProgressValue(value) ? value : null;
+  }
+
+  // Mọi tiến độ của khách: [{ id, t, d, title, subject, updatedAt, done }], mới nhất trước
+  function guestEntries() {
+    return keysWithPrefix(PROGRESS_KEY)
+      .map(function (key) {
+        var id = key.slice(PROGRESS_KEY.length);
+        var value = readGuest(id);
+        return value ? Object.assign({ id: id }, value) : null;
+      })
+      .filter(Boolean)
+      .sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+  }
+
+  /* Đã đăng nhập: hàng chờ + bộ nhớ tạm của trang */
+
+  var remembered = {}; // id → value của server (null = server chưa có), chỉ trong trang này
+
+  function readOutbox(userId) {
+    var outbox = readJson(OUTBOX_KEY + userId);
+    return outbox && typeof outbox === "object" && !Array.isArray(outbox) ? outbox : {};
+  }
+
+  function writeOutbox(userId, outbox) {
+    if (Object.keys(outbox).length) writeJson(OUTBOX_KEY + userId, outbox);
+    else localStorage.removeItem(OUTBOX_KEY + userId);
+  }
+
+  // Bản mới hơn (theo updatedAt) trong các bản đưa vào
+  function newest() {
+    var best = null;
+    Array.prototype.forEach.call(arguments, function (value) {
+      if (isProgressValue(value) && (!best || (value.updatedAt || 0) > (best.updatedAt || 0))) best = value;
+    });
+    return best;
+  }
+
+  // myProgress của server { position, duration, done, watchedAt } → dạng dùng trong trang
+  function fromServer(progress, extra) {
+    if (!progress || typeof progress.position !== "number" || !(progress.duration > 0)) return null;
+    return Object.assign({
+      t: progress.position,
+      d: progress.duration,
+      done: Boolean(progress.done),
+      updatedAt: Number(progress.watchedAt) || 0,
+    }, extra || {});
+  }
+
+  // Dạng dùng trong trang → 1 mục của PUT /progress; dữ liệu hỏng thì null
+  function toServer(id, value) {
+    if (!isProgressValue(value) || !isFinite(value.t) || !isFinite(value.d) || value.d < 1 || value.t < 0) return null;
+    return {
+      postId: id,
+      position: Math.min(value.t, value.d),
+      duration: value.d,
+      done: isWatched(value),
+      watchedAt: Number(value.updatedAt) || Date.now(),
+    };
+  }
+
+  // Lỗi không thể khỏi khi gửi lại (dữ liệu sai cả request...): bỏ khỏi hàng chờ để không gửi lặp mãi.
+  // Mất mạng, 5xx, 429 (gửi quá nhiều), 401 (hết phiên), 408: giữ lại gửi sau.
+  function isPermanentError(error) {
+    var status = error && error.status;
+    return status >= 400 && status < 500 && [401, 408, 429].indexOf(status) < 0;
+  }
+
+  // Đọc tiến độ (đồng bộ). Khách: localStorage. Đã đăng nhập: bản mới nhất giữa hàng chờ, bản server
+  // đã nạp bằng remember(), và tiến độ lúc còn là khách chưa kịp gộp lên tài khoản.
+  function getProgress(id) {
+    var userId = sessionUserId();
+    if (!userId) return readGuest(id);
+    return newest(readOutbox(userId)[id], remembered[id], readGuest(id));
+  }
+
+  // Nạp myProgress của server (GET /posts, GET /posts/:id) vào bộ nhớ tạm trước khi vẽ.
+  // Giữ bản updatedAt mới hơn (như server: bản mới hơn thắng); server null thì không xóa bản vừa lưu trong trang.
+  // extra: thêm trường cho value, vd { title, subject }.
+  function rememberProgress(id, myProgress, extra) {
+    if (!sessionUserId()) return;
+    var incoming = fromServer(myProgress, extra);
+    remembered[id] = incoming ? newest(remembered[id], incoming) : remembered[id] || null;
+  }
+
+  var flushTimer = null;
+  var lastFlushAt = 0;
+  var inFlight = null;
+  var flushAgain = false;
+
+  // Hẹn gửi hàng chờ: tối đa 1 lần mỗi 60 giây
+  function scheduleFlush() {
+    if (flushTimer) return;
+    var wait = Math.max(0, lastFlushAt + FLUSH_EVERY_MS - Date.now());
+    flushTimer = setTimeout(function () {
+      flushTimer = null;
+      flushProgress();
+    }, wait);
+  }
+
+  // Ghi tiến độ. Khách: localStorage. Đã đăng nhập: hàng chờ + bộ nhớ tạm, rồi hẹn gửi lên server.
+  function saveProgress(id, value) {
+    var userId = sessionUserId();
+    if (!userId) {
+      writeJson(PROGRESS_KEY + id, value);
+      return;
+    }
+    var outbox = readOutbox(userId);
+    outbox[id] = value;
+    writeOutbox(userId, outbox);
+    // Bộ nhớ tạm giữ bản mới nhất (gửi xong, bản trong hàng chờ bị bỏ nhưng trang vẫn đọc được)
+    remembered[id] = newest(remembered[id], value) || value;
+    scheduleFlush();
+  }
+
+  // Gửi ngay cả hàng chờ (PUT /progress). Mỗi lần chỉ một request đang chạy (trừ keepalive lúc rời trang).
+  // Mục nhận saved / stale / skipped thì bỏ khỏi hàng chờ, trừ khi trong lúc gửi đã có bản mới hơn.
+  // Luôn resolve { sent, left, error? } để trang gọi mà không phải bắt lỗi.
+  function flushProgress(options) {
+    options = options || {};
+    var userId = sessionUserId();
+    if (!userId) return Promise.resolve({ sent: 0, left: 0 });
+    if (inFlight && !options.keepalive) {
+      flushAgain = true;
+      return inFlight;
+    }
+
+    var outbox = readOutbox(userId);
+    var ids = Object.keys(outbox);
+    var items = [];
+    var sentAt = {};
+    ids.forEach(function (id) {
+      var item = toServer(id, outbox[id]);
+      if (!item) {
+        delete outbox[id]; // dữ liệu hỏng: bỏ, không gửi lặp mãi
+        return;
+      }
+      if (items.length < MAX_ITEMS_PER_REQUEST) {
+        items.push(item);
+        sentAt[id] = outbox[id].updatedAt;
+      }
+    });
+    if (items.length < ids.length) writeOutbox(userId, outbox);
+    if (!items.length) return Promise.resolve({ sent: 0, left: 0 });
+
+    lastFlushAt = Date.now();
+    // Bỏ các mục đã gửi xong khỏi hàng chờ của đúng tài khoản đã gửi
+    function dropSent(postIds) {
+      var current = readOutbox(userId);
+      postIds.forEach(function (id) {
+        // Bản trong hàng chờ vẫn là bản đã gửi (không có bản mới hơn trong lúc gửi)
+        if (current[id] && current[id].updatedAt === sentAt[id]) delete current[id];
+      });
+      writeOutbox(userId, current);
+      return Object.keys(current).length;
+    }
+
+    var promise = request("/progress", { method: "PUT", body: { items: items }, keepalive: options.keepalive })
+      .then(function (data) {
+        var done = ((data && data.items) || []).map(function (result) { return result.postId; });
+        return { sent: done.length, left: dropSent(done) };
+      }, function (error) {
+        var left = isPermanentError(error)
+          ? dropSent(items.map(function (item) { return item.postId; }))
+          : Object.keys(readOutbox(userId)).length;
+        return { sent: 0, left: left, error: error };
+      })
+      .then(function (result) {
+        if (!options.keepalive) inFlight = null;
+        // Còn mục (quá 100 mục, hoặc có bản mới trong lúc gửi): hẹn gửi tiếp
+        if (flushAgain || (result.left && !result.error)) {
+          flushAgain = false;
+          scheduleFlush();
+        }
+        return result;
+      });
+    if (!options.keepalive) inFlight = promise;
+    return promise;
+  }
+
+  // Gộp tiến độ lúc còn là khách (ktl.progress.*) lên tài khoản, mỗi lần 100 mục.
+  // Mục nhận saved / stale / skipped thì xóa khỏi localStorage; lỗi thì giữ, lần sau mở trang gộp tiếp.
+  function mergeGuest() {
+    var userId = sessionUserId();
+    if (!userId) return Promise.resolve({ merged: 0 });
+    dropOtherOutboxes(userId);
+
+    var items = [];
+    var sentAt = {}; // updatedAt của bản khách lúc gửi (có thể không có)
+    guestEntries().forEach(function (entry) {
+      var item = toServer(entry.id, entry);
+      if (!item) {
+        localStorage.removeItem(PROGRESS_KEY + entry.id); // dữ liệu hỏng
+        return;
+      }
+      items.push(item);
+      sentAt[entry.id] = entry.updatedAt;
+    });
+    // Mục hỏng (đọc không được) cũng dọn
+    keysWithPrefix(PROGRESS_KEY).forEach(function (key) {
+      if (!readGuest(key.slice(PROGRESS_KEY.length))) localStorage.removeItem(key);
+    });
+
+    var merged = 0;
+    var chunks = [];
+    for (var start = 0; start < items.length; start += MAX_ITEMS_PER_REQUEST) {
+      chunks.push(items.slice(start, start + MAX_ITEMS_PER_REQUEST));
+    }
+    // Xóa bản khách đã gửi xong; bản mới hơn được ghi vào trong lúc gửi thì giữ lại cho lần sau
+    function dropMerged(postIds) {
+      postIds.forEach(function (id) {
+        var now = readGuest(id);
+        if (now && now.updatedAt === sentAt[id]) {
+          localStorage.removeItem(PROGRESS_KEY + id);
+          merged++;
+        }
+      });
+    }
+
+    return chunks.reduce(function (chain, chunk) {
+      return chain.then(function () {
+        return request("/progress", { method: "PUT", body: { items: chunk } }).then(function (data) {
+          dropMerged(((data && data.items) || []).map(function (result) { return result.postId; }));
+        }, function (error) {
+          // Lỗi không thể khỏi khi gửi lại: bỏ để không gộp lặp mỗi lần mở trang; lỗi khác thì dừng, lần sau gộp tiếp
+          if (!isPermanentError(error)) throw error;
+          dropMerged(chunk.map(function (item) { return item.postId; }));
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      return { merged: merged };
+    }, function (error) {
+      return { merged: merged, error: error };
+    });
+  }
+
+  // Đăng nhập tài khoản khác: hàng chờ của tài khoản cũ (hết phiên chưa kịp gửi) bị xóa
+  function dropOtherOutboxes(userId) {
+    keysWithPrefix(OUTBOX_KEY).forEach(function (key) {
+      if (key !== OUTBOX_KEY + userId) localStorage.removeItem(key);
+    });
+  }
+
+  // Lọc + chia trang tại chỗ (khách), cùng luật với GET /progress
+  function localList(entries, status, page, limit) {
+    var summary = {
+      total: entries.length,
+      watching: entries.filter(isWatching).length,
+      done: entries.filter(isWatched).length,
+    };
+    var filtered = status === "watching" ? entries.filter(isWatching)
+      : status === "done" ? entries.filter(isWatched)
+      : entries;
+    var items = filtered.slice((page - 1) * limit, page * limit).map(function (entry) {
+      return Object.assign({ thumbnailUrl: null, ownerName: "", subjectLabel: null, grade: null }, entry);
+    });
+    return {
+      items: items,
+      pagination: { page: page, limit: limit, total: filtered.length, totalPages: Math.ceil(filtered.length / limit) },
+      summary: summary,
+    };
+  }
+
+  // Lịch sử xem: Promise { items, pagination, summary }.
+  // Mỗi item = value + id, thumbnailUrl, ownerName, subjectLabel, grade.
+  // Khách: đọc localStorage. Đã đăng nhập: gửi hàng chờ trước rồi GET /progress (lỗi thì reject).
+  function fetchProgressList(options) {
+    options = options || {};
+    var status = ["watching", "done", "all"].indexOf(options.status) >= 0 ? options.status : "all";
+    var page = options.page > 0 ? Math.floor(options.page) : 1;
+    var limit = options.limit > 0 ? Math.min(50, Math.floor(options.limit)) : 12;
+
+    if (!sessionUserId()) return Promise.resolve(localList(guestEntries(), status, page, limit));
+
+    return flushProgress().then(function () {
+      return request("/progress", { query: { status: status, page: page, limit: limit } });
+    }).then(function (data) {
+      var items = (data.items || []).map(function (item) {
+        var post = item.post || {};
+        var value = fromServer(item, { title: post.title || "", subject: post.subject || "khac" });
+        rememberProgress(item.postId, item, { title: value.title, subject: value.subject });
+        return Object.assign({
+          id: item.postId,
+          thumbnailUrl: post.thumbnailUrl || null,
+          ownerName: (post.owner && post.owner.name) || "",
+          subjectLabel: post.subjectLabel || null,
+          grade: post.grade == null ? null : post.grade,
+          durationSec: post.durationSec == null ? null : post.durationSec,
+        }, value);
+      });
+      return { items: items, pagination: data.pagination, summary: data.summary };
+    });
+  }
+
+  // Xóa 1 video khỏi lịch sử. Khách: localStorage. Đã đăng nhập: DELETE /progress/:id.
+  function removeProgress(id) {
+    localStorage.removeItem(PROGRESS_KEY + id);
+    var userId = sessionUserId();
+    if (!userId) return Promise.resolve();
+    var outbox = readOutbox(userId);
+    delete outbox[id];
+    writeOutbox(userId, outbox);
+    remembered[id] = null;
+    return request("/progress/" + encodeURIComponent(id), { method: "DELETE" });
+  }
+
+  // Xóa toàn bộ lịch sử xem. Khách: localStorage. Đã đăng nhập: DELETE /progress.
+  function clearProgress() {
+    keysWithPrefix(PROGRESS_KEY).forEach(function (key) { localStorage.removeItem(key); });
+    var userId = sessionUserId();
+    if (!userId) return Promise.resolve();
+    localStorage.removeItem(OUTBOX_KEY + userId);
+    remembered = {};
+    return request("/progress", { method: "DELETE" });
+  }
+
+  // Tạm thời (tới TD-4): danh sách đồng bộ cho trang còn gọi list(). Khách: localStorage;
+  // đã đăng nhập: bản trong máy (hàng chờ + bộ nhớ tạm). Trang mới dùng fetchList().
+  function listProgress() {
+    var userId = sessionUserId();
+    if (!userId) return guestEntries();
+    var byId = {};
+    Object.keys(remembered).forEach(function (id) { if (remembered[id]) byId[id] = remembered[id]; });
+    var outbox = readOutbox(userId);
+    Object.keys(outbox).forEach(function (id) { byId[id] = newest(outbox[id], byId[id]); });
+    return Object.keys(byId)
+      .filter(function (id) { return isProgressValue(byId[id]); })
+      .map(function (id) { return Object.assign({ id: id }, byId[id]); })
+      .sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+  }
+
+  // Người dùng bấm "Đăng xuất": gửi nốt hàng chờ khi token còn dùng được (keepalive, kịp cả khi trang chuyển đi),
+  // rồi xóa token, hàng chờ của tài khoản và tiến độ khách: máy dùng chung không lộ lịch sử người trước.
+  // (Hết phiên thì chỉ gọi logout(): hàng chờ giữ theo userId để lần sau đăng nhập lại gửi tiếp.)
+  function signOut() {
+    var userId = sessionUserId();
+    if (userId) {
+      flushProgress({ keepalive: true });
+      localStorage.removeItem(OUTBOX_KEY + userId);
+    }
+    clearTimeout(flushTimer);
+    flushTimer = null;
+    keysWithPrefix(PROGRESS_KEY).forEach(function (key) { localStorage.removeItem(key); });
+    remembered = {};
+    logout();
+  }
+
+  // Mỗi lần mở trang (đã đăng nhập): gộp tiến độ khách, gửi hàng chờ còn sót
+  function syncProgressOnLoad() {
+    if (!sessionUserId()) return;
+    mergeGuest().then(function () { return flushProgress(); });
   }
 
   /* ---------- Định dạng hiển thị ---------- */
@@ -431,8 +812,9 @@
     var logoutLink = menu.querySelector('a[href="dang-nhap.html"]');
     if (logoutLink && !logoutLink.dataset.ktlLogout) {
       logoutLink.dataset.ktlLogout = "1"; // gắn 1 lần dù hàm này chạy lại
+      // Người dùng tự đăng xuất: gửi nốt tiến độ xem rồi dọn khỏi trình duyệt
       logoutLink.addEventListener("click", function () {
-        logout();
+        signOut();
       });
     }
   }
@@ -446,6 +828,7 @@
     getUser: getUser,
     saveSession: saveSession,
     logout: logout,
+    signOut: signOut,
     requireLogin: requireLogin,
     googleLoginUrl: googleLoginUrl,
     initials: initials,
@@ -462,9 +845,14 @@
     progress: {
       WATCHED_RATIO: WATCHED_RATIO,
       get: getProgress,
+      remember: rememberProgress,
       save: saveProgress,
+      flush: flushProgress,
+      fetchList: fetchProgressList,
       remove: removeProgress,
-      list: listProgress,
+      clear: clearProgress,
+      mergeGuest: mergeGuest,
+      list: listProgress, // tạm thời, TD-4 bỏ
       ratio: progressRatio,
       isWatched: isWatched,
     },
@@ -475,4 +863,6 @@
   } else {
     renderUserMenu();
   }
+
+  syncProgressOnLoad();
 })();

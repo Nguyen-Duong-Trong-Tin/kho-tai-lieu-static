@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đề thi thử tốt nghiệp THPT 2027 môn Toán · Kho Tài Liệu</title>
+  <!-- assets/js/chi-tiet-tai-lieu.js đổi thành tiêu đề tài liệu -->
+  <title>Chi tiết tài liệu · Kho Tài Liệu</title>
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/icons.css">
@@ -114,133 +115,90 @@
     </div>
   </div>
 
-  <main class="page">
+  <!-- ?id=<id>: assets/js/chi-tiet-tai-lieu.js lấy bài từ GET /posts/:id rồi điền vào các ô có id bên dưới -->
+  <main class="page doc-page">
     <div class="container">
       <nav class="breadcrumb" aria-label="Đường dẫn">
         <a href="index.html">Trang chủ</a><i class="i i-chevron-right"></i>
         <a href="tai-lieu.html">Tài liệu</a><i class="i i-chevron-right"></i>
-        <a href="tai-lieu.html">Toán</a><i class="i i-chevron-right"></i>
-        <span>Đề thi thử lần 1</span>
+        <a href="tai-lieu.html" id="crumb-subject" hidden></a><i class="i i-chevron-right" id="crumb-subject-sep" hidden></i>
+        <span id="crumb-title">Chi tiết tài liệu</span>
       </nav>
 
-      <div class="doc-header">
+      <!-- Đang tải / không tìm thấy / lỗi -->
+      <div class="lib-state doc-state" id="doc-state" role="status">
+        <i class="i i-file-text"></i><b>Đang tải tài liệu...</b>
+      </div>
+
+      <div class="doc-header" id="doc-header" hidden>
         <div>
-          <div class="doc-badges">
-            <span class="subject sub-toan">Toán</span>
-            <span class="badge">Lớp 12</span>
-            <span class="badge">Đề thi thử</span>
-            <span class="badge badge-success"><i class="i i-badge-check"></i>Đã duyệt</span>
-          </div>
-          <h1>Đề thi thử tốt nghiệp THPT 2027 môn Toán – Lần 1 (có đáp án)</h1>
+          <!-- Môn, lớp, loại tài liệu, có đáp án, chỉ mình tôi -->
+          <div class="doc-badges" id="doc-badges"></div>
+          <h1 id="doc-title"></h1>
           <div class="doc-meta">
-            <span><span class="avatar avatar-xs av-1">NN</span>Thầy Nguyễn Hoàng Nam</span>
-            <span><i class="i i-calendar"></i>Đăng ngày 12/11/2026</span>
-            <span><i class="i i-eye"></i>12.418 lượt xem</span>
-            <span><i class="i i-download"></i>3.124 lượt tải</span>
-            <span><i class="i i-star"></i>4,9 (326 đánh giá)</span>
+            <span><span class="avatar avatar-xs av-1" id="doc-owner-avatar"></span><span id="doc-owner-name"></span></span>
+            <span><i class="i i-calendar"></i><span id="doc-date"></span></span>
+            <span><i class="i i-eye"></i><span id="doc-views"></span></span>
+            <span><i class="i i-download"></i><span id="doc-downloads"></span></span>
+            <!-- Chưa có backend: ẩn, không xóa -->
+            <span hidden><i class="i i-star"></i>4,9 (326 đánh giá)</span>
           </div>
         </div>
         <div class="doc-actions">
-          <a class="btn btn-primary" href="#tai-xuong"><i class="i i-download"></i>Tải xuống</a>
-          <button class="btn" type="button"><i class="i i-bookmark"></i>Lưu</button>
-          <button class="btn" type="button" popovertarget="share-modal"><i class="i i-share-2"></i>Chia sẻ &amp; phân quyền</button>
+          <button class="btn btn-primary" type="button" id="download-top"><i class="i i-download"></i>Tải xuống</button>
+          <!-- Chỉ chủ bài thấy -->
+          <button class="btn" type="button" id="edit-open" hidden><i class="i i-pencil"></i>Sửa</button>
+          <button class="btn btn-danger" type="button" id="delete-post" hidden><i class="i i-trash-2"></i>Xóa</button>
+          <!-- Chưa có backend: ẩn, không xóa -->
+          <button class="btn" type="button" hidden><i class="i i-bookmark"></i>Lưu</button>
+          <button class="btn" type="button" popovertarget="share-modal"><i class="i i-share-2"></i>Chia sẻ</button>
           <a class="btn btn-soft" href="tro-ly-ai.html"><i class="i i-sparkles"></i>Hỏi AI về đề này</a>
         </div>
       </div>
 
-      <div class="detail-layout">
+      <div class="detail-layout" id="doc-body" hidden>
+        <div class="doc-main">
         <!-- ========== Trình xem tài liệu ========== -->
         <section class="card viewer" aria-label="Xem trước tài liệu">
           <div class="viewer-toolbar">
-            <div class="vt-group">
+            <!-- Thanh công cụ của trình xem giả (trang, thu phóng, in): trình xem thật tự có, ẩn đi -->
+            <div class="vt-group" hidden>
               <button class="icon-btn" type="button" aria-label="Trang trước"><i class="i i-chevron-left"></i></button>
               <input class="input page-input" value="1" aria-label="Trang hiện tại"> / 8
               <button class="icon-btn" type="button" aria-label="Trang sau"><i class="i i-chevron-right"></i></button>
             </div>
-            <div class="vt-group">
+            <div class="vt-group" hidden>
               <button class="icon-btn" type="button" aria-label="Thu nhỏ"><i class="i i-zoom-out"></i></button>
               <span class="zoom-value">100%</span>
               <button class="icon-btn" type="button" aria-label="Phóng to"><i class="i i-zoom-in"></i></button>
             </div>
-            <div class="vt-group">
+            <div class="vt-group" hidden>
               <button class="icon-btn" type="button" data-tooltip="In"><i class="i i-printer"></i></button>
               <button class="icon-btn" type="button" data-tooltip="Toàn màn hình"><i class="i i-maximize"></i></button>
             </div>
+            <div class="vt-group vt-file"><span id="viewer-file"></span></div>
+            <div class="vt-group">
+              <a class="btn btn-sm" id="viewer-open" href="#" target="_blank" rel="noopener"><i class="i i-external-link"></i>Mở trong tab mới</a>
+            </div>
           </div>
+          <p class="viewer-note" id="viewer-note" hidden></p>
 
-          <div class="viewer-stage">
-            <!-- Trang 1 -->
-            <article class="paper paper-watermark">
-              <div class="paper-head">
-                <div><b>SỞ GIÁO DỤC VÀ ĐÀO TẠO</b>KỲ THI THỬ TỐT NGHIỆP THPT</div>
-                <div><b>ĐỀ THI THỬ LẦN 1 – NĂM 2027</b>Môn: TOÁN<br>Thời gian làm bài: 90 phút</div>
-              </div>
-              <p class="paper-title">Đề thi gồm 3 phần</p>
-              <p class="paper-sub">Thí sinh không được sử dụng tài liệu</p>
-
-              <h4>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</h4>
-              <div class="q">
-                <b>Câu 1.</b> Tập xác định của hàm số y = log<sub>2</sub>(x − 3) là
-                <div class="opts"><span>A. (3; +∞)</span><span>B. [3; +∞)</span><span>C. ℝ \ {3}</span><span>D. (−∞; 3)</span></div>
-              </div>
-              <div class="q">
-                <b>Câu 2.</b> Nghiệm của phương trình 2<sup>x + 1</sup> = 8 là
-                <div class="opts"><span>A. x = 1</span><span>B. x = 2</span><span>C. x = 3</span><span>D. x = 4</span></div>
-              </div>
-              <div class="q">
-                <b>Câu 3.</b> Cho cấp số cộng (u<sub>n</sub>) có u<sub>1</sub> = 2 và công sai d = 3. Giá trị của u<sub>5</sub> bằng
-                <div class="opts"><span>A. 11</span><span>B. 14</span><span>C. 17</span><span>D. 162</span></div>
-              </div>
-              <div class="q">
-                <b>Câu 4.</b> Thể tích khối lập phương có cạnh bằng 2a là
-                <div class="opts"><span>A. 2a<sup>3</sup></span><span>B. 4a<sup>3</sup></span><span>C. 6a<sup>3</sup></span><span>D. 8a<sup>3</sup></span></div>
-              </div>
-              <div class="q">
-                <b>Câu 5.</b> Đạo hàm của hàm số y = e<sup>x</sup> + x<sup>2</sup> là
-                <div class="opts"><span>A. e<sup>x</sup> + 2x</span><span>B. e<sup>x</sup> + x</span><span>C. xe<sup>x−1</sup> + 2x</span><span>D. e<sup>x</sup> + 2</span></div>
-              </div>
-              <div class="q">
-                <b>Câu 6.</b> Số phức z = 3 − 4i có môđun bằng
-                <div class="opts"><span>A. 5</span><span>B. 7</span><span>C. 25</span><span>D. 1</span></div>
-              </div>
-              <p class="paper-foot">Trang 1/8 · Mã đề 101</p>
-            </article>
-
-            <!-- Trang 2 -->
-            <article class="paper paper-watermark">
-              <div class="q">
-                <b>Câu 7.</b> Tích phân ∫<sub>0</sub><sup>1</sup> 2x dx bằng
-                <div class="opts"><span>A. 1</span><span>B. 2</span><span>C. 1/2</span><span>D. 0</span></div>
-              </div>
-              <div class="q">
-                <b>Câu 8.</b> Trong không gian Oxyz, mặt cầu (S): (x − 1)<sup>2</sup> + y<sup>2</sup> + (z + 2)<sup>2</sup> = 9 có bán kính bằng
-                <div class="opts"><span>A. 3</span><span>B. 9</span><span>C. 81</span><span>D. √3</span></div>
-              </div>
-
-              <h4>PHẦN II. Câu trắc nghiệm đúng sai</h4>
-              <div class="q">
-                <b>Câu 1.</b> Cho hàm số f(x) = x<sup>3</sup> − 3x + 2. Xét tính đúng sai của các mệnh đề sau:
-                <div class="tf">
-                  <span>a) f'(x) = 3x<sup>2</sup> − 3.</span>
-                  <span>b) Hàm số đồng biến trên khoảng (−1; 1).</span>
-                  <span>c) Giá trị cực tiểu của hàm số bằng 0.</span>
-                  <span>d) Đồ thị hàm số cắt trục hoành tại 3 điểm phân biệt.</span>
-                </div>
-              </div>
-
-              <h4>PHẦN III. Câu trắc nghiệm trả lời ngắn</h4>
-              <div class="q">
-                <b>Câu 1.</b> Một chiếc hộp có 5 viên bi đỏ và 3 viên bi xanh. Lấy ngẫu nhiên 2 viên. Tính xác suất để lấy được 2 viên cùng màu (làm tròn đến hàng phần trăm).
-              </div>
-              <p class="paper-foot">Trang 2/8 · Mã đề 101</p>
-            </article>
-          </div>
+          <!-- pdf: <iframe>; ảnh: <img>; Word, PowerPoint, Excel: <iframe> Office viewer của Microsoft -->
+          <div class="viewer-stage" id="viewer-stage"></div>
         </section>
+
+        <section class="card doc-about" id="doc-about" hidden>
+          <div class="card-head"><h2 class="card-title"><i class="i i-file-text"></i>Mô tả</h2></div>
+          <p class="doc-desc" id="doc-desc" hidden></p>
+          <!-- Bấm thẻ = tìm trong kho theo thẻ đó -->
+          <div class="doc-tags" id="doc-tags" hidden></div>
+        </section>
+        </div>
 
         <!-- ========== Cột phải ========== -->
         <aside class="side-stack">
-          <!-- Người đang xem cùng (realtime) -->
-          <div class="card">
+          <!-- Người đang xem cùng (realtime): chưa có backend, ẩn, không xóa -->
+          <div class="card" hidden>
             <div class="card-head">
               <h2 class="card-title"><i class="i i-users"></i>Đang xem cùng bạn</h2>
               <span class="live-badge"><span class="live-dot"></span>12 người</span>
@@ -258,105 +216,79 @@
           <div class="card" id="tai-xuong">
             <div class="card-head"><h2 class="card-title"><i class="i i-download"></i>Tải xuống</h2></div>
             <div class="file-row">
-              <span class="file-icon">PDF</span>
-              <div><b>de-thi-thu-toan-lan-1.pdf</b><small>8 trang · 1,2 MB</small></div>
-              <a class="btn btn-primary btn-sm" href="#tai-xuong" download><i class="i i-download"></i>Tải</a>
+              <span class="file-icon" id="dl-icon"></span>
+              <div><b id="dl-name"></b><small id="dl-meta"></small></div>
+              <button class="btn btn-primary btn-sm" type="button" id="download-side"><i class="i i-download"></i>Tải</button>
             </div>
-            <div class="file-row">
-              <span class="file-icon docx">DOCX</span>
-              <div><b>dap-an-chi-tiet.docx</b><small>Lời giải chi tiết · 860 KB</small></div>
-              <a class="btn btn-sm" href="#tai-xuong" download><i class="i i-download"></i>Tải</a>
-            </div>
+            <!-- "Người đăng không cho tải xuống" hoặc lỗi khi tải -->
+            <p class="download-status" id="download-status" role="status" hidden></p>
           </div>
 
-          <!-- Quyền của bạn -->
+          <!-- Quyền của bạn: người xem hay chủ bài -->
           <div class="card">
-            <div class="card-head"><h2 class="card-title"><i class="i i-shield-check"></i>Quyền của bạn</h2><span class="badge badge-info"><i class="i i-eye"></i>Người xem</span></div>
+            <div class="card-head"><h2 class="card-title"><i class="i i-shield-check"></i>Quyền của bạn</h2><span class="badge badge-info" id="perm-badge"><i class="i i-eye"></i>Người xem</span></div>
             <div class="perm-box">
-              <p>Bạn có thể xem và tải tài liệu này. Muốn góp ý sửa đề, hãy gửi yêu cầu quyền chỉnh sửa tới tác giả.</p>
-              <button class="btn btn-soft btn-block" type="button" popovertarget="share-modal"><i class="i i-pencil"></i>Yêu cầu quyền chỉnh sửa</button>
+              <p id="perm-text"></p>
+              <!-- Chưa có backend: ẩn, không xóa -->
+              <button class="btn btn-soft btn-block" type="button" popovertarget="share-modal" hidden><i class="i i-pencil"></i>Yêu cầu quyền chỉnh sửa</button>
             </div>
           </div>
 
-          <!-- Bài giảng liên quan -->
-          <div class="card">
+          <!-- Bài giảng liên quan: video cùng môn, không có thì ẩn -->
+          <div class="card" id="related-videos" hidden>
             <div class="card-head"><h2 class="card-title"><i class="i i-circle-play"></i>Bài giảng liên quan</h2></div>
-            <a class="mini-video" href="xem-bai-giang.html">
-              <span class="video-thumb sub-toan"><span class="play"><i class="i i-play"></i></span></span>
-              <span><b>Hàm số mũ &amp; logarit – Dạng bài thường gặp</b><small>52:08 · Thầy Hoàng Nam</small></span>
-            </a>
-            <a class="mini-video" href="xem-bai-giang.html">
-              <span class="video-thumb sub-toan"><span class="play"><i class="i i-play"></i></span></span>
-              <span><b>Chữa đề thi thử lần 1 – Phần I &amp; II</b><small>1:05:12 · Thầy Hoàng Nam</small></span>
-            </a>
+            <div id="related-video-list"></div>
+            <template id="mini-video-template">
+              <a class="mini-video" href="xem-bai-giang.html">
+                <span class="video-thumb"><span class="play"><i class="i i-play"></i></span></span>
+                <span><b></b><small></small></span>
+              </a>
+            </template>
           </div>
 
-          <!-- Thông tin -->
+          <!-- Thông tin: môn, lớp, loại, định dạng, dung lượng, ngày đăng... -->
           <div class="card">
             <div class="card-head"><h2 class="card-title"><i class="i i-info"></i>Thông tin</h2></div>
-            <dl class="info-list">
-              <div><dt>Môn</dt><dd>Toán</dd></div>
-              <div><dt>Lớp</dt><dd>12</dd></div>
-              <div><dt>Loại</dt><dd>Đề thi thử</dd></div>
-              <div><dt>Số trang</dt><dd>8</dd></div>
-              <div><dt>Người duyệt</dt><dd>Thầy Phạm Quốc Bảo</dd></div>
-              <div><dt>Duyệt lúc</dt><dd>13/11/2026</dd></div>
-            </dl>
+            <dl class="info-list" id="doc-info"></dl>
           </div>
         </aside>
       </div>
 
-      <!-- ========== Tài liệu tương tự ========== -->
-      <section class="section">
+      <!-- ========== Tài liệu tương tự: cùng môn, xem nhiều nhất; không có thì ẩn ========== -->
+      <section class="section" id="similar-docs" hidden>
         <div class="section-head">
           <h2 class="section-title"><i class="i i-layers"></i>Tài liệu tương tự</h2>
-          <a class="link-more" href="tai-lieu.html">Xem thêm <i class="i i-arrow-right"></i></a>
+          <a class="link-more" id="similar-more" href="tai-lieu.html">Xem thêm <i class="i i-arrow-right"></i></a>
         </div>
-        <div class="doc-grid">
+        <div class="doc-grid" id="similar-grid"></div>
+
+        <!-- Thẻ mẫu (giống tai-lieu.html): assets/js/chi-tiet-tai-lieu.js nhân bản cho từng tài liệu -->
+        <template id="doc-card-template">
           <article class="doc-card">
-            <a class="doc-thumb sub-toan" href="chi-tiet-tai-lieu.html"><span class="doc-type">DOCX</span><span class="paper-mini"><i class="i i-calculator"></i></span></a>
+            <a class="doc-thumb" href="chi-tiet-tai-lieu.html">
+              <span class="doc-type"></span>
+              <span class="paper-mini"><i class="i i-file-text"></i></span>
+            </a>
             <div class="doc-body">
-              <div class="doc-meta-top"><span class="subject sub-toan">Toán</span>Lớp 12 · 10 trang</div>
-              <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Đề kiểm tra giữa kì I Toán 12 (4 đề kèm đáp án)</a></h3>
-              <div class="doc-stats"><span><i class="i i-eye"></i>2,8k</span><span><i class="i i-download"></i>900</span></div>
+              <div class="doc-meta-top"><span class="subject"></span><span class="doc-meta-text"></span></div>
+              <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html"></a></h3>
+              <p class="doc-author"><span class="avatar avatar-xs av-1"></span><span class="doc-author-name"></span></p>
+              <div class="doc-stats"><span data-tooltip="Lượt xem"><i class="i i-eye"></i><span class="doc-views"></span></span><span data-tooltip="Lượt tải"><i class="i i-download"></i><span class="doc-downloads"></span></span></div>
             </div>
           </article>
-          <article class="doc-card">
-            <a class="doc-thumb sub-toan" href="chi-tiet-tai-lieu.html"><span class="doc-type">PDF</span><span class="live-badge"><span class="live-dot"></span>4 đang xem</span><span class="paper-mini"><i class="i i-calculator"></i></span></a>
-            <div class="doc-body">
-              <div class="doc-meta-top"><span class="subject sub-toan">Toán</span>Lớp 12 · 24 trang</div>
-              <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Chuyên đề Tích phân &amp; ứng dụng (có lời giải)</a></h3>
-              <div class="doc-stats"><span><i class="i i-eye"></i>7,1k</span><span><i class="i i-download"></i>2,6k</span></div>
-            </div>
-          </article>
-          <article class="doc-card">
-            <a class="doc-thumb sub-toan" href="chi-tiet-tai-lieu.html"><span class="doc-type">PDF</span><span class="paper-mini"><i class="i i-calculator"></i></span></a>
-            <div class="doc-body">
-              <div class="doc-meta-top"><span class="subject sub-toan">Toán</span>Lớp 12 · 6 trang</div>
-              <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">Tóm tắt công thức Hình học không gian Oxyz</a></h3>
-              <div class="doc-stats"><span><i class="i i-eye"></i>5,3k</span><span><i class="i i-download"></i>2,0k</span></div>
-            </div>
-          </article>
-          <article class="doc-card">
-            <a class="doc-thumb sub-toan" href="chi-tiet-tai-lieu.html"><span class="doc-type">PDF</span><span class="paper-mini"><i class="i i-calculator"></i></span></a>
-            <div class="doc-body">
-              <div class="doc-meta-top"><span class="subject sub-toan">Toán</span>Lớp 12 · 12 trang</div>
-              <h3 class="doc-title"><a href="chi-tiet-tai-lieu.html">40 câu xác suất – thống kê thường gặp</a></h3>
-              <div class="doc-stats"><span><i class="i i-eye"></i>4,6k</span><span><i class="i i-download"></i>1,7k</span></div>
-            </div>
-          </article>
-        </div>
+        </template>
       </section>
     </div>
 
-    <!-- ========== Hộp Chia sẻ & phân quyền (popover) ========== -->
+    <!-- ========== Hộp Chia sẻ (popover) ========== -->
+    <!-- Liên kết tới trang + ai xem được. Cấp quyền theo từng người / lớp chưa có backend: ẩn -->
     <div id="share-modal" class="modal" popover>
       <div class="modal-head">
-        <h3><i class="i i-shield-check"></i>Chia sẻ &amp; phân quyền</h3>
+        <h3><i class="i i-share-2"></i>Chia sẻ</h3>
         <button class="icon-btn" type="button" popovertarget="share-modal" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
       </div>
       <div class="modal-body">
-        <div>
+        <div hidden>
           <p class="modal-label">Thêm người hoặc lớp</p>
           <div class="share-invite">
             <input class="input" placeholder="Email, tên giáo viên hoặc tên lớp (VD: 12A1)" aria-label="Người được chia sẻ">
@@ -368,7 +300,7 @@
           </div>
         </div>
 
-        <div>
+        <div hidden>
           <p class="modal-label">Người có quyền truy cập</p>
           <div class="people">
             <div class="person">
@@ -398,30 +330,105 @@
         </div>
 
         <div>
-          <p class="modal-label">Quyền truy cập chung</p>
+          <p class="modal-label">Liên kết</p>
+          <input class="input" id="share-link" readonly aria-label="Liên kết tới tài liệu">
+        </div>
+
+        <div>
+          <p class="modal-label">Ai xem được</p>
           <div class="access-box">
-            <span class="rc-icon"><i class="i i-globe"></i></span>
+            <span class="rc-icon" id="share-access-icon"><i class="i i-globe"></i></span>
             <div>
-              <select class="select" aria-label="Ai có thể xem">
+              <select class="select" aria-label="Ai có thể xem" hidden>
                 <option>Tất cả học sinh trên Kho Tài Liệu</option>
                 <option>Chỉ người được mời</option>
               </select>
-              <small class="text-muted">Có thể xem và tải xuống, không thể chỉnh sửa</small>
+              <b class="access-title" id="share-access"></b>
+              <small class="text-muted" id="share-access-note"></small>
             </div>
           </div>
         </div>
 
-        <div class="toggle-list">
+        <!-- Chưa có backend: ẩn, không xóa. Cho tải xuống: sửa trong hộp Sửa -->
+        <div class="toggle-list" hidden>
           <label class="switch"><input type="checkbox" checked><span class="switch-track"></span>Cho phép người xem tải xuống</label>
           <label class="switch"><input type="checkbox" checked><span class="switch-track"></span>Hiện danh sách người đang xem cùng</label>
           <label class="switch"><input type="checkbox"><span class="switch-track"></span>Người chỉnh sửa được mời thêm người khác</label>
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn" type="button"><i class="i i-link"></i>Sao chép liên kết</button>
+        <span class="copy-status" id="copy-status" role="status"></span>
+        <button class="btn" type="button" id="copy-link"><i class="i i-link"></i>Sao chép liên kết</button>
         <button class="btn btn-primary" type="button" popovertarget="share-modal" popovertargetaction="hide">Xong</button>
       </div>
     </div>
+
+    <!-- ========== Hộp Sửa (chỉ chủ bài): PATCH /posts/:id ========== -->
+    <!-- Danh sách môn, lớp, loại tài liệu: assets/js/chi-tiet-tai-lieu.js điền theo GET /uploads/config -->
+    <form id="edit-modal" class="modal edit-modal" popover novalidate>
+      <div class="modal-head">
+        <h3><i class="i i-pencil"></i>Sửa tài liệu</h3>
+        <button class="icon-btn" type="button" popovertarget="edit-modal" popovertargetaction="hide" aria-label="Đóng"><i class="i i-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="label" for="edit-title">Tiêu đề</label>
+          <input class="input" id="edit-title" maxlength="200" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="label" for="edit-desc">Mô tả <small class="hint">(không bắt buộc)</small></label>
+          <textarea class="textarea" id="edit-desc" maxlength="5000"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label class="label" for="edit-subject">Môn</label>
+            <select class="select" id="edit-subject"></select>
+          </div>
+          <div class="field">
+            <label class="label" for="edit-grade">Lớp</label>
+            <select class="select" id="edit-grade"><option value="">Không chọn</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label class="label" for="edit-doctype">Loại tài liệu</label>
+            <select class="select" id="edit-doctype"><option value="">Không chọn</option></select>
+          </div>
+          <div class="field">
+            <span class="label">Đáp án</span>
+            <label class="check check-box"><input type="checkbox" id="edit-has-answer">Có đáp án / lời giải</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="edit-tag">Thẻ <small class="hint">(Enter hoặc dấu phẩy để thêm, tối đa 10 thẻ)</small></label>
+          <div class="tag-input" id="edit-tag-box">
+            <input id="edit-tag" maxlength="30" placeholder="VD: thptqg" autocomplete="off">
+          </div>
+          <p class="upload-error" id="edit-tag-error" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <span class="label">Ai được xem?</span>
+          <div class="access-options">
+            <label class="radio-card">
+              <input type="radio" name="edit-access" id="edit-access-public" value="public">
+              <span class="rc-icon"><i class="i i-globe"></i></span>
+              <span><b>Tất cả học sinh</b><small>Hiện trong kho tài liệu</small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="edit-access" id="edit-access-private" value="private">
+              <span class="rc-icon"><i class="i i-lock"></i></span>
+              <span><b>Chỉ mình tôi</b><small>Người khác không thấy, kể cả khi có liên kết</small></span>
+            </label>
+          </div>
+        </div>
+        <label class="switch"><input type="checkbox" id="edit-allow-download"><span class="switch-track"></span>Cho phép học sinh tải xuống</label>
+      </div>
+      <div class="modal-foot">
+        <p class="publish-status" id="edit-status" aria-live="polite"></p>
+        <button class="btn" type="button" popovertarget="edit-modal" popovertargetaction="hide">Hủy</button>
+        <button class="btn btn-primary" type="submit" id="edit-save"><i class="i i-save"></i>Lưu thay đổi</button>
+      </div>
+    </form>
   </main>
 
   <footer class="site-footer">
@@ -504,5 +511,7 @@
   </div>
   <!-- Hiện tài khoản Google đã đăng nhập trên thanh đầu trang -->
   <script src="assets/js/api.js"></script>
+  <!-- Chi tiết tài liệu: xem trước, tải xuống, đếm lượt xem, sửa / xóa (GET /posts/:id) -->
+  <script src="assets/js/chi-tiet-tai-lieu.js"></script>
 </body>
 </html>

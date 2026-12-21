@@ -4,7 +4,8 @@ Giao diện mẫu cho website chia sẻ tài liệu, đề thi và video bài gi
 Giao diện dùng **HTML và CSS**. Một số chức năng đã nối với backend thật bằng JavaScript thuần
 (xem mục [Kết nối backend](#kết-nối-backend)): **đăng nhập bằng Google**, **trò chuyện với Trợ lý AI**,
 **đăng tài liệu / video**, **kho tài liệu**, **chi tiết tài liệu**, **danh sách và trang xem bài giảng**,
-**nhớ phút đã xem theo tài khoản** (khối "Tiếp tục học" ở trang chủ, "Lịch sử xem bài giảng" ở trang cá nhân).
+**nhớ phút đã xem theo tài khoản** (khối "Tiếp tục học" ở trang chủ, "Lịch sử xem bài giảng" ở trang cá nhân),
+và **hỏi đáp theo bài đăng** (khối hỏi đáp ở trang xem bài giảng / chi tiết tài liệu, hộp hỏi đáp `tin-nhan.html`, realtime qua Ably).
 Các phần khác vẫn dùng dữ liệu giả (xem mục [Những gì vẫn còn giả](#những-gì-vẫn-còn-giả)).
 
 ## Cách xem
@@ -26,11 +27,11 @@ vì trang dùng các tính năng mới như `popover`, `:has()` và `@property`.
 | `dang-ky.html` | Đăng ký | Chọn vai trò Học sinh / Giáo viên (ô nhập tự đổi theo vai trò) |
 | `trang-gioi-thieu.html` | Giới thiệu | Tính năng, quy trình đăng – học, câu hỏi thường gặp |
 | `tai-lieu.html` | Kho tài liệu | **Dữ liệu thật**: lọc theo môn, lớp, loại, định dạng, có đáp án; tìm không dấu; sắp xếp; phân trang. `?mine=1` = **Bài đăng của tôi** (cả bài "Chỉ mình tôi" và video) |
-| `chi-tiet-tai-lieu.html` | Chi tiết tài liệu | **Dữ liệu thật**: xem trước PDF / ảnh / Word, PowerPoint, Excel; tải xuống đúng tên tệp; sao chép liên kết; chủ bài **sửa / xóa**; tài liệu tương tự, bài giảng liên quan |
+| `chi-tiet-tai-lieu.html` | Chi tiết tài liệu | **Dữ liệu thật**: xem trước PDF / ảnh / Word, PowerPoint, Excel; tải xuống đúng tên tệp; sao chép liên kết; chủ bài **sửa / xóa** (có bật / tắt hỏi đáp); tài liệu tương tự, bài giảng liên quan; **hỏi đáp về tài liệu** (realtime) |
 | `bai-giang.html` | Video bài giảng | **Dữ liệu thật**: lọc theo môn, tìm, sắp xếp, phân trang; **Tiếp tục xem** từ phút đã dừng |
-| `xem-bai-giang.html` | Xem bài giảng | **Dữ liệu thật**: phát video, **nhớ phút đã xem** (đăng nhập thì xem tiếp được ở máy khác), **cửa sổ nhỏ hiện tài liệu kèm ngay trên video** (nút "Tài liệu"), tải video / tài liệu kèm, chủ bài sửa / xóa, video cùng môn |
-| `dang-tai.html` | Đăng tài liệu / video | **Dữ liệu thật**: kéo thả, tải tệp có %, thông tin, quyền xem; **bấm "Đăng" là hiện ngay** (không có duyệt), "Lưu nháp" = chỉ mình tôi thấy |
-| `tin-nhan.html` | Tin nhắn | Nhóm lớp, nhắn với thầy cô, gửi tài liệu |
+| `xem-bai-giang.html` | Xem bài giảng | **Dữ liệu thật**: phát video, **nhớ phút đã xem** (đăng nhập thì xem tiếp được ở máy khác), **cửa sổ nhỏ hiện tài liệu kèm ngay trên video** (nút "Tài liệu"), tải video / tài liệu kèm, chủ bài sửa / xóa (có bật / tắt hỏi đáp), video cùng môn, **tab Hỏi đáp** (realtime) |
+| `dang-tai.html` | Đăng tài liệu / video | **Dữ liệu thật**: kéo thả, tải tệp có %, thông tin, quyền xem, **cho phép hỏi đáp**; **bấm "Đăng" là hiện ngay** (không có duyệt), "Lưu nháp" = chỉ mình tôi thấy |
+| `tin-nhan.html` | Hộp hỏi đáp | **Dữ liệu thật** (cần đăng nhập Google): các phòng hỏi đáp bạn theo dõi (`Tất cả` / `Chưa đọc` / `Bài của tôi`), trả lời ngay trong hộp, cột thông tin bài, người đang xem (realtime), tắt thông báo, bỏ theo dõi |
 | `tro-ly-ai.html` | Trợ lý AI | **Trò chuyện thật với AI** theo 4 chế độ, nhớ lịch sử trong tab, xuất / xóa hội thoại. Hội thoại mẫu có trích nguồn và **quiz tự chấm** vẫn nằm trong HTML làm bản thiết kế |
 | `phong-thi-nghiem.html` | Phòng thí nghiệm ảo | **Bấm vào đèn cồn, bóng đèn, phễu để làm thí nghiệm**, bật "Hướng dẫn từng bước" |
 | `bang-xep-hang.html` | Bảng vinh danh | Top xem bài giảng lâu nhất / nhiều nhất |
@@ -54,10 +55,15 @@ kho-tai-lieu-static/
 │   │   ├── components.css    nút, thẻ, form, avatar, tab, popup, đồng hồ đếm ngược...
 │   │   ├── layout.css        thanh đầu trang, chân trang, khung trang quản trị
 │   │   ├── themes.css        giao diện sự kiện (trang trí lắc lư, tuyết, hoa rơi)
+│   │   ├── hoi-dap.css       khối hỏi đáp theo bài đăng (dùng chung 3 trang)
 │   │   └── pages/            CSS riêng từng nhóm trang
 │   ├── js/
 │   │   ├── api.js            địa chỉ backend, tên app, phiên đăng nhập, thanh đầu trang, tải tệp lên,
-│   │   │                     tải xuống, tiến độ xem video theo tài khoản (KTL.progress), định dạng số / ngày
+│   │   │                     tải xuống, tiến độ xem video theo tài khoản (KTL.progress), API hỏi đáp (KTL.chat) + badge, định dạng số / ngày
+│   │   ├── vendor/ably.min.js  Ably JS SDK v2 rút gọn (chỉ tải khi server bật Ably)
+│   │   ├── realtime.js       bọc Ably (presence, đang soạn tin, mất kết nối) + chế độ giả BroadcastChannel
+│   │   ├── hoi-dap.js        khối hỏi đáp dùng chung (KTL.qa.mount)
+│   │   ├── tin-nhan.js       hộp hỏi đáp ba cột (tin-nhan.html)
 │   │   ├── dang-nhap.js      đăng nhập bằng Google, quay lại trang cũ sau khi đăng nhập
 │   │   ├── tro-ly-ai.js      trò chuyện với AI
 │   │   ├── dang-tai.js       trang đăng tài liệu / video
@@ -107,14 +113,22 @@ Các phần sau vẫn là hình minh họa, dữ liệu cố định trong HTML:
 - Đăng nhập bằng email / tài khoản trường, đăng ký.
 - Trang chủ: tài liệu nổi bật, bài giảng mới, vinh danh, số liệu thống kê, mục tiêu học trong tuần (đã ẩn).
 - Trang cá nhân: thông tin hồ sơ, chuỗi ngày học, thời gian học (tổng phút, biểu đồ 7 ngày), tài liệu đã tải, hạng tuần, tài liệu được chia sẻ.
-- Bảng xếp hạng, tin nhắn, thông báo và số đếm trên thanh đầu trang.
+- Bảng xếp hạng, chuông thông báo và số đếm trên biểu tượng chuông (số trên biểu tượng **Tin nhắn** là dữ liệu thật).
 - Trang quản trị (duyệt bài, tiến độ học sinh). Bản thật không có bước duyệt: bấm "Đăng" là bài hiện ngay.
-- Đánh giá sao, hỏi đáp / bình luận, chương và ghi chú trong bài giảng, người đang xem cùng (realtime),
-  chia sẻ cho từng người / từng lớp: đã **ẩn** ở các trang dùng dữ liệu thật.
+- Đánh giá sao, chương và ghi chú trong bài giảng, chia sẻ cho từng người / từng lớp: đã **ẩn** ở các trang dùng dữ liệu thật.
 - Nút nổi "Hỏi trợ lý AI" ở các trang khác vẫn là hình minh họa; muốn hỏi AI thật thì vào trang `tro-ly-ai.html`.
 - Đồng hồ đếm ngược không chạy theo giờ thật: số ngày cố định và mỗi lần mở trang lại bắt đầu từ 17:20:16. Ngày thi 11/06/2027 chỉ là dự kiến.
 - Nhạc nền phải bấm ▶ mới phát, vì trình duyệt chặn tự phát âm thanh.
 - Chủ đề sự kiện chọn trong trang quản trị chỉ để xem trước; muốn đổi thật thì sửa class trên `<body>`.
+
+## Hỏi đáp theo bài đăng
+
+- **Mỗi bài đăng (tài liệu hoặc video)** có một phòng hỏi đáp riêng: hiện ở tab **Hỏi đáp** của `xem-bai-giang.html`, khối **Hỏi đáp về tài liệu** của `chi-tiet-tai-lieu.html`, và gom lại trong hộp hỏi đáp `tin-nhan.html` (các phòng bạn theo dõi, lọc **Tất cả / Chưa đọc / Bài của tôi**).
+- **Quyền:** khách (chưa đăng nhập) đọc được hỏi đáp của bài công khai; cần **đăng nhập Google** để gửi câu hỏi, trả lời, thả cảm xúc (👍 ❤️ 😂 😮 😢 🙏), theo dõi và nhận hộp tin. **Người đăng bài** có nhãn "Người đăng" và quản lý phòng: ghim tối đa 3 tin, xóa tin bất kỳ, chặn / bỏ chặn người gửi, tắt / bật hỏi đáp (`allowQuestions` ở `dang-tai.html` và hộp Sửa bài).
+- **Realtime (Ably):** người đã đăng nhập kết nối Ably khi khối hỏi đáp đang hiện (có "N người đang xem" và "đang soạn tin..."); tab ẩn quá 2 phút tự ngắt, mở lại tự lấy bù. Khách không kết nối Ably (tiết kiệm hạn mức gói miễn phí). Khi server chưa cấu hình Ably hoặc mất kết nối, trình duyệt tự hỏi lại server mỗi 10 giây (khách 30 giây) khi khối đang hiện.
+- **Quyền riêng tư & an toàn:** backend không trả `id` Google hay email ra ngoài (chỉ dùng mã ẩn danh `userKey`). Nội dung tin đưa vào trang bằng `textContent`, link `http(s)://` dựng bằng DOM (`rel="noopener nofollow" target="_blank"`).
+- **Chạy thử nhiều tab không cần Ably:** mở Console gõ `localStorage.setItem("ktl.realtime", "fake")` (dùng `BroadcastChannel` giữa các tab cùng máy; xóa khóa đó để quay về mặc định).
+- Thiết kế đầy đủ: `docs/PLAN-hoi-dap-theo-bai.md` trong repo social-media.
 
 ## Nhớ phút đã xem
 
@@ -142,6 +156,7 @@ Tài liệu API đầy đủ: [`docs/public-api.md`](https://github.com/Nguyen-D
 | Bài giảng | `bai-giang.html` | `GET /posts?kind=video&...` | |
 | Xem bài giảng | `xem-bai-giang.html?id=` | như chi tiết tài liệu, `POST /posts/:id/download?attachment=<i>` cho tài liệu kèm | Link video hết hạn thì tự lấy link mới rồi tua về chỗ cũ |
 | Tiến độ xem (đã đăng nhập) | xem bài giảng, bài giảng, trang chủ, trang cá nhân | `PUT /progress`, `GET /progress`, `DELETE /progress/:postId`, `DELETE /progress`; `myProgress` trong `GET /posts`, `GET /posts/:id` | Xem mục [Nhớ phút đã xem](#nhớ-phút-đã-xem) |
+| Hỏi đáp theo bài đăng | xem bài giảng, chi tiết tài liệu, hộp hỏi đáp `tin-nhan.html`, badge thanh đầu trang | `GET/POST /chat/posts/:postId/messages`, `DELETE /chat/messages/:id`, `PUT /chat/messages/:id/{reactions,pin,block-author}`, `PUT /chat/posts/:postId/membership`, `POST /chat/posts/:postId/read`, `GET /chat/inbox`, `GET /chat/unread`, `POST /chat/realtime-token` | Xem mục [Hỏi đáp theo bài đăng](#hỏi-đáp-theo-bài-đăng) |
 
 - **Tên app:** mọi request gửi header `X-App-Name: kho-tai-lieu-static` (hằng `APP_NAME` trong `assets/js/api.js`).
   Backend tách dữ liệu theo tên này: bài đăng của app này không lẫn với app khác dùng chung backend.
@@ -150,7 +165,7 @@ Tài liệu API đầy đủ: [`docs/public-api.md`](https://github.com/Nguyen-D
 - Gói miễn phí của kho giới hạn tổng dung lượng và lượt tải xuống mỗi ngày (xem mục 2 của `docs/PLAN-dang-tai-file-video.md` trong repo social-media).
 - **Xem trước Word / PowerPoint / Excel** dùng Office viewer của Microsoft: link tệp (có hạn) được gửi cho Microsoft, kể cả tài liệu "Chỉ mình tôi".
 - **Video:** nên dùng MP4 (H.264) hoặc WebM. Video HEVC quay từ iPhone (`.mov`) chưa đăng được và có thể không phát được trên một số máy.
-- Đăng nhập Google và AI chat **không cần database**; tài liệu & video cần MongoDB và kho lưu tệp của backend; tiến độ xem cần MongoDB.
+- Đăng nhập Google và AI chat **không cần database**; tài liệu & video cần MongoDB và kho lưu tệp của backend; tiến độ xem và hỏi đáp cần MongoDB (realtime tức thì cần thêm `ABLY_API_KEY` ở backend, thiếu thì trình duyệt tự hỏi lại server định kỳ).
   Khi những thứ đó chưa sẵn sàng, các trang báo máy chủ đang bận và cho thử lại.
 
 Chạy thử trên máy:

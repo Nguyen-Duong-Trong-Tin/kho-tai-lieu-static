@@ -153,8 +153,32 @@
     return names.join(", ");
   }
 
+  // Khai cả đuôi lẫn MIME (vd ".mp4,video/mp4"): điện thoại mở đúng thư viện ảnh / video thay vì trình quản lý tệp.
+  // Đuôi tệp vẫn được kiểm tra lại trước khi tải lên.
+  var MIME_TYPES = {
+    pdf: "application/pdf",
+    doc: "application/msword",
+    docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ppt: "application/vnd.ms-powerpoint",
+    pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    xls: "application/vnd.ms-excel",
+    xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    png: "image/png",
+    webp: "image/webp",
+    mp4: "video/mp4",
+    webm: "video/webm",
+  };
+
   function acceptOf(exts) {
-    return exts.map(function (ext) { return "." + ext; }).join(",");
+    var list = [];
+    exts.forEach(function (ext) {
+      list.push("." + ext);
+      var mime = MIME_TYPES[ext];
+      if (mime && list.indexOf(mime) < 0) list.push(mime);
+    });
+    return list.join(",");
   }
 
   function applyConfig(config) {

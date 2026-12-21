@@ -777,7 +777,8 @@
   }
 
   .stats-strip {
-    grid-template-columns: 1fr 1fr;
+    /* minmax(0, 1fr): ô không nở quá nửa màn hình (điện thoại 390px từng tràn ngang 27px) */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .subject-grid {
@@ -790,5 +791,26 @@
 
   .flow-step::after {
     display: none;
+  }
+}
+
+/* Điện thoại nhỏ: ô thống kê gọn lại để số và chữ nằm vừa nửa màn hình */
+@media (max-width: 480px) {
+  .stat {
+    gap: 10px;
+    padding: 14px 12px;
+  }
+
+  .stat-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .stat b {
+    font-size: 19px;
+  }
+
+  .stat > div {
+    min-width: 0;
   }
 }

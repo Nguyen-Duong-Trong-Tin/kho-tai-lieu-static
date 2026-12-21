@@ -1,12 +1,18 @@
 # Kho Tài Liệu · bản giao diện tĩnh (HTML/CSS)
 
 Giao diện mẫu cho website chia sẻ tài liệu, đề thi và video bài giảng ôn thi THPTQG.
-Giao diện dùng **HTML và CSS**. Riêng **đăng nhập bằng Google** và **trò chuyện với Trợ lý AI** đã nối với backend thật
-bằng một ít JavaScript (xem mục [Kết nối backend](#kết-nối-backend)). Các dữ liệu khác trên trang (tên người, tài liệu, số liệu) đều là dữ liệu giả.
+Giao diện dùng **HTML và CSS**. Một số chức năng đã nối với backend thật bằng JavaScript thuần
+(xem mục [Kết nối backend](#kết-nối-backend)): **đăng nhập bằng Google**, **trò chuyện với Trợ lý AI**,
+**đăng tài liệu / video**, **kho tài liệu**, **chi tiết tài liệu**, **danh sách và trang xem bài giảng**.
+Các trang khác vẫn dùng dữ liệu giả (xem mục [Những gì vẫn còn giả](#những-gì-vẫn-còn-giả)).
 
 ## Cách xem
 
-Mở file `index.html` bằng trình duyệt (bấm đúp là được, không cần cài gì).
+- Chỉ xem giao diện: mở file `index.html` bằng trình duyệt (bấm đúp là được, không cần cài gì).
+- Dùng các chức năng nối backend (đăng nhập, đăng tệp, kho tài liệu, bài giảng...): phải chạy qua web server,
+  ví dụ `npx serve . -l 8080` hoặc `python3 -m http.server 8080`, rồi mở `http://localhost:8080`.
+  Nên dùng đúng cổng 8080: kho lưu tệp chỉ cho phép trình duyệt tải lên / xem tệp từ các địa chỉ đã khai (xem mục Kết nối backend).
+
 Nên dùng bản mới của Chrome, Edge, Firefox hoặc Safari (Chrome/Edge 114+, Firefox 125+, Safari 17+),
 vì trang dùng các tính năng mới như `popover`, `:has()` và `@property`.
 
@@ -14,25 +20,26 @@ vì trang dùng các tính năng mới như `popover`, `:has()` và `@property`.
 
 | File | Trang | Chức năng thể hiện |
 |---|---|---|
-| `index.html` | Trang chủ | Đếm ngược THPTQG, tiếp tục học, tài liệu nổi bật, bài giảng mới, vinh danh |
+| `index.html` | Trang chủ | Đếm ngược THPTQG, tiếp tục học, tài liệu nổi bật, bài giảng mới, vinh danh (dữ liệu giả) |
 | `dang-nhap.html` | Đăng nhập | Đăng nhập email / **Google (thật)** / tài khoản trường |
 | `dang-ky.html` | Đăng ký | Chọn vai trò Học sinh / Giáo viên (ô nhập tự đổi theo vai trò) |
-| `trang-gioi-thieu.html` | Giới thiệu | Tính năng, quy trình đăng – duyệt – học, câu hỏi thường gặp |
-| `tai-lieu.html` | Kho tài liệu | Bộ lọc, đổi dạng lưới / danh sách, người đang xem |
-| `chi-tiet-tai-lieu.html` | Chi tiết tài liệu | Xem trước đề thi, tải xuống, **người đang xem cùng (realtime)**, **chia sẻ & phân quyền xem / chỉnh sửa** |
-| `bai-giang.html` | Video bài giảng | Tiếp tục xem từ phút đã dừng, lọc theo môn |
-| `xem-bai-giang.html` | Xem bài giảng | **Nhớ phút đã xem**, **cửa sổ nhỏ hiện tài liệu ngay trên video** (bấm nút "Tài liệu"), chương, ghi chú, hỏi đáp |
-| `dang-tai.html` | Đăng tài liệu (giáo viên) | Tải tệp, thông tin, phân quyền, **gửi quản trị viên duyệt** |
+| `trang-gioi-thieu.html` | Giới thiệu | Tính năng, quy trình đăng – học, câu hỏi thường gặp |
+| `tai-lieu.html` | Kho tài liệu | **Dữ liệu thật**: lọc theo môn, lớp, loại, định dạng, có đáp án; tìm không dấu; sắp xếp; phân trang. `?mine=1` = **Bài đăng của tôi** (cả bài "Chỉ mình tôi" và video) |
+| `chi-tiet-tai-lieu.html` | Chi tiết tài liệu | **Dữ liệu thật**: xem trước PDF / ảnh / Word, PowerPoint, Excel; tải xuống đúng tên tệp; sao chép liên kết; chủ bài **sửa / xóa**; tài liệu tương tự, bài giảng liên quan |
+| `bai-giang.html` | Video bài giảng | **Dữ liệu thật**: lọc theo môn, tìm, sắp xếp, phân trang; **Tiếp tục xem** từ phút đã dừng |
+| `xem-bai-giang.html` | Xem bài giảng | **Dữ liệu thật**: phát video, **nhớ phút đã xem**, **cửa sổ nhỏ hiện tài liệu kèm ngay trên video** (nút "Tài liệu"), tải video / tài liệu kèm, chủ bài sửa / xóa, video cùng môn |
+| `dang-tai.html` | Đăng tài liệu / video | **Dữ liệu thật**: kéo thả, tải tệp có %, thông tin, quyền xem; **bấm "Đăng" là hiện ngay** (không có duyệt), "Lưu nháp" = chỉ mình tôi thấy |
 | `tin-nhan.html` | Tin nhắn | Nhóm lớp, nhắn với thầy cô, gửi tài liệu |
 | `tro-ly-ai.html` | Trợ lý AI | **Trò chuyện thật với AI** theo 4 chế độ, nhớ lịch sử trong tab, xuất / xóa hội thoại. Hội thoại mẫu có trích nguồn và **quiz tự chấm** vẫn nằm trong HTML làm bản thiết kế |
 | `phong-thi-nghiem.html` | Phòng thí nghiệm ảo | **Bấm vào đèn cồn, bóng đèn, phễu để làm thí nghiệm**, bật "Hướng dẫn từng bước" |
 | `bang-xep-hang.html` | Bảng vinh danh | Top xem bài giảng lâu nhất / nhiều nhất |
-| `ca-nhan.html` | Trang cá nhân | Lịch sử xem (phút đã dừng của từng video), thời gian học, tài liệu được chia sẻ |
-| `quan-tri.html` | Quản trị | **Duyệt / từ chối bài đăng**, tiến độ xem bài giảng của từng học sinh |
+| `ca-nhan.html` | Trang cá nhân | Lịch sử xem, thời gian học, tài liệu được chia sẻ (dữ liệu giả) |
+| `quan-tri.html` | Quản trị | Bản thiết kế màn duyệt bài và tiến độ học sinh. **Bản thật không có bước duyệt bài** |
 | `quan-tri-giao-dien.html` | Quản trị · Giao diện sự kiện | **Đổi nền theo sự kiện** (Giáng sinh, Tết, Trung thu) có xem trước và nhạc nền |
 
-Ngoài ra, mọi trang học sinh đều có nút nổi **"Hỏi trợ lý AI"** ở góc phải dưới, nút **"Nhạc nền"** trên dải sự kiện,
-và menu tài khoản có mục **"Xem giao diện vai trò khác"** để chuyển qua lại giữa giao diện học sinh, giáo viên và quản trị viên.
+Ngoài ra, mọi trang học sinh đều có nút nổi **"Hỏi trợ lý AI"** ở góc phải dưới và nút **"Nhạc nền"** trên dải sự kiện.
+Thanh đầu trang hiện nút **"Đăng nhập"** khi chưa đăng nhập; đăng nhập rồi thì menu tài khoản có **"Đăng tài liệu mới"**,
+**"Bài đăng của tôi"** và mục **"Xem giao diện vai trò khác"** (học sinh / quản trị viên, để xem các màn thiết kế).
 
 ## Cấu trúc thư mục
 
@@ -48,13 +55,23 @@ kho-tai-lieu-static/
 │   │   ├── themes.css        giao diện sự kiện (trang trí lắc lư, tuyết, hoa rơi)
 │   │   └── pages/            CSS riêng từng nhóm trang
 │   ├── js/
-│   │   ├── api.js            địa chỉ backend, phiên đăng nhập, hiện tài khoản trên thanh đầu trang
-│   │   ├── dang-nhap.js      đăng nhập bằng Google
-│   │   └── tro-ly-ai.js      trò chuyện với AI
+│   │   ├── api.js            địa chỉ backend, tên app, phiên đăng nhập, thanh đầu trang, tải tệp lên,
+│   │   │                     tải xuống, tiến độ xem video (KTL.progress), định dạng số / ngày
+│   │   ├── dang-nhap.js      đăng nhập bằng Google, quay lại trang cũ sau khi đăng nhập
+│   │   ├── tro-ly-ai.js      trò chuyện với AI
+│   │   ├── dang-tai.js       trang đăng tài liệu / video
+│   │   ├── tai-lieu.js       kho tài liệu, bài đăng của tôi
+│   │   ├── chi-tiet-tai-lieu.js  chi tiết tài liệu
+│   │   ├── bai-giang.js      danh sách bài giảng, tiếp tục xem
+│   │   ├── xem-bai-giang.js  trình phát video, tài liệu kèm
+│   │   └── sua-bai.js        hộp Sửa và nút Xóa của chủ bài (dùng chung 2 trang chi tiết)
 │   ├── audio/                nhạc nền sự kiện (.wav)
 │   └── img/logo.svg
 └── README.md
 ```
+
+JavaScript viết thuần, không thư viện, không bước build. Mỗi trang một file, nạp sau `api.js`.
+Dữ liệu từ API luôn đưa vào trang bằng `textContent` hoặc thuộc tính, không dùng `innerHTML`.
 
 ## Đổi giao diện sự kiện
 
@@ -71,35 +88,64 @@ Mỗi trang có class chủ đề trên thẻ `<body>`:
 
 ## Làm tương tác mà không cần JavaScript
 
-- **Popup** (trợ lý AI, chia sẻ & phân quyền, cửa sổ tài liệu trên video, nhạc nền): thuộc tính `popover` của HTML.
+- **Popup** (trợ lý AI, chia sẻ, cửa sổ tài liệu trên video, nhạc nền): thuộc tính `popover` của HTML.
 - **Tab, bộ lọc, chọn vai trò, thí nghiệm, quiz, duyệt bài, xem trước chủ đề**: checkbox / radio ẩn kết hợp selector `:has()`.
 - **Menu thả xuống**: thẻ `<details>`.
 - **Đồng hồ đếm ngược**: animation trên biến số nguyên khai báo bằng `@property`.
 - **Cửa sổ tài liệu trên video** đổi được kích thước nhờ thuộc tính CSS `resize`.
 
-## Những gì cần JavaScript / backend khi làm thật
+Ở các trang đã nối backend, phần nào chưa có dữ liệu thật thì được **ẩn bằng thuộc tính `hidden`**, không xóa khỏi HTML,
+để sau này làm tiếp vẫn còn bản thiết kế.
 
-Đây là bản giao diện, nên các phần sau chỉ là hình minh họa:
+## Những gì vẫn còn giả
 
-- Đăng nhập bằng email, đăng ký, tải tệp lên, nhắn tin, người đang xem realtime, lưu phút đã xem, bảng xếp hạng: dữ liệu cố định.
+Các phần sau vẫn là hình minh họa, dữ liệu cố định trong HTML:
+
+- Đăng nhập bằng email / tài khoản trường, đăng ký.
+- Trang chủ (tài liệu nổi bật, bài giảng mới, tiếp tục học), trang cá nhân, bảng xếp hạng, tin nhắn, thông báo và số đếm trên thanh đầu trang.
+- Trang quản trị (duyệt bài, tiến độ học sinh). Bản thật không có bước duyệt: bấm "Đăng" là bài hiện ngay.
+- Đánh giá sao, hỏi đáp / bình luận, chương và ghi chú trong bài giảng, người đang xem cùng (realtime),
+  chia sẻ cho từng người / từng lớp: đã **ẩn** ở các trang dùng dữ liệu thật.
 - Nút nổi "Hỏi trợ lý AI" ở các trang khác vẫn là hình minh họa; muốn hỏi AI thật thì vào trang `tro-ly-ai.html`.
 - Đồng hồ đếm ngược không chạy theo giờ thật: số ngày cố định và mỗi lần mở trang lại bắt đầu từ 17:20:16. Ngày thi 11/06/2027 chỉ là dự kiến.
 - Nhạc nền phải bấm ▶ mới phát, vì trình duyệt chặn tự phát âm thanh.
 - Chủ đề sự kiện chọn trong trang quản trị chỉ để xem trước; muốn đổi thật thì sửa class trên `<body>`.
 
+Phút đã xem của từng video lưu **trên trình duyệt** (`localStorage`, khóa `ktl.progress.<id>`), chưa đồng bộ theo tài khoản:
+đổi máy hoặc xóa dữ liệu trình duyệt thì mất.
+
 ## Kết nối backend
 
-Hai chức năng gọi **API public** của dự án [social-media](https://github.com/Nguyen-Duong-Trong-Tin/social-media)
-(tài liệu API: `docs/public-api.md` trong repo đó). API này không cần database.
+Các chức năng dưới đây gọi **API public** của dự án [social-media](https://github.com/Nguyen-Duong-Trong-Tin/social-media).
+Tài liệu API đầy đủ: [`docs/public-api.md`](https://github.com/Nguyen-Duong-Trong-Tin/social-media/blob/main/docs/public-api.md) trong repo đó.
 
-| Chức năng | API | Ghi chú |
-|---|---|---|
-| Đăng nhập bằng Google | `GET /v1/public/auth/google?redirect=...`, `GET /v1/public/auth/me` | Token lưu trong `localStorage`, hết hạn sau 7 ngày. Đăng nhập xong, tên, email và ảnh Google hiện trên thanh đầu trang của mọi trang |
-| Trò chuyện với AI | `POST /v1/public/ai/chat` | Lịch sử lưu trong `sessionStorage` của tab, đóng tab là mất |
+| Chức năng | Trang | API (gốc `/v1/public`) | Ghi chú |
+|---|---|---|---|
+| Đăng nhập bằng Google | mọi trang | `GET /auth/google?redirect=...`, `GET /auth/me` | Token lưu trong `localStorage`, hết hạn sau 7 ngày. Hết hạn hoặc sai thì tự đăng xuất, thanh đầu trang hiện lại nút "Đăng nhập" |
+| Trò chuyện với AI | `tro-ly-ai.html` | `POST /ai/chat` | Lịch sử lưu trong `sessionStorage` của tab, đóng tab là mất |
+| Đăng tài liệu / video | `dang-tai.html` | `GET /uploads/config`, `GET /uploads/usage`, `POST /uploads/sign`, `DELETE /uploads`, `POST /posts`, `GET /posts?mine=1` | Tệp đi **thẳng từ trình duyệt lên kho** bằng link ký sẵn (có thanh %), không qua server. Video kèm tối đa 3 tài liệu |
+| Kho tài liệu | `tai-lieu.html` | `GET /posts?kind=document&...` | Bộ lọc ghi lên URL, tải lại trang vẫn giữ |
+| Chi tiết tài liệu | `chi-tiet-tai-lieu.html?id=` | `GET /posts/:id`, `POST /posts/:id/view`, `POST /posts/:id/download`, `PATCH`, `DELETE /posts/:id` | Đếm lượt xem 1 lần mỗi phiên; sửa / xóa chỉ chủ bài |
+| Bài giảng | `bai-giang.html` | `GET /posts?kind=video&...` | |
+| Xem bài giảng | `xem-bai-giang.html?id=` | như chi tiết tài liệu, `POST /posts/:id/download?attachment=<i>` cho tài liệu kèm | Link video hết hạn thì tự lấy link mới rồi tua về chỗ cũ |
+
+- **Tên app:** mọi request gửi header `X-App-Name: kho-tai-lieu-static` (hằng `APP_NAME` trong `assets/js/api.js`).
+  Backend tách dữ liệu theo tên này: bài đăng của app này không lẫn với app khác dùng chung backend.
+- **Nơi lưu tệp:** kho **Backblaze B2** riêng (bucket private) của backend, không phải Cloudinary của social-media.
+  Link xem / tải tệp là link ký sẵn **có hạn** (xem 6 giờ, tải xuống 10 phút): muốn chia sẻ thì gửi link trang, đừng gửi link tệp.
+- Gói miễn phí của kho giới hạn tổng dung lượng và lượt tải xuống mỗi ngày (xem mục 2 của `docs/PLAN-dang-tai-file-video.md` trong repo social-media).
+- **Xem trước Word / PowerPoint / Excel** dùng Office viewer của Microsoft: link tệp (có hạn) được gửi cho Microsoft, kể cả tài liệu "Chỉ mình tôi".
+- **Video:** nên dùng MP4 (H.264) hoặc WebM. Video HEVC quay từ iPhone (`.mov`) chưa đăng được và có thể không phát được trên một số máy.
+- Đăng nhập Google và AI chat **không cần database**; tài liệu & video cần MongoDB và kho lưu tệp của backend.
+  Khi những thứ đó chưa sẵn sàng, các trang báo máy chủ đang bận và cho thử lại.
+
+Chạy thử trên máy:
 
 - Địa chỉ backend mặc định: `https://social-media-taupe-pi.vercel.app/v1/public` (sửa trong `assets/js/api.js`).
-- Chạy thử trên máy: đăng nhập Google **không chạy khi mở file trực tiếp** (`file://`). Hãy chạy web server, ví dụ
-  `npx serve .` hoặc `python3 -m http.server 8080`, rồi mở `http://localhost:8080`.
+- Đăng nhập Google **không chạy khi mở file trực tiếp** (`file://`): hãy chạy web server (mục [Cách xem](#cách-xem)).
+- Kho lưu tệp chỉ cho trình duyệt tải lên / xem tệp từ `https://kho-tai-lieu-static.vercel.app`, `http://localhost:8080`,
+  `http://127.0.0.1:8080`, `http://localhost:5500`, `http://127.0.0.1:5500` và các địa chỉ khai trong `PUBLIC_REDIRECT_ORIGINS`
+  của backend (CORS của bucket, đặt bằng `scripts/publicStorageCors.ts` trong social-media). Chạy ở địa chỉ khác thì tải tệp lên sẽ lỗi.
 - Muốn trỏ sang backend chạy local: mở Console của trình duyệt, gõ
   `localStorage.setItem("ktl.apiBase", "http://localhost:3000/v1/public")` rồi tải lại trang
   (gõ `localStorage.removeItem("ktl.apiBase")` để quay về mặc định).

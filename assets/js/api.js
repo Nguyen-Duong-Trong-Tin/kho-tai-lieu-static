@@ -16,6 +16,7 @@
   var USER_KEY = "ktl.user";
   var RETURN_TO_KEY = "ktl.returnTo";
   var UPLOAD_CONFIG_KEY = "ktl.uploadConfig";
+  var NETWORK_ERROR = "Mất kết nối mạng, vui lòng thử lại.";
 
   function decodeJwt(token) {
     try {
@@ -92,11 +93,18 @@
       method: options.method || "GET",
       headers: headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    }).catch(function () {
+      // Lỗi mạng: mỗi trình duyệt báo một kiểu ("Failed to fetch", Safari "Load failed"...),
+      // đổi thành một câu tiếng Việt chung; error.status để trống như trước
+      throw new Error(NETWORK_ERROR);
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (json) {
         if (!res.ok || json.status === false) {
-          // Token hết hạn hoặc sai: xóa phiên đăng nhập để trang hiện lại nút Đăng nhập
-          if (res.status === 401 && token && !options.token) logout();
+          // Token hết hạn hoặc sai: xóa phiên đăng nhập, thanh đầu trang hiện lại nút Đăng nhập
+          if (res.status === 401 && token && !options.token) {
+            logout();
+            renderUserMenu();
+          }
           throw httpError(json.message || "HTTP " + res.status, res.status);
         }
         return json.data;
@@ -372,11 +380,41 @@
     };
   }
 
-  // Thay người dùng mẫu trên thanh đầu trang bằng tài khoản Google đã đăng nhập.
+  // Nút "Đăng nhập" thay cho menu tài khoản khi chưa đăng nhập; đăng nhập xong quay lại trang đang xem.
+  function loginButton(menu) {
+    var button = document.querySelector(".header-login");
+    if (button) return button;
+    button = document.createElement("a");
+    button.className = "btn btn-primary btn-sm header-login";
+    button.href = "dang-nhap.html";
+    var icon = document.createElement("i");
+    icon.className = "i i-key-round";
+    button.appendChild(icon);
+    button.appendChild(document.createTextNode("Đăng nhập"));
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      requireLogin();
+    });
+    menu.parentNode.insertBefore(button, menu);
+    return button;
+  }
+
+  // Thanh đầu trang: đã đăng nhập thì thay người dùng mẫu bằng tài khoản Google,
+  // chưa đăng nhập (hoặc vừa hết phiên) thì ẩn menu mẫu và hiện nút "Đăng nhập".
   function renderUserMenu() {
     var user = getUser();
     var menu = document.querySelector(".user-menu");
-    if (!user || !menu) return;
+    if (!menu) return;
+
+    if (!user) {
+      menu.open = false;
+      menu.style.display = "none";
+      loginButton(menu).style.display = "";
+      return;
+    }
+    menu.style.display = "";
+    var button = document.querySelector(".header-login");
+    if (button) button.style.display = "none";
 
     fillAvatar(menu.querySelector("summary .avatar"), user);
     var metaName = menu.querySelector(".user-meta b");
@@ -391,7 +429,8 @@
     if (profileEmail) profileEmail.textContent = user.email;
 
     var logoutLink = menu.querySelector('a[href="dang-nhap.html"]');
-    if (logoutLink) {
+    if (logoutLink && !logoutLink.dataset.ktlLogout) {
+      logoutLink.dataset.ktlLogout = "1"; // gắn 1 lần dù hàm này chạy lại
       logoutLink.addEventListener("click", function () {
         logout();
       });
